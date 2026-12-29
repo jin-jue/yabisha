@@ -93,7 +93,7 @@
       intro: "When pleural fluid or anti-TB medicines make her winded or wiped out, slowing the pace with her brings immediate comfort.",
       tryItems: [
         "&ldquo;No rush at all—let's walk slow and take a breather whenever you want.&rdquo;",
-        "Carry her heavier school bag or bring warm food/water to her dorm so she can save her energy.",
+        "Help pull or lift her maleta up stairs, or bring warm food and water to her dorm so she can save her energy.",
         "Offer gentle, warm check-ins on her 6-month medicine routine without sounding like you're policing her.",
         "Know the urgent signs: if shortness of breath suddenly worsens or chest pain spikes, calmly help her get evaluated right away."
       ],
@@ -133,14 +133,14 @@
     spine: {
       intro: "Long study days and walking around campus can leave her mid-back sore—thoughtful, understated support helps her stay comfortable.",
       tryItems: [
-        "Quietly offer to carry her backpack or tote during longer walks between dorm and school.",
+        "Quietly offer to pull her maleta or lift it up stairs during longer walks between dorm and school.",
         "Suggest short sit-down breaks or a cozy cushion behind her back when studying together.",
         "Keep walks relaxed and at her pace—gentle movement helps her back feel loose and supported."
       ],
       skipItems: [
         "Repeatedly pointing out her posture or telling her to &ldquo;sit up straight.&rdquo;",
         "Treating mild dextroscoliosis as scary or fragile—it is common and very manageable.",
-        "Rushing her through long days with heavy bags and no breaks."
+        "Rushing her through long days with a heavy maleta and no breaks."
       ]
     },
     love: {

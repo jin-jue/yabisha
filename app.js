@@ -390,10 +390,10 @@
       ]
     },
     move: {
-      title: "Campus Walks & Carrying Bags",
+      title: "Campus Walks & Maleta",
       items: [
         "Walking between your dorm and school activities is wonderful, gentle movement—wear comfortable, cushioned shoes.",
-        "Use a balanced two-strap backpack instead of a heavy single-shoulder tote, and pack only what you need for the day.",
+        "Keep your maleta light, switch pulling hands every so often on longer walks, and bend your knees—not your back—when lifting it over steps or curbs.",
         "Notice your posture lightly as you walk—relaxed shoulders and easy breathing, never stiff or forced."
       ]
     }
