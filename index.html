@@ -1,42 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Understanding Lung TB with Fluid (Pleural Effusion)</title>
   <meta name="description" content="A clear, calm patient and family guide to lung tuberculosis with fluid around the lung (tuberculous pleural effusion): what is happening, treatment, thoracentesis, and when an operation may be needed.">
-  <meta name="theme-color" content="#f7f3ea">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1220">
+  <script>
+  (function () {
+    var t = "dark";
+    try {
+      var q = new URLSearchParams(location.search).get("theme");
+      if (q === "light" || q === "dark") t = q;
+      else { var s = localStorage.getItem("yabisha-theme"); if (s === "light" || s === "dark") t = s; }
+    } catch (e) {}
+    var r = document.documentElement;
+    r.setAttribute("data-theme", t);
+    r.classList.add("js");
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = t === "light" ? "#f7f3ea" : "#0b1220";
+  })();
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/source-serif-semibold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="hero">
+  <header class="topbar" id="topbar">
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v6M12 9c-1 2-3 3-4 5M12 9c1 2 3 3 4 5"/><path d="M8 13c-3 0-4.5 2.5-4.5 5.5 0 1.5.8 2.5 2.2 2.5 1.8 0 2.8-1.6 2.8-4V13M16 13c3 0 4.5 2.5 4.5 5.5 0 1.5-.8 2.5-2.2 2.5-1.8 0-2.8-1.6-2.8-4V13"/></svg>
+        </span>
+        <span class="brand-text">Lung TB <span>&amp; Pleural Fluid</span></span>
+      </a>
+      <nav class="pills" aria-label="On this page">
+        <a href="#what" data-nav="what"><span>1</span><b>What is happening?</b></a>
+        <a href="#treatment" data-nav="treatment"><span>2</span><b>Treatment</b></a>
+        <a href="#thoracentesis" data-nav="thoracentesis"><span>3</span><b>Thoracentesis</b></a>
+        <a href="#permanent" data-nav="permanent"><span>4</span><b>Effects?</b></a>
+        <a href="#operation" data-nav="operation"><span>5</span><b>Operation?</b></a>
+        <a href="#questions" data-nav="questions"><span>6</span><b>Questions</b></a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to Warm Light theme" title="Switch theme">
+        <span class="tt-track" aria-hidden="true">
+          <span class="tt-thumb"></span>
+          <span class="tt-ico tt-snow">❄️</span>
+          <span class="tt-ico tt-sun">☀️</span>
+        </span>
+        <span class="tt-label" id="themeLabel">Snowy Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="hero" id="top">
     <div class="wrap hero-inner">
       <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>A guide for patients &amp; families</p>
       <h1>Understanding Lung TB with Fluid <span class="h1-sub">(Pleural Effusion)</span></h1>
       <p class="lede">What is happening around the lung, how treatment works, and what to expect from procedures — explained simply and calmly.</p>
-
-      <nav class="toc" aria-label="On this page">
-        <ol>
-          <li><a href="#what"><span>1</span>What is happening?</a></li>
-          <li><a href="#treatment"><span>2</span>Main treatment</a></li>
-          <li><a href="#thoracentesis"><span>3</span>Thoracentesis</a></li>
-          <li><a href="#permanent"><span>4</span>Permanent effects?</a></li>
-          <li><a href="#operation"><span>5</span>When is an operation needed?</a></li>
-        </ol>
-      </nav>
+      <p class="hero-hint"><span aria-hidden="true">✦</span> Tap, step through, and open the sections below — this guide is made to be explored.</p>
+      <div class="hero-chips" aria-label="Interactive features in this guide">
+        <a href="#what">🫁 Interactive lung views</a>
+        <a href="#treatment">🗓️ 6-month journey</a>
+        <a href="#thoracentesis">🩺 Procedure steps</a>
+        <a href="#permanent">💬 Family Q&amp;A</a>
+        <a href="#questions">✅ Doctor-visit checklist</a>
+      </div>
     </div>
-  </header>
+  </div>
 
   <main id="main" class="wrap">
 
     <!-- 1 -->
-    <section id="what" class="card" aria-labelledby="what-title">
+    <section id="what" class="card reveal" aria-labelledby="what-title">
       <div class="section-head">
         <span class="num" aria-hidden="true">01</span>
         <h2 id="what-title">What is happening?</h2>
@@ -46,101 +88,68 @@
           <p>Lung tuberculosis (TB) can cause fluid to collect <em>around</em> the lung. This is called a <strong>tuberculous pleural effusion</strong>, or <strong>tuberculous pleurisy</strong>.</p>
           <p>The fluid is caused by the body’s immune reaction to TB bacteria, or their proteins, reaching the <strong>pleural space</strong> — the thin space between the two layers of lining around the lung. Sometimes a small focus of TB just under the lung’s surface ruptures into this space.</p>
           <p>As fluid builds up, it presses on the lung and keeps it from fully expanding. This is why breathing can become difficult, with <strong>shortness of breath even while sitting or lying down</strong>.</p>
+          <p class="try-hint"><span aria-hidden="true">👆</span> Try the three views beside this text to see how the fluid affects the lung.</p>
         </div>
 
-        <figure class="figure">
-          <svg viewBox="0 0 520 340" role="img" aria-labelledby="fig-title fig-desc" class="anatomy">
-  <title id="fig-title">Healthy lungs compared with fluid collecting around one lung</title>
-  <desc id="fig-desc">Two simple drawings of the chest. On the left, healthy lungs with only a thin pleural space around them. On the right, fluid has collected at the base of the pleural space on one side and gently compresses that lung.</desc>
-  <rect x="4" y="4" width="248" height="332" rx="18" class="panel"/>
-  <rect x="268" y="4" width="248" height="332" rx="18" class="panel panel-alt"/>
-  <g transform="translate(8,6)">
-    <path d="M120 30 v30" class="trachea"/>
-    <path d="M120 60 c-3 8 -8 12 -14 17 M120 60 c3 8 8 12 14 17" class="bronchus"/>
-    <path d="M113 72
-    C 94 61, 66 66, 52 87
-    C 37 109, 31 146, 32 184
-    C 33 212, 38 236, 47 251
-    C 55 263, 73 267, 92 264
-    C 106 262, 117 254, 119 242" class="pleura"/>
-    <path d="M127 72
-    C 146 61, 174 66, 188 87
-    C 203 109, 209 146, 208 184
-    C 207 212, 202 236, 193 251
-    C 185 263, 167 267, 148 264
-    C 134 262, 123 254, 121 242" class="pleura"/>
-    <path d="M112 80
-    C 96 70, 72 74, 60 92
-    C 46 112, 40 146, 41 182
-    C 42 208, 46 230, 54 244
-    C 60 254, 74 258, 90 256
-    C 102 254, 110 248, 112 238
-    C 115 200, 116 130, 112 80 Z" class="lung"/>
-    <path d="M46 160 c20 8 44 9 66 4 M48 196 c18 6 40 7 62 3" class="fissure"/>
-    
-    <path d="M128 80
-    C 144 70, 168 74, 180 92
-    C 194 112, 200 146, 199 182
-    C 198 208, 194 230, 186 244
-    C 180 254, 166 258, 150 256
-    C 138 254, 130 248, 128 238
-    C 125 200, 124 130, 128 80 Z" class="lung"/>
-    <path d="M132 176 c18 -5 38 -3 58 6" class="fissure"/>
-    <path d="M40 262 C 70 276, 170 276, 200 262" class="diaphragm"/>
-  </g>
-  <g transform="translate(272,6)">
-    
-    <path d="M120 30 v30" class="trachea"/>
-    <path d="M120 60 c-3 8 -8 12 -14 17 M120 60 c3 8 8 12 14 17" class="bronchus"/>
-    <path d="M113 72
-    C 94 61, 66 66, 52 87
-    C 37 109, 31 146, 32 184
-    C 33 212, 38 236, 47 251
-    C 55 263, 73 267, 92 264
-    C 106 262, 117 254, 119 242" class="pleura"/>
-    <path d="M127 72
-    C 146 61, 174 66, 188 87
-    C 203 109, 209 146, 208 184
-    C 207 212, 202 236, 193 251
-    C 185 263, 167 267, 148 264
-    C 134 262, 123 254, 121 242" class="pleura"/>
-    <path d="M112 80
-    C 96 70, 72 74, 60 92
-    C 46 112, 40 146, 41 182
-    C 42 208, 46 230, 54 244
-    C 60 254, 74 258, 90 256
-    C 102 254, 110 248, 112 238
-    C 115 200, 116 130, 112 80 Z" class="lung"/>
-    <path d="M46 160 c20 8 44 9 66 4 M48 196 c18 6 40 7 62 3" class="fissure"/>
-    <path d="M124 206
-    C 146 218, 178 216, 202 202
-    C 204 216, 202 232, 196 244
-    C 188 258, 170 263, 150 260
-    C 134 258, 125 250, 123 238
-    C 122 228, 122 216, 124 206 Z" class="fluid"/><path d="M136 228 q 9 -4 18 0 t 18 0 t 16 0" class="fluid-wave"/>
-    <path d="M128 80
-    C 144 70, 168 74, 180 92
-    C 194 112, 200 146, 199 176
-    C 199 186, 198 192, 196 196
-    C 180 208, 150 210, 128 200
-    C 125 170, 124 130, 128 80 Z" class="lung lung-compressed"/>
-    <path d="M134 128 c16 -5 34 -3 52 6" class="fissure"/>
-    <path d="M40 262 C 70 276, 170 276, 200 262" class="diaphragm"/>
-  
-    <path d="M196 232 C 206 232, 210 226, 216 222" class="pointer"/>
-    <circle cx="195" cy="232" r="2.4" class="pointer-dot"/>
-    <text x="219" y="222" class="fig-note">Fluid</text>
-  </g>
-  <text x="128" y="312" class="fig-label" text-anchor="middle">Healthy lungs</text>
-  <text x="392" y="312" class="fig-label" text-anchor="middle">Fluid around one lung</text>
-</svg>
-          <figcaption>Fluid collects in the thin pleural space around the lung and gently presses on it. A simplified illustration, not to scale.</figcaption>
+        <figure class="figure lung-figure" data-state="fluid" id="lungFigure">
+          <div class="seg" role="group" aria-label="Choose a lung view">
+            <button type="button" class="seg-btn" data-lung="healthy" aria-pressed="false">Healthy Lungs</button>
+            <button type="button" class="seg-btn" data-lung="fluid" aria-pressed="true">With Pleural Fluid</button>
+            <button type="button" class="seg-btn" data-lung="relief" aria-pressed="false">After Relief &amp; Medicine</button>
+          </div>
+          <svg viewBox="0 0 300 330" role="img" aria-labelledby="fig-title fig-desc" class="anatomy lung-svg">
+            <title id="fig-title">Interactive illustration of the lungs and pleural fluid</title>
+            <desc id="fig-desc">A simple drawing of the chest showing both lungs inside their pleural lining. Use the buttons to switch between healthy lungs, fluid collecting around one lung, and the lung after relief and medicine.</desc>
+            <defs>
+              <clipPath id="rightPleuralClip">
+                <path d="M127 70 C 148 58, 178 64, 193 86 C 209 109, 215 147, 214 185 C 213 214, 208 239, 198 254 C 189 267, 169 271, 149 268 C 134 266, 123 257, 121 244 C 119 200, 120 120, 127 70 Z"/>
+              </clipPath>
+              <linearGradient id="fluidGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="fg-top"/>
+                <stop offset="1" class="fg-bot"/>
+              </linearGradient>
+            </defs>
+            <path d="M150 22 v34" class="trachea"/>
+            <path d="M150 56 c-4 9 -10 14 -17 20 M150 56 c4 9 10 14 17 20" class="bronchus"/>
+
+            <!-- pleural linings -->
+            <path d="M143 70 C 122 58, 92 64, 77 86 C 61 109, 55 147, 56 185 C 57 214, 62 239, 72 254 C 81 267, 101 271, 121 268 C 136 266, 147 257, 149 244" class="pleura"/>
+            <path d="M157 70 C 178 58, 208 64, 223 86 C 239 109, 245 147, 244 185 C 243 214, 238 239, 228 254 C 219 267, 199 271, 179 268 C 164 266, 153 257, 151 244" class="pleura pleura-right"/>
+
+            <!-- left lung (viewer's left) -->
+            <path d="M142 80 C 124 69, 98 74, 85 93 C 70 114, 64 149, 65 186 C 66 213, 70 236, 79 250 C 86 261, 101 265, 118 263 C 131 261, 140 254, 142 244 C 145 205, 146 132, 142 80 Z" class="lung"/>
+            <path d="M72 162 c21 8 46 9 68 4 M74 199 c19 6 42 7 64 3" class="fissure"/>
+
+            <!-- fluid (clipped to right pleural space) -->
+            <g clip-path="url(#rightPleuralClip)">
+              <g class="fluid-level">
+                <rect x="110" y="0" width="145" height="300" fill="url(#fluidGrad)"/>
+                <path d="M110 3 q 12 -5 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0" class="fluid-surface"/>
+              </g>
+            </g>
+
+            <!-- right lung: full -->
+            <path d="M158 80 C 176 69, 202 74, 215 93 C 230 114, 236 149, 235 186 C 234 213, 230 236, 221 250 C 214 261, 199 265, 182 263 C 169 261, 160 254, 158 244 C 155 205, 154 132, 158 80 Z" class="lung lung-right lung-full"/>
+            <!-- right lung: compressed -->
+            <path d="M158 80 C 176 69, 202 74, 215 93 C 230 114, 236 149, 235 178 C 235 188, 234 194, 232 198 C 214 211, 182 213, 158 202 C 155 170, 154 132, 158 80 Z" class="lung lung-right lung-compressed"/>
+            <path d="M162 176 c18 -5 38 -3 58 6" class="fissure fissure-full"/>
+            <path d="M164 132 c16 -5 34 -3 52 6" class="fissure fissure-comp"/>
+
+            <path d="M66 270 C 100 286, 200 286, 234 270" class="diaphragm"/>
+
+            <g class="fluid-label">
+              <text x="190" y="240" class="fig-note fig-note-in" text-anchor="middle">Fluid</text>
+            </g>
+            <text x="150" y="316" class="fig-label state-label" text-anchor="middle" id="figStateLabel">Fluid around one lung</text>
+          </svg>
+          <figcaption id="lungCaption" aria-live="polite"><strong>With pleural fluid:</strong> fluid collects at the base of the pleural space and presses on the lower part of the lung, so it cannot fully expand — breathing feels short, even while resting.</figcaption>
+          <p class="fig-disclaimer">A simplified illustration, not to scale.</p>
         </figure>
       </div>
     </section>
 
     <!-- 2 -->
-    <section id="treatment" class="card" aria-labelledby="treatment-title">
+    <section id="treatment" class="card reveal" aria-labelledby="treatment-title">
       <div class="section-head">
         <span class="num" aria-hidden="true">02</span>
         <h2 id="treatment-title">Main treatment</h2>
@@ -148,6 +157,40 @@
       <div class="prose">
         <p>The foundation of treatment is a <strong>full course of anti-TB medicines</strong>, commonly lasting <strong>6 months</strong>. These medicines treat the underlying infection, so the inflammation can settle and the fluid can resolve over time.</p>
       </div>
+
+      <div class="journey" id="journey">
+        <div class="journey-head">
+          <h3 class="widget-title">The 6-month treatment journey</h3>
+          <p class="widget-sub">Tap a milestone to see what the medicines are doing at each stage.</p>
+        </div>
+        <div class="milestones" role="tablist" aria-label="Treatment milestones">
+          <span class="ms-track" aria-hidden="true"><span class="ms-fill" id="msFill"></span></span>
+          <button type="button" role="tab" class="ms" id="ms-tab-1" aria-controls="ms-panel-1" aria-selected="true" data-step="0"><span class="ms-dot">1</span><span class="ms-name">Starting Medicines</span><span class="ms-when">Month 0</span></button>
+          <button type="button" role="tab" class="ms" id="ms-tab-2" aria-controls="ms-panel-2" aria-selected="false" tabindex="-1" data-step="1"><span class="ms-dot">2</span><span class="ms-name">Early Relief</span><span class="ms-when">First weeks</span></button>
+          <button type="button" role="tab" class="ms" id="ms-tab-3" aria-controls="ms-panel-3" aria-selected="false" tabindex="-1" data-step="2"><span class="ms-dot">3</span><span class="ms-name">Steady Healing</span><span class="ms-when">Middle months</span></button>
+          <button type="button" role="tab" class="ms" id="ms-tab-4" aria-controls="ms-panel-4" aria-selected="false" tabindex="-1" data-step="3"><span class="ms-dot">4</span><span class="ms-name">Completing 6 Months</span><span class="ms-when">Month 6</span></button>
+        </div>
+        <div class="ms-panels">
+          <div role="tabpanel" class="ms-panel" id="ms-panel-1" aria-labelledby="ms-tab-1">
+            <p class="ms-kicker">Milestone 1 · Starting Medicines</p>
+            <p>Anti-TB treatment begins with a combination of medicines taken exactly as prescribed. In the early phase, several medicines work together to attack the TB bacteria. Taking every dose matters — the full course is what cures the infection.</p>
+          </div>
+          <div role="tabpanel" class="ms-panel" id="ms-panel-2" aria-labelledby="ms-tab-2" hidden>
+            <p class="ms-kicker">Milestone 2 · Early Relief</p>
+            <p>As the medicines start to control the infection, the inflammation that produced the fluid begins to settle. Breathing often starts to feel easier. If a lot of fluid was causing breathlessness, thoracentesis (section 3) can give quicker relief while the medicines take effect.</p>
+          </div>
+          <div role="tabpanel" class="ms-panel" id="ms-panel-3" aria-labelledby="ms-tab-3" hidden>
+            <p class="ms-kicker">Milestone 3 · Steady Healing</p>
+            <p>Treatment usually continues with fewer medicines in a continuation phase. The body gradually reabsorbs the remaining fluid, and follow-up visits let the doctors check progress. Feeling better is not a reason to stop — the bacteria can still be present.</p>
+          </div>
+          <div role="tabpanel" class="ms-panel" id="ms-panel-4" aria-labelledby="ms-tab-4" hidden>
+            <p class="ms-kicker">Milestone 4 · Completing 6 Months</p>
+            <p>Finishing the full course, commonly 6 months, gives the best chance of curing TB and preventing the fluid from coming back. The doctors confirm completion and decide on any follow-up.</p>
+          </div>
+        </div>
+        <p class="print-note">Timeline stages are a general guide; your doctors decide the exact schedule.</p>
+      </div>
+
       <aside class="callout callout-sage">
         <p class="callout-title">Surgery is rarely needed</p>
         <p>For ordinary fluid, an operation is rarely needed. Surgery is reserved for complications.</p>
@@ -155,7 +198,7 @@
     </section>
 
     <!-- 3 -->
-    <section id="thoracentesis" class="card" aria-labelledby="thora-title">
+    <section id="thoracentesis" class="card reveal" aria-labelledby="thora-title">
       <div class="section-head">
         <span class="num" aria-hidden="true">03</span>
         <h2 id="thora-title">Managing the fluid: Thoracentesis</h2>
@@ -179,6 +222,75 @@
         </li>
       </ul>
 
+      <div class="walk" id="walk">
+        <div class="journey-head">
+          <h3 class="widget-title">Step-by-step: what happens during thoracentesis</h3>
+          <p class="widget-sub">Tap a step, or use Previous and Next.</p>
+        </div>
+        <ol class="walk-steps" role="tablist" aria-label="Thoracentesis steps">
+          <li><button type="button" role="tab" class="walk-tab" id="wk-tab-1" aria-controls="wk-panel-1" aria-selected="true"><span>1</span>Ultrasound Guidance</button></li>
+          <li><button type="button" role="tab" class="walk-tab" id="wk-tab-2" aria-controls="wk-panel-2" aria-selected="false" tabindex="-1"><span>2</span>Gentle Drainage</button></li>
+          <li><button type="button" role="tab" class="walk-tab" id="wk-tab-3" aria-controls="wk-panel-3" aria-selected="false" tabindex="-1"><span>3</span>Lab Testing</button></li>
+          <li><button type="button" role="tab" class="walk-tab" id="wk-tab-4" aria-controls="wk-panel-4" aria-selected="false" tabindex="-1"><span>4</span>Needle Removed</button></li>
+        </ol>
+        <div class="walk-panels">
+          <div role="tabpanel" class="walk-panel" id="wk-panel-1" aria-labelledby="wk-tab-1">
+            <div class="walk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 10c1.5-2 3.5-2 5 0s3.5 2 5 0"/></svg></div>
+            <div><p class="ms-kicker">Step 1 of 4</p><h4>Ultrasound guidance</h4><p>Before and during the procedure, ultrasound is used to see exactly where the fluid is. This helps the doctor choose the safest spot to enter and lowers the chance of complications.</p></div>
+          </div>
+          <div role="tabpanel" class="walk-panel" id="wk-panel-2" aria-labelledby="wk-tab-2" hidden>
+            <div class="walk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c-1 4-5 6.5-5 11a5 5 0 0 0 10 0c0-4.5-4-7-5-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
+            <div><p class="ms-kicker">Step 2 of 4</p><h4>Gentle drainage</h4><p>A needle or small catheter removes the fluid. The amount is usually limited to about <strong>1–1.5 liters</strong> per session, and drainage is stopped if chest pain or tightness develops. As fluid leaves, the lung can expand again and breathing often feels easier.</p></div>
+          </div>
+          <div role="tabpanel" class="walk-panel" id="wk-panel-3" aria-labelledby="wk-tab-3" hidden>
+            <div class="walk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg></div>
+            <div><p class="ms-kicker">Step 3 of 4</p><h4>Lab testing</h4><p>The removed fluid is sent to the laboratory. Tests such as <abbr title="Adenosine deaminase">ADA</abbr> (adenosine deaminase), along with other fluid analysis, help confirm that TB is the cause.</p></div>
+          </div>
+          <div role="tabpanel" class="walk-panel" id="wk-panel-4" aria-labelledby="wk-tab-4" hidden>
+            <div class="walk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div><p class="ms-kicker">Step 4 of 4</p><h4>Needle removed</h4><p>The needle or catheter is taken out afterward — nothing stays in place. The small puncture heals within a few days. Fluid may partly return while treatment works, but the anti-TB medicines address the cause.</p></div>
+          </div>
+        </div>
+        <div class="walk-nav">
+          <button type="button" class="btn btn-ghost" id="wkPrev">← Previous</button>
+          <span class="walk-count" id="wkCount" aria-live="polite">Step 1 of 4</span>
+          <button type="button" class="btn btn-primary" id="wkNext">Next →</button>
+        </div>
+      </div>
+
+      <div class="compare" id="compare">
+        <div class="journey-head">
+          <h3 class="widget-title">Compare: Thoracentesis vs. Chest Tube</h3>
+          <p class="widget-sub">Tap each option to see how they differ.</p>
+        </div>
+        <div class="seg seg-compare" role="group" aria-label="Compare procedures">
+          <button type="button" class="seg-btn" data-cmp="thora" aria-pressed="true">Thoracentesis</button>
+          <button type="button" class="seg-btn" data-cmp="tube" aria-pressed="false">Chest Tube</button>
+          <button type="button" class="seg-btn" data-cmp="both" aria-pressed="false">Side by Side</button>
+        </div>
+        <div class="cmp-grid" data-view="thora" id="cmpGrid">
+          <article class="cmp-card cmp-thora">
+            <p class="cmp-tag">Temporary</p>
+            <h4>Thoracentesis</h4>
+            <ul>
+              <li>A needle or small catheter removes fluid, guided by ultrasound.</li>
+              <li>Gives rapid relief of shortness of breath and samples for tests (e.g., ADA).</li>
+              <li>Usually limited to about 1–1.5 liters per session.</li>
+              <li>The needle is removed afterward — nothing is left in place.</li>
+            </ul>
+          </article>
+          <article class="cmp-card cmp-tube">
+            <p class="cmp-tag">Only for specific situations</p>
+            <h4>Chest Tube</h4>
+            <ul>
+              <li>A tube placed into the chest to drain fluid continuously.</li>
+              <li>Considered only if the fluid is pocketed, becomes pus (<strong>empyema</strong>), or persists severely.</li>
+              <li>Not the usual approach for ordinary tuberculous pleural fluid.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
       <aside class="callout callout-navy">
         <p class="callout-title">Why a chest tube is different</p>
         <p>Thoracentesis is <strong>not the same as a chest tube</strong>. A chest tube is considered only if the fluid is pocketed, becomes pus (<strong>empyema</strong>), or persists severely.</p>
@@ -186,7 +298,7 @@
     </section>
 
     <!-- 4 -->
-    <section id="permanent" class="card" aria-labelledby="perm-title">
+    <section id="permanent" class="card reveal" aria-labelledby="perm-title">
       <div class="section-head">
         <span class="num" aria-hidden="true">04</span>
         <h2 id="perm-title">Does thoracentesis have a permanent effect?</h2>
@@ -205,10 +317,22 @@
         <p class="callout-title">No permanent structural effect from the procedure</p>
         <p>Any remaining pleural thickening after a large TB effusion comes from the <strong>infection and inflammation</strong>, not from the thoracentesis.</p>
       </aside>
+
+      <div class="qa" data-qa-group>
+        <h3 class="widget-title qa-title">Questions families often ask</h3>
+        <details class="qa-item">
+          <summary><span class="qa-q">Does thoracentesis leave a permanent effect?</span><span class="qa-chev" aria-hidden="true"></span></summary>
+          <div class="qa-a"><p><strong>No.</strong> The small puncture heals in a few days, and there is no lasting structural change from the procedure itself when it is done properly. Any residual pleural thickening after a large TB effusion comes from the infection and inflammation, not from the procedure.</p></div>
+        </details>
+        <details class="qa-item">
+          <summary><span class="qa-q">Are complications common?</span><span class="qa-chev" aria-hidden="true"></span></summary>
+          <div class="qa-a"><p>No — they are rare when ultrasound guidance is used. Possible complications include pneumothorax (air leaking around the lung), bleeding, infection, and re-expansion issues. These are uncommon and almost always resolve.</p></div>
+        </details>
+      </div>
     </section>
 
     <!-- 5 -->
-    <section id="operation" class="card" aria-labelledby="op-title">
+    <section id="operation" class="card reveal" aria-labelledby="op-title">
       <div class="section-head">
         <span class="num" aria-hidden="true">05</span>
         <h2 id="op-title">When is an operation needed?</h2>
@@ -222,10 +346,46 @@
         <p>The typical operation is <strong>decortication</strong> (removing the peel), preferably done by <strong>VATS</strong> (video-assisted, minimally invasive surgery) when possible.</p>
         <p>The decision is made by the doctors, based on imaging, how well treatment is working, and the patient’s overall condition.</p>
       </div>
+
+      <div class="qa" data-qa-group>
+        <details class="qa-item">
+          <summary><span class="qa-q">When is an operation actually needed?</span><span class="qa-chev" aria-hidden="true"></span></summary>
+          <div class="qa-a"><p>Only for complications: tuberculous empyema that doesn’t drain well, or trapped lung / fibrothorax (a thick fibrous peel preventing the lung from expanding) with significant symptoms after medical treatment. Ordinary fluid is treated with medicines, not surgery.</p></div>
+        </details>
+        <details class="qa-item">
+          <summary><span class="qa-q">What does the operation involve?</span><span class="qa-chev" aria-hidden="true"></span></summary>
+          <div class="qa-a"><p><strong>Decortication</strong> — removing the thick fibrous peel so the lung can expand again — preferably by <strong>VATS</strong> (minimally invasive, video-assisted surgery) if possible. The decision is made by the doctors based on imaging, response to treatment, and overall condition.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Questions checklist -->
+    <section id="questions" class="card reveal" aria-labelledby="q-title">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">06</span>
+        <h2 id="q-title">Questions to ask your doctor</h2>
+      </div>
+      <div class="prose">
+        <p>Before a visit, it can help to note what you would like to ask. Tap a question to check it off — your ticks are saved on this device.</p>
+      </div>
+      <ul class="checklist" id="checklist">
+        <li><label><input type="checkbox" data-q="0"><span class="box" aria-hidden="true"></span><span class="qtext">Is the fluid caused by TB, and what did the fluid tests (such as ADA) show?</span></label></li>
+        <li><label><input type="checkbox" data-q="1"><span class="box" aria-hidden="true"></span><span class="qtext">How long will the anti-TB medicines need to be taken, and what should we watch for?</span></label></li>
+        <li><label><input type="checkbox" data-q="2"><span class="box" aria-hidden="true"></span><span class="qtext">If the fluid comes back or breathing is still difficult, will thoracentesis be repeated?</span></label></li>
+        <li><label><input type="checkbox" data-q="3"><span class="box" aria-hidden="true"></span><span class="qtext">Is there any sign of a complication, such as pocketed fluid, pus (empyema), or a trapped lung?</span></label></li>
+        <li><label><input type="checkbox" data-q="4"><span class="box" aria-hidden="true"></span><span class="qtext">Who should we contact if breathing suddenly becomes much more difficult?</span></label></li>
+      </ul>
+      <div class="check-foot">
+        <div class="check-progress" aria-live="polite"><span class="cp-bar"><span id="cpFill"></span></span><span id="cpText">0 of 5 checked</span></div>
+        <div class="check-actions">
+          <button type="button" class="btn btn-ghost" id="clearChecks">Clear ticks</button>
+          <button type="button" class="btn btn-primary" id="printBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg>Print / Save as PDF</button>
+        </div>
+      </div>
     </section>
 
     <!-- Disclaimer -->
-    <section class="disclaimer" aria-labelledby="disc-title">
+    <section class="disclaimer reveal" aria-labelledby="disc-title">
       <div class="disc-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>
       </div>
@@ -240,5 +400,7 @@
       <p>For patients and families · General information about lung TB with pleural effusion</p>
     </footer>
   </main>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
