@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duality — Understanding Bipolar &amp; Mild Dextroscoliosis</title>
+  <meta name="description" content="A calm, beginner-friendly, interactive guide to understanding bipolar disorder and mild dextroscoliosis: daily tips, do's and don'ts, relationship care, and mind-body well-being.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1220">
+  <script>
+  (function () {
+    var t = "dark";
+    try {
+      var q = new URLSearchParams(location.search).get("theme");
+      if (q === "light" || q === "dark") t = q;
+      else {
+        var s = localStorage.getItem("yabisha-theme");
+        if (s === "light" || s === "dark") t = s;
+      }
+    } catch (e) {}
+    var r = document.documentElement;
+    r.setAttribute("data-theme", t);
+    r.classList.add("js");
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = t === "light" ? "#faf7fd" : "#0b1220";
+  })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23162238'/%3E%3Ccircle cx='11.5' cy='10' r='3.2' fill='%23d8b4fe'/%3E%3Ccircle cx='20.5' cy='10' r='3.2' fill='%23d8b4fe'/%3E%3Ccircle cx='16' cy='16.8' r='8.2' fill='%23ede9fe'/%3E%3Ccircle cx='13.2' cy='15.6' r='1.1' fill='%232a2238'/%3E%3Ccircle cx='18.8' cy='15.6' r='1.1' fill='%232a2238'/%3E%3Cpath d='M14.4 18.8c.9.9 2.3.9 3.2 0' fill='none' stroke='%236d4c9c' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="../fonts/source-serif-semibold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <circle cx="9.2" cy="8.4" r="3.1" fill="currentColor" opacity="0.35"/>
+            <circle cx="18.8" cy="8.4" r="3.1" fill="currentColor" opacity="0.35"/>
+            <circle cx="14" cy="15.2" r="7.4" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="11.6" cy="14.2" r="1" fill="currentColor"/>
+            <circle cx="16.4" cy="14.2" r="1" fill="currentColor"/>
+            <path d="M12.6 17c.8.8 2 .8 2.8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Duality <span>Mind &amp; Spine</span></span>
+      </a>
+
+      <nav class="pills" aria-label="On this page">
+        <a href="#bipolar" data-nav="bipolar"><span>1</span><b>Bipolar</b></a>
+        <a href="#spine" data-nav="spine"><span>2</span><b>Spine</b></a>
+        <a href="#dos-donts" data-nav="dos-donts"><span>3</span><b>Do &amp; Don't</b></a>
+        <a href="#relationships" data-nav="relationships"><span>4</span><b>Together</b></a>
+        <a href="#rhythm" data-nav="rhythm"><span>5</span><b>Rhythm</b></a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to Lavender Light theme" title="Switch theme">
+        <span class="tt-track" aria-hidden="true">
+          <span class="tt-thumb"></span>
+          <span class="tt-ico tt-snow">❄️</span>
+          <span class="tt-ico tt-lav">💜</span>
+        </span>
+        <span class="tt-label" id="themeLabel">Snowy Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="eyebrow">
+        <span class="plush-charm" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="11" cy="10.5" r="4.2" class="plush-ear"/>
+            <circle cx="25" cy="10.5" r="4.2" class="plush-ear"/>
+            <circle cx="11" cy="10.5" r="2.1" class="plush-inner-ear"/>
+            <circle cx="25" cy="10.5" r="2.1" class="plush-inner-ear"/>
+            <ellipse cx="18" cy="19.5" rx="10.5" ry="9.8" class="plush-face"/>
+            <circle cx="14.2" cy="18.2" r="1.3" class="plush-eye"/>
+            <circle cx="21.8" cy="18.2" r="1.3" class="plush-eye"/>
+            <ellipse cx="11.6" cy="20.4" rx="1.9" ry="1.1" class="plush-blush"/>
+            <ellipse cx="24.4" cy="20.4" rx="1.9" ry="1.1" class="plush-blush"/>
+            <ellipse cx="18" cy="20.4" rx="2.7" ry="2.1" class="plush-muzzle"/>
+            <path d="M16.8 20.1c.6.7 1.8.7 2.4 0" class="plush-smile" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M18 26.7c-.2-.2-2-1.3-2-2.4 0-.7.5-1.1 1.1-1.1.4 0 .7.2.9.5.2-.3.5-.5.9-.5.6 0 1.1.4 1.1 1.1 0 1.1-1.8 2.2-2 2.4z" class="plush-heart"/>
+          </svg>
+        </span>
+        <span>A Gentle Beginner's Guide &middot; Staging Preview</span>
+      </div>
+
+      <h1>Understanding Bipolar &amp; Mild Dextroscoliosis</h1>
+      <p class="hero-lead">
+        A warm, plain-English companion for patients, partners, and loved ones—exploring emotional rhythm, gentle spine comfort, everyday care, and how to support each other with kindness.
+      </p>
+
+      <div class="topic-chips" aria-label="Quick topic jumps">
+        <a class="chip" href="#bipolar"><span aria-hidden="true">🌊</span> Mood &amp; Energy Waves</a>
+        <a class="chip" href="#spine"><span aria-hidden="true">🌿</span> Mild Rightward Curve</a>
+        <a class="chip" href="#dos-donts"><span aria-hidden="true">✓</span> Practical Do's &amp; Don'ts</a>
+        <a class="chip" href="#relationships"><span aria-hidden="true">💜</span> Relationship Care</a>
+        <a class="chip" href="#rhythm"><span aria-hidden="true">✨</span> Daily Rhythm &amp; Checklist</a>
+      </div>
+
+      <div class="duality-strip">
+        <div class="duality-badge">Why "Duality"?</div>
+        <p>
+          <strong>Mind and body quietly look out for each other.</strong> Steady sleep restores both mood chemistry and back muscles; gentle movement lifts emotional energy while supporting a mild spinal curve; and calming stress softens shoulder and upper-back tension.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" class="wrap main">
+
+    <!-- ==================== SECTION 1: BIPOLAR ==================== -->
+    <section class="section reveal" id="bipolar" aria-labelledby="h-bipolar">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <div>
+          <h2 id="h-bipolar">Understanding Bipolar Disorder</h2>
+          <p class="sec-sub">A medical condition of mood, energy, and sleep rhythm—not a personality flaw or lack of willpower.</p>
+        </div>
+      </div>
+
+      <div class="card prose-card">
+        <p>
+          Everyone has good days and hard days. With <strong>bipolar disorder</strong>, the brain's internal mood and energy thermostat shifts more intensely—moving between periods of <strong>elevated, fast energy</strong> (<em>hypomania</em> or <em>mania</em>) and periods of <strong>heavy, low energy</strong> (<em>depression</em>), with <strong>steady baseline seasons</strong> in between.
+        </p>
+        <p>
+          With the right care plan—consistent sleep, thoughtful medication, therapy, and supportive people—many individuals live deeply steady, creative, and fulfilling lives.
+        </p>
+      </div>
+
+      <!-- Interactive Mood & Energy Wave -->
+      <div class="card interactive-card" id="moodWaveCard" data-mood="steady">
+        <div class="ic-head">
+          <div>
+            <span class="ic-kicker">Interactive Explorer</span>
+            <h3>The Mood &amp; Energy Wave</h3>
+          </div>
+          <p class="ic-hint">Tap a phase below to see how it feels and what helps.</p>
+        </div>
+
+        <div class="mood-controls" role="tablist" aria-label="Bipolar mood phases">
+          <button type="button" class="seg-btn" role="tab" id="mood-tab-steady" aria-selected="true" aria-controls="mood-panel" data-mood="steady">
+            <span class="dot dot-steady" aria-hidden="true"></span>Steady Ground
+          </button>
+          <button type="button" class="seg-btn" role="tab" id="mood-tab-high" aria-selected="false" aria-controls="mood-panel" data-mood="high">
+            <span class="dot dot-high" aria-hidden="true"></span>Rising / High Energy
+          </button>
+          <button type="button" class="seg-btn" role="tab" id="mood-tab-low" aria-selected="false" aria-controls="mood-panel" data-mood="low">
+            <span class="dot dot-low" aria-hidden="true"></span>Heavy / Low Energy
+          </button>
+        </div>
+
+        <figure class="wave-stage" aria-label="Interactive illustration of mood and energy phases">
+          <svg viewBox="0 0 640 190" class="wave-svg" role="img" aria-labelledby="waveTitle">
+            <title id="waveTitle">Mood and energy wave showing steady ground, rising energy, and heavy low energy</title>
+            <defs>
+              <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" class="wg-steady"/>
+                <stop offset="48%" class="wg-high"/>
+                <stop offset="100%" class="wg-low"/>
+              </linearGradient>
+              <linearGradient id="bandGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Soft horizontal guide lines -->
+            <line x1="24" y1="42" x2="616" y2="42" class="wave-grid"/>
+            <line x1="24" y1="95" x2="616" y2="95" class="wave-mid"/>
+            <line x1="24" y1="148" x2="616" y2="148" class="wave-grid"/>
+
+            <!-- Highlight zone band -->
+            <rect id="waveZone" x="28" y="18" width="184" height="154" rx="18" class="wave-zone"/>
+
+            <!-- Gentle baseline curve -->
+            <path d="M 28 95 C 90 95, 130 95, 196 95 C 250 95, 276 38, 336 38 C 396 38, 424 148, 504 148 C 556 148, 584 114, 612 100"
+                  fill="none" stroke="url(#waveGrad)" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Phase labels -->
+            <text x="120" y="176" text-anchor="middle" class="wave-lbl" data-wlbl="steady">Steady Ground</text>
+            <text x="336" y="176" text-anchor="middle" class="wave-lbl" data-wlbl="high">Rising / High</text>
+            <text x="504" y="176" text-anchor="middle" class="wave-lbl" data-wlbl="low">Heavy / Low</text>
+
+            <!-- Interactive glowing marker -->
+            <g id="waveMarker" transform="translate(120, 95)">
+              <circle r="16" class="marker-halo"/>
+              <circle r="7.5" class="marker-core"/>
+            </g>
+          </svg>
+          <figcaption class="wave-cap" id="waveCap">
+            <strong>Steady Ground:</strong> Balanced energy, restful sleep, and clear day-to-day focus—the best time to build gentle routines.
+          </figcaption>
+        </figure>
+
+        <div class="mood-grid" id="mood-panel" role="tabpanel" aria-labelledby="mood-tab-steady">
+          <article class="mini-card">
+            <h4>What it can feel like inside</h4>
+            <p id="moodInside">Thoughts feel paced, sleep is reasonably restorative, and daily tasks feel manageable. Ordinary ups and downs still happen, without pulling you to extremes.</p>
+          </article>
+          <article class="mini-card">
+            <h4>What helps right now</h4>
+            <p id="moodHelps">Keep your sleep and wake times steady, stay consistent with medication and therapy, and note your personal early warning signs while everything feels calm.</p>
+          </article>
+          <article class="mini-card">
+            <h4>How a loved one can respond</h4>
+            <p id="moodLoved">Enjoy ordinary moments together, celebrate consistency, and gently talk about a "support plan" while you're both relaxed—so you already know what helps on harder days.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 3 Foundations of Steadiness -->
+      <div class="three-col">
+        <article class="card info-card">
+          <span class="ico-pill" aria-hidden="true">🌙</span>
+          <h3>Sleep &amp; Social Rhythm</h3>
+          <p>
+            The brain's mood system is closely tied to your circadian clock. Going to bed, waking up, and eating around the same times each day (a core idea from <em>Interpersonal and Social Rhythm Therapy</em>) helps buffer against mood swings.
+          </p>
+        </article>
+        <article class="card info-card">
+          <span class="ico-pill" aria-hidden="true">💊</span>
+          <h3>Medication + Therapy</h3>
+          <p>
+            Prescribed mood stabilizers or other medicines quiet extreme shifts, while therapy builds everyday coping skills. <strong>Never stop medication abruptly</strong>—even when feeling well—without a doctor's guidance, as sudden stops can trigger a rebound episode.
+          </p>
+        </article>
+        <article class="card info-card">
+          <span class="ico-pill" aria-hidden="true">🧭</span>
+          <h3>Early Warning Cues</h3>
+          <p>
+            Spotting subtle shifts early makes care much easier: needing far less sleep without feeling tired, talking faster, sudden irritability, or quietly withdrawing from friends and meals. Early tweaks can prevent a full wave.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: MILD DEXTROSCOLIOSIS ==================== -->
+    <section class="section reveal" id="spine" aria-labelledby="h-spine">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <div>
+          <h2 id="h-spine">Understanding Mild Dextroscoliosis</h2>
+          <p class="sec-sub">A gentle sideways curve of the spine to the right—common, manageable, and rarely serious.</p>
+        </div>
+      </div>
+
+      <div class="card prose-card">
+        <p>
+          The medical name sounds intimidating, so let's break it into simple pieces: <strong>"dextro"</strong> means <em>to the right</em>, and <strong>"scoliosis"</strong> means a sideways curve of the spine—most commonly in the upper-to-mid back (thoracic area). <strong>"Mild"</strong> usually refers to a small curve (roughly 10°–25° on an X-ray).
+        </p>
+        <div class="callout callout-calm">
+          <strong>Reassuring truth:</strong> Mild dextroscoliosis is very common. In adults, mild curves rarely worsen dramatically and <strong>almost never require surgery</strong>. Most people manage occasional stiffness or uneven muscle fatigue with everyday posture habits and gentle core-and-back movement.
+        </div>
+      </div>
+
+      <!-- Interactive Spine Visual & Comfort Explorer -->
+      <div class="card interactive-card" id="spineCard" data-spine="mild">
+        <div class="ic-head">
+          <div>
+            <span class="ic-kicker">Interactive Visual</span>
+            <h3>How Gentle a Mild Curve Looks</h3>
+          </div>
+          <div class="toggle-group" role="group" aria-label="Spine alignment view">
+            <button type="button" class="seg-btn seg-sm" data-spine="neutral" aria-pressed="false">Neutral Alignment</button>
+            <button type="button" class="seg-btn seg-sm" data-spine="mild" aria-pressed="true">Mild Rightward Curve</button>
+          </div>
+        </div>
+
+        <div class="spine-layout">
+          <figure class="spine-stage" aria-label="Illustration comparing neutral spine alignment and mild rightward curve">
+            <svg viewBox="0 0 240 280" class="spine-svg" role="img" aria-labelledby="spineTitle">
+              <title id="spineTitle">Back view showing neutral spine versus a mild rightward thoracic curve</title>
+              <!-- Soft torso silhouette -->
+              <path d="M 52 54 C 72 40, 168 40, 188 54 C 202 64, 206 94, 198 134 C 190 174, 180 202, 184 248 L 56 248 C 60 202, 50 174, 42 134 C 34 94, 38 64, 52 54 Z" class="torso-shape"/>
+              <!-- Center reference line -->
+              <line x1="120" y1="30" x2="120" y2="254" class="center-ref" stroke-dasharray="4 5"/>
+              <!-- Shoulder balance hint -->
+              <line x1="62" y1="68" x2="178" y2="68" class="shoulder-ref"/>
+              <!-- Animated Spine Path -->
+              <path id="spinePath" d="M 120 42 C 120 74, 134 106, 134 134 C 134 162, 120 194, 120 240" class="spine-curve"/>
+              <!-- Vertebrae beads -->
+              <g id="vertebraeGroup" class="vertebrae">
+                <circle cx="120" cy="48" r="4.3"/>
+                <circle cx="122" cy="68" r="4.4"/>
+                <circle cx="127" cy="88" r="4.5"/>
+                <circle cx="132" cy="108" r="4.6"/>
+                <circle cx="134" cy="128" r="4.8" class="v-apex"/>
+                <circle cx="132" cy="148" r="4.6"/>
+                <circle cx="127" cy="168" r="4.5"/>
+                <circle cx="122" cy="188" r="4.6"/>
+                <circle cx="120" cy="208" r="4.8"/>
+                <circle cx="120" cy="228" r="5"/>
+              </g>
+              <!-- Subtle R/L markers -->
+              <text x="34" y="266" class="rl-lbl">Left</text>
+              <text x="206" y="266" text-anchor="end" class="rl-lbl">Right</text>
+            </svg>
+            <figcaption class="spine-cap" id="spineCap">
+              <strong>Mild Rightward Curve (10°–25°):</strong> A subtle, gentle curve toward the right in the mid-back. Mostly noticeable only on an X-ray or as mild muscle tiredness on one side.
+            </figcaption>
+          </figure>
+
+          <div class="comfort-box">
+            <span class="ic-kicker">Everyday Spine Comfort</span>
+            <h4>Tap a daily moment for gentle tips</h4>
+            <div class="comfort-tabs" role="tablist" aria-label="Daily spine comfort focus">
+              <button type="button" class="comfort-btn" role="tab" id="cf-tab-desk" aria-selected="true" aria-controls="cf-panel" data-comfort="desk">🪑 Sitting &amp; Desk</button>
+              <button type="button" class="comfort-btn" role="tab" id="cf-tab-sleep" aria-selected="false" aria-controls="cf-panel" data-comfort="sleep">🛏️ Sleeping</button>
+              <button type="button" class="comfort-btn" role="tab" id="cf-tab-move" aria-selected="false" aria-controls="cf-panel" data-comfort="move">🎒 Moving &amp; Carrying</button>
+            </div>
+            <div class="comfort-panel" id="cf-panel" role="tabpanel" aria-labelledby="cf-tab-desk">
+              <h5 id="cfTitle">Sitting &amp; Desk Comfort</h5>
+              <ul id="cfList" class="clean-list">
+                <li>Keep screens near eye level and feet resting flat so your upper back doesn't have to crane forward.</li>
+                <li>Tuck a small rolled towel or soft cushion behind your lower back if your chair feels hollow.</li>
+                <li>Change positions every 45–60 minutes—stand, roll your shoulders, or walk for two minutes.</li>
+              </ul>
+              <p class="cf-note" id="cfNote">Remember: relaxed, supported movement beats forcing yourself into a stiff "military straight" posture.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: DO'S & DON'TS ==================== -->
+    <section class="section reveal" id="dos-donts" aria-labelledby="h-dos">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <div>
+          <h2 id="h-dos">Practical Do's &amp; Don'ts</h2>
+          <p class="sec-sub">Clear, everyday habits that help—and common traps to gently skip.</p>
+        </div>
+      </div>
+
+      <div class="card interactive-card">
+        <div class="filter-bar">
+          <div class="filter-group" role="group" aria-label="Filter tips by topic">
+            <button type="button" class="pill-filter is-active" data-cat="all" aria-pressed="true">All</button>
+            <button type="button" class="pill-filter" data-cat="bipolar" aria-pressed="false">Bipolar</button>
+            <button type="button" class="pill-filter" data-cat="spine" aria-pressed="false">Mild Dextroscoliosis</button>
+            <button type="button" class="pill-filter" data-cat="rhythm" aria-pressed="false">Everyday Rhythm</button>
+          </div>
+          <div class="view-group" role="group" aria-label="Filter by Do or Don't">
+            <button type="button" class="view-btn is-active" data-side="both" aria-pressed="true">Both</button>
+            <button type="button" class="view-btn" data-side="do" aria-pressed="false">What Helps</button>
+            <button type="button" class="view-btn" data-side="dont" aria-pressed="false">Avoid</button>
+          </div>
+        </div>
+
+        <div class="dodont-grid" id="doDontGrid" data-view="both">
+          <div class="dd-col dd-do">
+            <h3 class="dd-head"><span class="dd-badge do-badge" aria-hidden="true">✓</span> What Helps (Do)</h3>
+            <ul class="dd-list">
+              <li data-topic="bipolar">
+                <span class="tag tag-bipolar">Bipolar</span>
+                <p><strong>Protect a steady sleep-wake window</strong>—waking up around the same hour each morning anchors mood stability.</p>
+              </li>
+              <li data-topic="bipolar">
+                <span class="tag tag-bipolar">Bipolar</span>
+                <p><strong>Take prescribed medications consistently</strong> and speak openly with your doctor if side effects bother you.</p>
+              </li>
+              <li data-topic="bipolar">
+                <span class="tag tag-bipolar">Bipolar</span>
+                <p><strong>Keep a 1-minute mood &amp; sleep note</strong> so you and your care team can spot gentle patterns early.</p>
+              </li>
+              <li data-topic="spine">
+                <span class="tag tag-spine">Spine</span>
+                <p><strong>Enjoy symmetric, low-impact movement</strong> like walking, swimming, Pilates, or PT-guided core stability exercises.</p>
+              </li>
+              <li data-topic="spine">
+                <span class="tag tag-spine">Spine</span>
+                <p><strong>Switch positions often</strong> and stretch tight chest and upper-back muscles after long screen sessions.</p>
+              </li>
+              <li data-topic="rhythm">
+                <span class="tag tag-rhythm">Rhythm</span>
+                <p><strong>Pair physical comfort with emotional calm</strong>—a warm shower, gentle stretch, and dim lighting before bed help both.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="dd-col dd-dont">
+            <h3 class="dd-head"><span class="dd-badge dont-badge" aria-hidden="true">✕</span> What to Avoid (Don't)</h3>
+            <ul class="dd-list">
+              <li data-topic="bipolar">
+                <span class="tag tag-bipolar">Bipolar</span>
+                <p><strong>Don't stop or change mood medicines abruptly</strong> just because you feel steady—always adjust together with a doctor.</p>
+              </li>
+              <li data-topic="bipolar">
+                <span class="tag tag-bipolar">Bipolar</span>
+                <p><strong>Don't brush off repeated short nights of sleep</strong> or rising restlessness; early check-ins prevent bigger waves.</p>
+              </li>
+              <li data-topic="bipolar">
+                <span class="tag tag-bipolar">Bipolar</span>
+                <p><strong>Don't lean on alcohol, heavy caffeine, or all-nighters</strong> to push through fatigue or "even out" energy.</p>
+              </li>
+              <li data-topic="spine">
+                <span class="tag tag-spine">Spine</span>
+                <p><strong>Don't routinely haul heavy bags on one shoulder</strong> or stay slumped in one spot for hours without breaks.</p>
+              </li>
+              <li data-topic="spine">
+                <span class="tag tag-spine">Spine</span>
+                <p><strong>Don't jump into heavy one-sided lifting or extreme spinal twists</strong> without warming up and checking form.</p>
+              </li>
+              <li data-topic="rhythm">
+                <span class="tag tag-rhythm">Rhythm</span>
+                <p><strong>Don't panic over a mild curve or a rough day</strong>—steadiness is built through gentle consistency, not perfection.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: RELATIONSHIPS ==================== -->
+    <section class="section reveal" id="relationships" aria-labelledby="h-rel">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <div>
+          <h2 id="h-rel">Relationship &amp; Loved-One Guide</h2>
+          <p class="sec-sub">Being a warm, steady teammate—without feeling like you have to "fix" everything.</p>
+        </div>
+      </div>
+
+      <div class="card interactive-card" id="relCard">
+        <div class="ic-head">
+          <div>
+            <span class="ic-kicker">Interactive Scenarios</span>
+            <h3>How to Show Up in Real Moments</h3>
+          </div>
+          <p class="ic-hint">Choose a moment to see what feels supportive versus what tends to hurt.</p>
+        </div>
+
+        <div class="scenario-tabs" role="tablist" aria-label="Relationship scenarios">
+          <button type="button" class="sc-btn" role="tab" id="sc-tab-low" aria-selected="true" aria-controls="sc-panel" data-scenario="low">🌧️ Feeling low or withdrawn</button>
+          <button type="button" class="sc-btn" role="tab" id="sc-tab-high" aria-selected="false" aria-controls="sc-panel" data-scenario="high">⚡ Energy racing or sleep drops</button>
+          <button type="button" class="sc-btn" role="tab" id="sc-tab-back" aria-selected="false" aria-controls="sc-panel" data-scenario="back">🌿 Back tension or fatigue</button>
+          <button type="button" class="sc-btn" role="tab" id="sc-tab-love" aria-selected="false" aria-controls="sc-panel" data-scenario="love">💜 Everyday love &amp; boundaries</button>
+        </div>
+
+        <div class="scenario-panel" id="sc-panel" role="tabpanel" aria-labelledby="sc-tab-low">
+          <p class="sc-intro" id="scIntro">
+            Low days can make even simple replies feel heavy. Presence and gentleness matter far more than pep talks.
+          </p>
+          <div class="sc-grid">
+            <div class="sc-box sc-try">
+              <h4><span aria-hidden="true">💜</span> Try saying or doing</h4>
+              <ul id="scTry" class="clean-list">
+                <li><em>"You don't have to pretend you're okay with me. I'm right here—want quiet company or a warm drink?"</em></li>
+                <li>Offer tiny, low-pressure help (bringing water, sitting nearby, handling one small chore).</li>
+                <li>Remind them gently that this heavy wave will pass, without rushing them out of it.</li>
+              </ul>
+            </div>
+            <div class="sc-box sc-skip">
+              <h4><span aria-hidden="true">✕</span> Better to skip</h4>
+              <ul id="scSkip" class="clean-list">
+                <li><em>"Just cheer up"</em> or <em>"Everyone gets sad sometimes"</em>—it can make them feel unseen.</li>
+                <li>Taking quietness or low energy personally as a sign they don't care about you.</li>
+                <li>Listing five rapid-fire fixes when they mostly need a safe place to exhale.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-soft">
+          <strong>A gentle note for partners &amp; family:</strong> You are allowed to rest, keep your own friendships, and hold kind, clear boundaries. Taking care of yourself is part of loving them well for the long run.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: HEALTH, RHYTHM & CHECKLIST ==================== -->
+    <section class="section reveal" id="rhythm" aria-labelledby="h-rhythm">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <div>
+          <h2 id="h-rhythm">Health, Well-Being &amp; Daily Rhythm</h2>
+          <p class="sec-sub">Small, repeatable habits that nurture both a steady mind and a comfortable back.</p>
+        </div>
+      </div>
+
+      <div class="pillar-grid">
+        <article class="card pillar-card">
+          <span class="ico-pill" aria-hidden="true">🌙</span>
+          <h3>Sleep Anchor</h3>
+          <p>Aim for a calm wind-down and consistent wake time. A supportive mattress and a pillow between or under your knees let both brain and spine truly rest.</p>
+        </article>
+        <article class="card pillar-card">
+          <span class="ico-pill" aria-hidden="true">🌊</span>
+          <h3>Gentle Movement</h3>
+          <p>A 15–20 minute walk, easy swim, or guided core stretch boosts mood-regulating brain chemistry while strengthening the muscles that hug your spine.</p>
+        </article>
+        <article class="card pillar-card">
+          <span class="ico-pill" aria-hidden="true">🩺</span>
+          <h3>Care Team Partnership</h3>
+          <p>Think of your psychiatrist, therapist, primary doctor, or physical therapist as teammates. Bring honest notes about sleep, mood, and back comfort.</p>
+        </article>
+        <article class="card pillar-card">
+          <span class="ico-pill" aria-hidden="true">🫧</span>
+          <h3>Stress &amp; Muscle Relief</h3>
+          <p>Stress often settles right into the shoulders and mid-back. Warm compresses, slow breathing, and unhurried breaks soften tension before it builds.</p>
+        </article>
+      </div>
+
+      <!-- Interactive Saved Checklist -->
+      <div class="card interactive-card">
+        <div class="ic-head">
+          <div>
+            <span class="ic-kicker">Saved on This Device</span>
+            <h3>My Gentle Daily &amp; Doctor-Visit Checklist</h3>
+          </div>
+          <div class="cp-meta">
+            <span class="cp-pill" id="cpText">0 of 7 checked</span>
+            <button type="button" class="link-btn" id="cpReset">Reset</button>
+          </div>
+        </div>
+
+        <ul class="checklist" id="checklist">
+          <li><label><input type="checkbox" data-id="c1"><span>Kept my wake-up and wind-down times reasonably steady today</span></label></li>
+          <li><label><input type="checkbox" data-id="c2"><span>Took prescribed medications as directed (or noted any side effects to ask my doctor)</span></label></li>
+          <li><label><input type="checkbox" data-id="c3"><span>Did 10–20 minutes of gentle movement or spine-friendly stretching</span></label></li>
+          <li><label><input type="checkbox" data-id="c4"><span>Checked my desk/phone posture and carried bags evenly on both shoulders</span></label></li>
+          <li><label><input type="checkbox" data-id="c5"><span>Jotted down a quick 1-minute note on mood, energy, and sleep hours</span></label></li>
+          <li><label><input type="checkbox" data-id="c6"><span>Wrote down questions for my next doctor, therapist, or physical therapy visit</span></label></li>
+          <li><label><input type="checkbox" data-id="c7"><span>Gave myself kindness—progress is about gentle rhythm, not perfection</span></label></li>
+        </ul>
+      </div>
+
+      <!-- Calm Expandable Red Flags -->
+      <div class="card qa-card">
+        <div class="ic-head">
+          <div>
+            <span class="ic-kicker">Peace of Mind</span>
+            <h3>When to Check In With a Doctor</h3>
+          </div>
+          <p class="ic-hint">Tap to expand clear signs it's time to reach out.</p>
+        </div>
+
+        <details class="qa-item">
+          <summary><span>For Bipolar &amp; Emotional Safety</span><span class="qa-plus" aria-hidden="true"></span></summary>
+          <div class="qa-a">
+            <ul class="clean-list">
+              <li>Going <strong>2 or more nights</strong> with very little sleep while feeling unusually wired, restless, or sped up.</li>
+              <li>Feeling stuck in a heavy low that makes eating, sleeping, or basic daily care hard for more than a week or two.</li>
+              <li>Medication side effects that make you want to skip doses—your doctor can often adjust timing or dosage safely.</li>
+              <li><strong>Urgent care:</strong> If there are thoughts of self-harm, feeling unsafe, or losing touch with reality, reach out right away to a trusted person, local emergency services, or a crisis helpline (such as <strong>988</strong> in the US/Canada, or your country's local mental health crisis line).</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="qa-item">
+          <summary><span>For Mild Dextroscoliosis &amp; Spine Comfort</span><span class="qa-plus" aria-hidden="true"></span></summary>
+          <div class="qa-a">
+            <ul class="clean-list">
+              <li>New <strong>numbness, tingling, or weakness</strong> traveling into the arms, hands, legs, or feet.</li>
+              <li>Back pain that steadily worsens, doesn't ease with rest, or wakes you up at night.</li>
+              <li>A noticeable new shift in shoulder height, rib symmetry, or standing balance.</li>
+              <li>Any unexplained shortness of breath or chest tightness (always worth prompt medical evaluation).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <!-- Cozy Closing Card & Print Button -->
+      <div class="card closing-card">
+        <div class="closing-inner">
+          <span class="plush-charm plush-lg" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <circle cx="11" cy="10.5" r="4.2" class="plush-ear"/>
+              <circle cx="25" cy="10.5" r="4.2" class="plush-ear"/>
+              <circle cx="11" cy="10.5" r="2.1" class="plush-inner-ear"/>
+              <circle cx="25" cy="10.5" r="2.1" class="plush-inner-ear"/>
+              <ellipse cx="18" cy="19.5" rx="10.5" ry="9.8" class="plush-face"/>
+              <circle cx="14.2" cy="18.2" r="1.3" class="plush-eye"/>
+              <circle cx="21.8" cy="18.2" r="1.3" class="plush-eye"/>
+              <ellipse cx="11.6" cy="20.4" rx="1.9" ry="1.1" class="plush-blush"/>
+              <ellipse cx="24.4" cy="20.4" rx="1.9" ry="1.1" class="plush-blush"/>
+              <ellipse cx="18" cy="20.4" rx="2.7" ry="2.1" class="plush-muzzle"/>
+              <path d="M16.8 20.1c.6.7 1.8.7 2.4 0" class="plush-smile" stroke-width="1.25" stroke-linecap="round"/>
+              <path d="M18 26.7c-.2-.2-2-1.3-2-2.4 0-.7.5-1.1 1.1-1.1.4 0 .7.2.9.5.2-.3.5-.5.9-.5.6 0 1.1.4 1.1 1.1 0 1.1-1.8 2.2-2 2.4z" class="plush-heart"/>
+            </svg>
+          </span>
+          <div>
+            <h3>One steady breath, one gentle day at a time.</h3>
+            <p>You don't have to master everything overnight. Save this page on your phone, revisit whichever section you need, or print a clean copy for your next appointment.</p>
+          </div>
+          <button type="button" class="print-btn" id="printBtn">Print / Save as PDF</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p class="disclaimer">
+        <strong>Educational Disclaimer:</strong> This guide is general educational information grounded in standard clinical resources (WHO, NIMH, Mayo Clinic, NHS, Cleveland Clinic, and Scoliosis Research Society / AAOS). It is not a substitute for personal medical advice, diagnosis, or treatment. Always follow your doctor's or care team's guidance, and seek prompt care for urgent physical symptoms or crisis distress.
+      </p>
+      <p class="foot-meta">
+        <span>Duality Staging Preview</span> &middot; <a href="../">View Lung TB Guide</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
