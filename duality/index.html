@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Care Guide — Lung Fluid (TB), Bipolar &amp; Mild Dextroscoliosis</title>
-  <meta name="description" content="A calm, beginner-friendly, interactive personal care guide for understanding lung TB with pleural effusion, bipolar disorder, and mild dextroscoliosis.">
+  <title>Partner Care Guide — Loving &amp; Supporting Her Through Every Season</title>
+  <meta name="description" content="A warm, practical partner guide for supporting her through lung TB with pleural effusion, bipolar disorder, and mild dextroscoliosis.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0b1220">
   <script>
@@ -28,7 +28,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23162238'/%3E%3Ccircle cx='11.5' cy='10' r='3.2' fill='%23d8b4fe'/%3E%3Ccircle cx='20.5' cy='10' r='3.2' fill='%23d8b4fe'/%3E%3Ccircle cx='16' cy='16.8' r='8.2' fill='%23ede9fe'/%3E%3Ccircle cx='13.2' cy='15.6' r='1.1' fill='%232a2238'/%3E%3Ccircle cx='18.8' cy='15.6' r='1.1' fill='%232a2238'/%3E%3Cpath d='M14.4 18.8c.9.9 2.3.9 3.2 0' fill='none' stroke='%236d4c9c' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preload" href="../fonts/source-serif-semibold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="../fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
   <canvas id="snow" class="snow" aria-hidden="true"></canvas>
@@ -48,13 +48,14 @@
             <path d="M12.6 17c.8.8 2 .8 2.8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </span>
-        <span class="brand-text">Care Guide <span>One step at a time</span></span>
+        <span class="brand-text">Partner Guide <span>Showing up with care</span></span>
       </a>
 
-      <nav class="pills" aria-label="Switch topic">
-        <button type="button" data-nav-tab="tb" aria-selected="true"><span>1</span><b>Lung Fluid (TB)</b></button>
-        <button type="button" data-nav-tab="bipolar" aria-selected="false"><span>2</span><b>Bipolar</b></button>
-        <button type="button" data-nav-tab="spine" aria-selected="false"><span>3</span><b>Spine</b></button>
+      <nav class="pills" aria-label="On this page">
+        <a href="#scenarios" class="active"><span>1</span><b>Scenarios</b></a>
+        <a href="#partner-dd"><span>2</span><b>Do &amp; Don't</b></a>
+        <a href="#cues"><span>3</span><b>Early Cues</b></a>
+        <a href="#selfcare"><span>4</span><b>For You</b></a>
       </nav>
 
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to Light theme" title="Switch theme">
@@ -71,12 +72,12 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">Gentle Personal Guide</div>
-        <h1>Understanding Your Body &amp; Mind, <span class="h1-accent">One Topic at a Time</span></h1>
+        <div class="eyebrow">For Her Partner</div>
+        <h1>Loving &amp; Supporting Her <span class="h1-accent">With Steady Care</span></h1>
         <p class="lede">
-          Everything here is written calmly for you—clear, reassuring, and easy to read on your phone. Pick whichever tab you need right now so you never have to take in everything all at once.
+          A calm, practical companion for walking beside her through <strong>lung fluid (TB)</strong> recovery, <strong>bipolar</strong> mood waves, and <strong>mild dextroscoliosis</strong>—without trying to be her doctor, and without burning yourself out.
         </p>
-        <div class="chips" aria-label="Topics included">
+        <div class="chips" aria-label="Areas covered">
           <span class="chip"><span class="chip-dot"></span>Lung Fluid (TB)</span>
           <span class="chip"><span class="chip-dot chip-dot-2"></span>Bipolar</span>
           <span class="chip"><span class="chip-dot chip-dot-3"></span>Mild Dextroscoliosis</span>
@@ -98,611 +99,162 @@
           <path d="M16.8 20.1c.6.7 1.8.7 2.4 0" class="plush-smile" stroke-width="1.25" stroke-linecap="round"/>
           <path d="M18 26.7c-.2-.2-2-1.3-2-2.4 0-.7.5-1.1 1.1-1.1.4 0 .7.2.9.5.2-.3.5-.5.9-.5.6 0 1.1.4 1.1 1.1 0 1.1-1.8 2.2-2 2.4z" class="plush-heart"/>
         </svg>
-        <p class="plush-note">Breathe easy. Go at your own gentle pace.</p>
+        <p class="plush-note">Calm presence beats trying to fix everything.</p>
       </aside>
     </div>
   </section>
 
   <main id="main" class="wrap main">
-    <!-- Primary 3-Tab Switcher -->
-    <div class="topic-bar-wrap">
-      <div class="topic-bar" role="tablist" aria-label="Choose a health guide topic">
-        <button type="button" class="topic-tab" role="tab" id="tab-tb" aria-controls="panel-tb" aria-selected="true" data-main-tab="tb">
-          <span class="topic-ico" aria-hidden="true">🫁</span>
-          <span class="topic-meta">
-            <span class="topic-name">Lung Fluid (TB)</span>
-            <span class="topic-sub">Pleural effusion &amp; healing</span>
-          </span>
-        </button>
-        <button type="button" class="topic-tab" role="tab" id="tab-bipolar" aria-controls="panel-bipolar" aria-selected="false" tabindex="-1" data-main-tab="bipolar">
-          <span class="topic-ico" aria-hidden="true">🌊</span>
-          <span class="topic-meta">
-            <span class="topic-name">Bipolar</span>
-            <span class="topic-sub">Mood waves &amp; steady rhythm</span>
-          </span>
-        </button>
-        <button type="button" class="topic-tab" role="tab" id="tab-spine" aria-controls="panel-spine" aria-selected="false" tabindex="-1" data-main-tab="spine">
-          <span class="topic-ico" aria-hidden="true">🌿</span>
-          <span class="topic-meta">
-            <span class="topic-name">Mild Dextroscoliosis</span>
-            <span class="topic-sub">Spine comfort &amp; campus tips</span>
-          </span>
-        </button>
+    <!-- 01: Interactive Scenarios -->
+    <section id="scenarios" class="card" aria-labelledby="sc-title">
+      <div class="section-head">
+        <span class="num">01</span>
+        <h2 id="sc-title">In the moment: what helps &amp; what to skip</h2>
       </div>
-    </div>
+      <p class="section-intro">
+        Tap a real-life moment below for practical words and small actions that make her feel safe, understood, and unhurried.
+      </p>
 
-    <!-- ============================================================
-         TAB 1: LUNG FLUID (TB)
-    ============================================================ -->
-    <div id="panel-tb" class="tab-panel" role="tabpanel" aria-labelledby="tab-tb">
-      <!-- TB 01: What is happening? -->
-      <section class="card" aria-labelledby="tb-what-title">
-        <div class="section-head">
-          <span class="num">01</span>
-          <h2 id="tb-what-title">What is happening with lung fluid?</h2>
-        </div>
-        <div class="split">
-          <div>
-            <p>Lung tuberculosis (TB) can cause fluid to collect <em>around</em> the lung. Doctors call this a <strong>tuberculous pleural effusion</strong> or <strong>tuberculous pleurisy</strong>.</p>
-            <p>The fluid builds up because your body's immune system is reacting to TB bacteria or their proteins reaching the <strong>pleural space</strong>—the thin lining around your lung. Sometimes a small focus of TB just under the lung surface opens into this space.</p>
-            <p>As fluid collects, it gently presses on the lung so it cannot expand all the way. That is why breathing can feel short or heavy, even while sitting or lying down.</p>
-            <p class="try-hint">Tap the three views to see how the fluid presses on the lung and how it opens back up with relief and medicine.</p>
+      <div class="scenario-tabs" role="tablist" aria-label="Partner support scenarios">
+        <button type="button" class="sc-btn" role="tab" id="sc-tab-tb" aria-selected="true" aria-controls="scPanel" data-sc="tb">🫁 Breathing feels heavy / TB fatigue</button>
+        <button type="button" class="sc-btn" role="tab" id="sc-tab-low" aria-selected="false" aria-controls="scPanel" data-sc="low">🌧️ Mood feels low or withdrawn</button>
+        <button type="button" class="sc-btn" role="tab" id="sc-tab-high" aria-selected="false" aria-controls="scPanel" data-sc="high">⚡ Energy racing or sleep drops</button>
+        <button type="button" class="sc-btn" role="tab" id="sc-tab-spine" aria-selected="false" aria-controls="scPanel" data-sc="spine">🎒 Back tension or campus fatigue</button>
+        <button type="button" class="sc-btn" role="tab" id="sc-tab-love" aria-selected="false" aria-controls="scPanel" data-sc="love">💜 Everyday love &amp; boundaries</button>
+      </div>
+
+      <div class="scenario-panel" id="scPanel" role="tabpanel" aria-labelledby="sc-tab-tb" aria-live="polite">
+        <p class="sc-intro" id="scIntro">When pleural fluid or anti-TB medicines make her winded or wiped out, slowing the pace with her brings immediate comfort.</p>
+        <div class="sc-cols">
+          <div class="sc-box sc-try">
+            <h3>Try saying or doing</h3>
+            <ul class="clean-list" id="scTry">
+              <li>&ldquo;No rush at all—let's walk slow and take a breather whenever you want.&rdquo;</li>
+              <li>Carry her heavier school bag or bring warm food/water to her dorm so she can save her energy.</li>
+              <li>Offer gentle, warm check-ins on her 6-month medicine routine without sounding like you're policing her.</li>
+              <li>Know the urgent signs: if shortness of breath suddenly worsens or chest pain spikes, calmly help her get evaluated right away.</li>
+            </ul>
           </div>
-
-          <figure class="figure lung-figure" data-state="fluid" id="lungFigure">
-            <div class="seg" role="group" aria-label="Choose a lung view">
-              <button type="button" class="seg-btn" data-lung="healthy" aria-pressed="false">Healthy Lungs</button>
-              <button type="button" class="seg-btn" data-lung="fluid" aria-pressed="true">With Pleural Fluid</button>
-              <button type="button" class="seg-btn" data-lung="relief" aria-pressed="false">After Relief &amp; Medicine</button>
-            </div>
-            <svg viewBox="0 0 300 330" role="img" aria-labelledby="fig-title fig-desc" class="anatomy lung-svg">
-              <title id="fig-title">Interactive illustration of the lungs and pleural fluid</title>
-              <desc id="fig-desc">A simple drawing of the chest showing both lungs inside their pleural lining. Switch between healthy lungs, fluid around one lung, and recovery after relief and medicine.</desc>
-              <defs>
-                <clipPath id="rightPleuralClip">
-                  <path d="M127 70 C 148 58, 178 64, 193 86 C 209 109, 215 147, 214 185 C 213 214, 208 239, 198 254 C 189 267, 169 271, 149 268 C 134 266, 123 257, 121 244 C 119 200, 120 120, 127 70 Z"/>
-                </clipPath>
-                <linearGradient id="fluidGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" class="fg-top"/>
-                  <stop offset="1" class="fg-bot"/>
-                </linearGradient>
-              </defs>
-              <path d="M150 22 v34" class="trachea"/>
-              <path d="M150 56 c-4 9 -10 14 -17 20 M150 56 c4 9 10 14 17 20" class="bronchus"/>
-              <path d="M143 70 C 122 58, 92 64, 77 86 C 61 109, 55 147, 56 185 C 57 214, 62 239, 72 254 C 81 267, 101 271, 121 268 C 136 266, 147 257, 149 244" class="pleura"/>
-              <path d="M157 70 C 178 58, 208 64, 223 86 C 239 109, 245 147, 244 185 C 243 214, 238 239, 228 254 C 219 267, 199 271, 179 268 C 164 266, 153 257, 151 244" class="pleura"/>
-              <path d="M142 80 C 124 69, 98 74, 85 93 C 70 114, 64 149, 65 186 C 66 213, 70 236, 79 250 C 86 261, 101 265, 118 263 C 131 261, 140 254, 142 244 C 145 205, 146 132, 142 80 Z" class="lung"/>
-              <path d="M72 162 c21 8 46 9 68 4 M74 199 c19 6 42 7 64 3" class="fissure"/>
-              <g clip-path="url(#rightPleuralClip)">
-                <g class="fluid-level">
-                  <rect x="110" y="0" width="145" height="300" fill="url(#fluidGrad)"/>
-                  <path d="M110 3 q 12 -5 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0" class="fluid-surface"/>
-                </g>
-              </g>
-              <path d="M158 80 C 176 69, 202 74, 215 93 C 230 114, 236 149, 235 186 C 234 213, 230 236, 221 250 C 214 261, 199 265, 182 263 C 169 261, 160 254, 158 244 C 155 205, 154 132, 158 80 Z" class="lung lung-full"/>
-              <path d="M158 80 C 176 69, 202 74, 215 93 C 230 114, 236 149, 235 178 C 235 188, 234 194, 232 198 C 214 211, 182 213, 158 202 C 155 170, 154 132, 158 80 Z" class="lung lung-compressed"/>
-              <path d="M162 176 c18 -5 38 -3 58 6" class="fissure fissure-full"/>
-              <path d="M164 132 c16 -5 34 -3 52 6" class="fissure fissure-comp"/>
-              <path d="M66 270 C 100 286, 200 286, 234 270" class="diaphragm"/>
-              <g class="fluid-label">
-                <text x="190" y="240" class="fig-note" text-anchor="middle">Fluid</text>
-              </g>
-              <text x="150" y="316" class="fig-label" text-anchor="middle" id="figStateLabel">Fluid around one lung</text>
-            </svg>
-            <figcaption id="lungCaption" aria-live="polite"><strong>With pleural fluid:</strong> Fluid collects at the base of the pleural space and presses on the lower lung, making breathing feel short even while resting.</figcaption>
-            <p class="fig-disclaimer">A simplified illustration, not to scale.</p>
-          </figure>
-        </div>
-      </section>
-
-      <!-- TB 02: Main Treatment -->
-      <section class="card" aria-labelledby="tb-treat-title">
-        <div class="section-head">
-          <span class="num">02</span>
-          <h2 id="tb-treat-title">Main treatment: your 6-month healing course</h2>
-        </div>
-        <p class="section-intro">
-          The foundation of healing is a full course of <strong>anti-TB medicines</strong> (commonly 6 months). Taking them steadily treats the root infection so the inflammation calms down and your body naturally reabsorbs the fluid.
-        </p>
-
-        <div class="widget-box">
-          <h3 class="widget-title">Your 6-month treatment journey</h3>
-          <p class="widget-sub">Tap each stage to see how recovery typically unfolds.</p>
-          <div class="milestones" role="tablist" aria-label="Treatment milestones">
-            <div class="ms-track" aria-hidden="true"><span class="ms-fill" id="msFill"></span></div>
-            <button type="button" role="tab" class="ms" id="ms-tab-0" aria-controls="ms-panel" aria-selected="true" data-step="0">
-              <span class="ms-dot">1</span>
-              <span class="ms-name">Start meds</span>
-              <span class="ms-when">Week 1</span>
-            </button>
-            <button type="button" role="tab" class="ms" id="ms-tab-1" aria-controls="ms-panel" aria-selected="false" tabindex="-1" data-step="1">
-              <span class="ms-dot">2</span>
-              <span class="ms-name">Early relief</span>
-              <span class="ms-when">Weeks 2–6</span>
-            </button>
-            <button type="button" role="tab" class="ms" id="ms-tab-2" aria-controls="ms-panel" aria-selected="false" tabindex="-1" data-step="2">
-              <span class="ms-dot">3</span>
-              <span class="ms-name">Steady clearing</span>
-              <span class="ms-when">Months 2–4</span>
-            </button>
-            <button type="button" role="tab" class="ms" id="ms-tab-3" aria-controls="ms-panel" aria-selected="false" tabindex="-1" data-step="3">
-              <span class="ms-dot">4</span>
-              <span class="ms-name">Full finish</span>
-              <span class="ms-when">Month 6</span>
-            </button>
-          </div>
-          <div class="ms-panel" id="ms-panel" role="tabpanel" aria-labelledby="ms-tab-0">
-            <p class="ms-kicker" id="msKicker">Stage 1 · Week 1</p>
-            <p id="msText">You begin daily anti-TB medicines prescribed by your doctor. If fluid is making it hard to breathe, your doctor may also drain some fluid for quick comfort while the medicines start working.</p>
+          <div class="sc-box sc-skip">
+            <h3>Better to skip</h3>
+            <ul class="clean-list" id="scSkip">
+              <li>Rushing her up stairs, across campus, or through errands while she is catching her breath.</li>
+              <li>Minimizing fatigue with &ldquo;you looked fine yesterday&rdquo;—TB healing comes in waves.</li>
+              <li>Panicking about thoracentesis or fluid returning partly; stay calm and let her doctor guide the plan.</li>
+            </ul>
           </div>
         </div>
-
-        <div class="reassure-note" style="margin-top: 1rem;">
-          <span class="rn-badge">Reassuring</span>
-          <p><strong>Surgery is rarely needed</strong> for ordinary pleural fluid. Medicines do the real healing, and surgical options are reserved only for uncommon complications.</p>
-        </div>
-      </section>
-
-      <!-- TB 03: Thoracentesis -->
-      <section class="card" aria-labelledby="tb-thora-title">
-        <div class="section-head">
-          <span class="num">03</span>
-          <h2 id="tb-thora-title">Managing the fluid: Thoracentesis</h2>
-        </div>
-        <p class="section-intro">
-          <strong>Thoracentesis</strong> is a gentle, ultrasound-guided procedure where a doctor uses a thin needle or small catheter to remove fluid from around your lung.
-        </p>
-
-        <div class="fact-grid">
-          <div class="fact-card">
-            <h3>Fast breathing relief</h3>
-            <p>Removing fluid gives rapid relief from shortness of breath and provides fluid samples for lab tests (like ADA) to confirm TB.</p>
-          </div>
-          <div class="fact-card">
-            <h3>Careful, safe limit</h3>
-            <p>Usually limited to about <strong>1–1.5 liters</strong> per session. Your doctor stops right away if you feel chest tightness or discomfort.</p>
-          </div>
-          <div class="fact-card">
-            <h3>Temporary by design</h3>
-            <p>The needle comes out right after. Some fluid can partly return while medicines take effect—that's normal while the pills treat the cause.</p>
-          </div>
-        </div>
-
-        <div class="widget-box">
-          <h3 class="widget-title">Step-by-step: what happens during thoracentesis</h3>
-          <p class="widget-sub">Walk through each step so it feels familiar and less intimidating.</p>
-          <ul class="walk-steps" role="tablist" aria-label="Thoracentesis steps">
-            <li><button type="button" role="tab" class="walk-tab" id="wk-tab-0" aria-controls="wk-panel" aria-selected="true" data-wk="0"><span>1</span>Ultrasound</button></li>
-            <li><button type="button" role="tab" class="walk-tab" id="wk-tab-1" aria-controls="wk-panel" aria-selected="false" tabindex="-1" data-wk="1"><span>2</span>Numbing</button></li>
-            <li><button type="button" role="tab" class="walk-tab" id="wk-tab-2" aria-controls="wk-panel" aria-selected="false" tabindex="-1" data-wk="2"><span>3</span>Draining</button></li>
-            <li><button type="button" role="tab" class="walk-tab" id="wk-tab-3" aria-controls="wk-panel" aria-selected="false" tabindex="-1" data-wk="3"><span>4</span>Rest</button></li>
-          </ul>
-          <div class="walk-panel" id="wk-panel" role="tabpanel" aria-labelledby="wk-tab-0">
-            <p class="ms-kicker" id="wkKicker">Step 1 of 4 · Ultrasound check</p>
-            <p id="wkText">You sit comfortably leaning forward slightly while the doctor uses a painless bedside ultrasound to find the exact, safest pocket of fluid.</p>
-          </div>
-          <div class="walk-nav">
-            <button type="button" class="btn btn-ghost" id="wkPrev" disabled>&larr; Previous</button>
-            <span class="walk-count" id="wkCount">Step 1 of 4</span>
-            <button type="button" class="btn btn-primary" id="wkNext">Next &rarr;</button>
-          </div>
-        </div>
-
-        <div class="widget-box">
-          <h3 class="widget-title">Thoracentesis vs. Chest Tube</h3>
-          <p class="widget-sub">They are not the same thing—tap to compare clearly.</p>
-          <div class="seg" role="group" aria-label="Compare thoracentesis and chest tube">
-            <button type="button" class="seg-btn" data-cmp="thora" aria-pressed="true">Thoracentesis</button>
-            <button type="button" class="seg-btn" data-cmp="tube" aria-pressed="false">Chest Tube</button>
-            <button type="button" class="seg-btn" data-cmp="both" aria-pressed="false">Side by Side</button>
-          </div>
-          <div class="cmp-grid" id="cmpGrid" data-view="thora">
-            <div class="cmp-card cmp-thora">
-              <h4>Thoracentesis</h4>
-              <ul class="clean-list">
-                <li>Uses a thin needle or small temporary catheter under ultrasound.</li>
-                <li>Removed right after the fluid is drained—nothing stays inside your chest.</li>
-                <li>Common first step for breathing relief and lab testing.</li>
-              </ul>
-            </div>
-            <div class="cmp-card cmp-tube">
-              <h4>Chest Tube</h4>
-              <ul class="clean-list">
-                <li>A soft drainage tube kept in place for continuous drainage over days.</li>
-                <li>Considered <strong>only</strong> if fluid is pocketed, turns into thick pus (empyema), or keeps returning severely.</li>
-                <li>Most uncomplicated TB effusions never need one.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TB 04: Reassuring Answers & Student Pacing -->
-      <section class="card" aria-labelledby="tb-qa-title">
-        <div class="section-head">
-          <span class="num">04</span>
-          <h2 id="tb-qa-title">Reassuring answers &amp; pacing student life</h2>
-        </div>
-        <div class="acc-group">
-          <details class="acc" open>
-            <summary><span><span class="ans-pill">No.</span> Does thoracentesis have a permanent effect?</span></summary>
-            <div class="acc-body">
-              <p><strong>No.</strong> The tiny needle puncture heals in just a few days, and there is no lasting structural change to your lung from the procedure itself when done properly. Any mild residual pleural thickening after a large TB effusion comes from the infection's inflammation, not from the needle.</p>
-            </div>
-          </details>
-          <details class="acc">
-            <summary>Are complications from thoracentesis common?</summary>
-            <div class="acc-body">
-              <p>No—rare complications (like a small air leak/pneumothorax, minor bleeding, infection, or re-expansion discomfort) are uncommon when ultrasound guidance is used, and they almost always resolve well with medical care.</p>
-            </div>
-          </details>
-          <details class="acc">
-            <summary>When is an operation ever needed?</summary>
-            <div class="acc-body">
-              <p>Only for uncommon complications: tuberculous empyema (pus) that does not drain well, or a trapped lung / fibrothorax (a thick fibrous layer keeping the lung from expanding) that still causes significant symptoms after medical treatment. When needed, doctors typically consider <strong>decortication</strong>—preferably minimally invasive <strong>VATS</strong>—based on scans, how you respond to medicine, and your overall strength.</p>
-            </div>
-          </details>
-          <details class="acc">
-            <summary>How should I pace dorm &amp; school walks while healing?</summary>
-            <div class="acc-body">
-              <ul class="clean-list">
-                <li><strong>Give yourself extra time</strong> walking between your dorm and classes so you never have to rush or push through breathlessness.</li>
-                <li><strong>Take your anti-TB medicines at the same time daily</strong> (pair it with a phone alarm or meal routine).</li>
-                <li><strong>Seek prompt medical care</strong> if shortness of breath suddenly worsens, chest pain spikes, or you feel dizzy or very faint.</li>
-              </ul>
-            </div>
-          </details>
-        </div>
-      </section>
-    </div>
-
-    <!-- ============================================================
-         TAB 2: BIPOLAR
-    ============================================================ -->
-    <div id="panel-bipolar" class="tab-panel" role="tabpanel" aria-labelledby="tab-bipolar" hidden>
-      <!-- Bipolar 01: Mood & Energy Wave -->
-      <section class="card" aria-labelledby="bp-wave-title">
-        <div class="section-head">
-          <span class="num">01</span>
-          <h2 id="bp-wave-title">Understanding the mood &amp; energy wave</h2>
-        </div>
-        <p class="section-intro">
-          Bipolar disorder is a medical condition that affects how your brain regulates <strong>mood, energy, and sleep</strong>—not a character flaw. Tap any phase below to see what it can feel like and what gently helps you right then.
-        </p>
-
-        <div class="seg" role="tablist" aria-label="Choose a mood and energy phase">
-          <button type="button" class="seg-btn" role="tab" id="wave-tab-steady" aria-selected="true" aria-controls="wavePanel" data-wave="steady">Steady Ground</button>
-          <button type="button" class="seg-btn" role="tab" id="wave-tab-high" aria-selected="false" aria-controls="wavePanel" data-wave="high">Rising / High Energy</button>
-          <button type="button" class="seg-btn" role="tab" id="wave-tab-low" aria-selected="false" aria-controls="wavePanel" data-wave="low">Heavy / Low Energy</button>
-        </div>
-
-        <figure class="wave-stage" aria-label="Interactive mood and energy wave illustration">
-          <svg viewBox="0 0 640 190" class="wave-svg" role="img" aria-labelledby="waveTitle">
-            <title id="waveTitle">Mood and energy wave showing steady ground, rising energy, and heavy low energy</title>
-            <defs>
-              <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" class="wg-steady"/>
-                <stop offset="48%" class="wg-high"/>
-                <stop offset="100%" class="wg-low"/>
-              </linearGradient>
-            </defs>
-            <line x1="24" y1="42" x2="616" y2="42" class="wave-grid"/>
-            <line x1="24" y1="95" x2="616" y2="95" class="wave-mid"/>
-            <line x1="24" y1="148" x2="616" y2="148" class="wave-grid"/>
-            <rect id="waveZone" x="28" y="18" width="184" height="154" rx="18" class="wave-zone"/>
-            <path d="M 28 95 C 90 95, 130 95, 196 95 C 250 95, 276 38, 336 38 C 396 38, 424 148, 504 148 C 556 148, 584 114, 612 100"
-                  fill="none" stroke="url(#waveGrad)" stroke-width="5" stroke-linecap="round"/>
-            <text x="120" y="176" text-anchor="middle" class="wave-lbl active" data-wlbl="steady">Steady Ground</text>
-            <text x="336" y="176" text-anchor="middle" class="wave-lbl" data-wlbl="high">Rising / High</text>
-            <text x="504" y="176" text-anchor="middle" class="wave-lbl" data-wlbl="low">Heavy / Low</text>
-            <g id="waveMarker" transform="translate(120, 95)">
-              <circle r="16" class="marker-halo"/>
-              <circle r="7.5" class="marker-core"/>
-            </g>
-          </svg>
-        </figure>
-
-        <div class="wave-details" id="wavePanel" role="tabpanel" aria-labelledby="wave-tab-steady" aria-live="polite">
-          <div class="wave-head">
-            <span class="phase-badge" id="waveBadge">Baseline · Euthymia</span>
-            <h3 id="waveHeading">Steady Ground</h3>
-          </div>
-          <div class="wave-cols">
-            <div class="wave-col">
-              <h4>What it can feel like inside</h4>
-              <p id="waveInside">Emotions rise and fall naturally with daily student life, sleep feels mostly restorative, and it is easier to think clearly and stay connected to your goals.</p>
-            </div>
-            <div class="wave-col">
-              <h4>Gentle steps that help right now</h4>
-              <p id="waveHelps">Keep your sleep and wake times steady, take prescribed medicines consistently, enjoy calm walks between your dorm and classes, and jot down what keeps you feeling anchored.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="info-grid-3">
-          <div class="info-card">
-            <span class="ic-kicker">Anchor 1</span>
-            <h3>Sleep &amp; dorm rhythm</h3>
-            <p>Even one or two all-nighters can nudge mood upward or downward. Protecting a regular bedtime is one of the strongest daily stabilizers you have.</p>
-          </div>
-          <div class="info-card">
-            <span class="ic-kicker">Anchor 2</span>
-            <h3>Medicine &amp; care team</h3>
-            <p>Long-term steadiness works best with consistent prescribed medication and follow-ups. Never stop or change doses suddenly on your own—always talk to your doctor first.</p>
-          </div>
-          <div class="info-card">
-            <span class="ic-kicker">Anchor 3</span>
-            <h3>Your early personal cues</h3>
-            <p>Notice gentle early signals—like needing much less sleep, thoughts speeding up, or withdrawing from friends—so you can slow down and check in early.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Bipolar 02: Do's & Don'ts -->
-      <section class="card" aria-labelledby="bp-dd-title">
-        <div class="section-head">
-          <span class="num">02</span>
-          <h2 id="bp-dd-title">What helps &amp; what to avoid</h2>
-        </div>
-        <div class="filter-row">
-          <p class="section-intro" style="margin-bottom:0;">Simple, student-friendly habits to protect your peace.</p>
-          <div class="view-seg" role="group" aria-label="Filter bipolar tips">
-            <button type="button" class="v-btn" data-dd-group="bipolar" data-dd-view="both" aria-pressed="true">Both</button>
-            <button type="button" class="v-btn" data-dd-group="bipolar" data-dd-view="do" aria-pressed="false">What Helps</button>
-            <button type="button" class="v-btn" data-dd-group="bipolar" data-dd-view="dont" aria-pressed="false">Avoid</button>
-          </div>
-        </div>
-        <div class="dd-grid" data-dd-container="bipolar">
-          <article class="dd-card dd-do" data-kind="do">
-            <div class="dd-top"><span class="dd-tag">What Helps</span><span class="dd-cat">Sleep</span></div>
-            <h3>Protect a steady bedtime</h3>
-            <p>Aim to sleep and wake around the same time most days, even on weekends or busy school weeks.</p>
-          </article>
-          <article class="dd-card dd-dont" data-kind="dont">
-            <div class="dd-top"><span class="dd-tag">Avoid</span><span class="dd-cat">Sleep</span></div>
-            <h3>Skip all-night cramming</h3>
-            <p>Losing sleep can trigger racing thoughts or an energy crash—break schoolwork into smaller daytime blocks instead.</p>
-          </article>
-          <article class="dd-card dd-do" data-kind="do">
-            <div class="dd-top"><span class="dd-tag">What Helps</span><span class="dd-cat">Daily Rhythm</span></div>
-            <h3>Take gentle campus walks</h3>
-            <p>Unrushed walks between your dorm and school activities bring fresh air, daylight, and a natural reset for your nervous system.</p>
-          </article>
-          <article class="dd-card dd-dont" data-kind="dont">
-            <div class="dd-top"><span class="dd-tag">Avoid</span><span class="dd-cat">Medication</span></div>
-            <h3>Never stop meds abruptly</h3>
-            <p>Even when you feel completely fine, stopping suddenly can cause rebound shifts. Always ask your doctor if side effects bother you.</p>
-          </article>
-          <article class="dd-card dd-do" data-kind="do">
-            <div class="dd-top"><span class="dd-tag">What Helps</span><span class="dd-cat">Self-Compassion</span></div>
-            <h3>Pause big decisions when energy spikes</h3>
-            <p>If your mind feels fast or wired, give big purchases, commitments, or intense messages a calm 24-hour pause.</p>
-          </article>
-          <article class="dd-card dd-dont" data-kind="dont">
-            <div class="dd-top"><span class="dd-tag">Avoid</span><span class="dd-cat">Self-Talk</span></div>
-            <h3>Don't blame yourself for low days</h3>
-            <p>Heavy days are symptoms, not laziness. Shrink your to-do list to one tiny step—water, a simple meal, and rest.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Bipolar 03: Check in with doctor -->
-      <section class="card" aria-labelledby="bp-doc-title">
-        <div class="section-head">
-          <span class="num">03</span>
-          <h2 id="bp-doc-title">When to check in with your doctor</h2>
-        </div>
-        <div class="acc-group">
-          <details class="acc">
-            <summary>Signs it is time for an earlier check-in</summary>
-            <div class="acc-body">
-              <ul class="clean-list">
-                <li>Sleeping far less than usual for 2–3 nights in a row while still feeling wired or restless.</li>
-                <li>Persistent heaviness, hopelessness, or trouble getting through basic daily dorm routines for more than a week.</li>
-                <li>Medicine side effects that make it hard to study, rest, or keep taking your prescription consistently.</li>
-                <li><strong>Urgent care:</strong> If you ever feel unsafe or have thoughts of hurting yourself, reach out immediately to a trusted person, your doctor, or emergency/crisis support.</li>
-              </ul>
-            </div>
-          </details>
-        </div>
-      </section>
-    </div>
-
-    <!-- ============================================================
-         TAB 3: MILD DEXTROSCOLIOSIS
-    ============================================================ -->
-    <div id="panel-spine" class="tab-panel" role="tabpanel" aria-labelledby="tab-spine" hidden>
-      <!-- Spine 01: Visual & Comfort -->
-      <section class="card" aria-labelledby="sp-main-title">
-        <div class="section-head">
-          <span class="num">01</span>
-          <h2 id="sp-main-title">Understanding mild dextroscoliosis</h2>
-        </div>
-        <p class="section-intro">
-          <strong>Dextroscoliosis</strong> simply means a gentle sideways curve of the spine toward the <strong>right</strong>. When it is <strong>mild</strong> (typically 10°–25°), it is very common and usually managed comfortably with everyday posture habits and gentle movement.
-        </p>
-
-        <div class="seg" role="group" aria-label="Compare spine alignment">
-          <button type="button" class="seg-btn" data-spine="neutral" aria-pressed="false">Neutral Alignment</button>
-          <button type="button" class="seg-btn" data-spine="mild" aria-pressed="true">Mild Rightward Curve (10°–25°)</button>
-        </div>
-
-        <div class="spine-layout">
-          <figure class="spine-stage" aria-label="Illustration comparing neutral spine and mild rightward curve">
-            <svg viewBox="0 0 240 280" class="spine-svg" role="img" aria-labelledby="spineTitle">
-              <title id="spineTitle">Back view showing neutral spine versus a mild rightward thoracic curve</title>
-              <path d="M 52 54 C 72 40, 168 40, 188 54 C 202 64, 206 94, 198 134 C 190 174, 180 202, 184 248 L 56 248 C 60 202, 50 174, 42 134 C 34 94, 38 64, 52 54 Z" class="torso-shape"/>
-              <line x1="120" y1="30" x2="120" y2="254" class="center-ref" stroke-dasharray="4 5"/>
-              <line x1="62" y1="68" x2="178" y2="68" class="shoulder-ref"/>
-              <path id="spinePath" d="M 120 42 C 120 74, 134 106, 134 134 C 134 162, 120 194, 120 240" class="spine-curve"/>
-              <g id="vertebraeGroup" class="vertebrae">
-                <circle cx="120" cy="48" r="4.3"/>
-                <circle cx="122" cy="68" r="4.4"/>
-                <circle cx="127" cy="88" r="4.5"/>
-                <circle cx="132" cy="108" r="4.6"/>
-                <circle cx="134" cy="128" r="4.8" class="v-apex"/>
-                <circle cx="132" cy="148" r="4.6"/>
-                <circle cx="127" cy="168" r="4.5"/>
-                <circle cx="122" cy="188" r="4.6"/>
-                <circle cx="120" cy="208" r="4.8"/>
-                <circle cx="120" cy="228" r="5"/>
-              </g>
-              <text x="34" y="266" class="rl-lbl">Left</text>
-              <text x="206" y="266" text-anchor="end" class="rl-lbl">Right</text>
-            </svg>
-            <figcaption class="spine-cap" id="spineCap">
-              <strong>Mild Rightward Curve (10°–25°):</strong> A subtle, gentle curve toward the right in the mid-back. Often noticed only on an X-ray or as mild one-sided muscle tiredness after long study sessions.
-            </figcaption>
-          </figure>
-
-          <div class="comfort-box">
-            <span class="ic-kicker">Everyday Student Comfort</span>
-            <h4>Tap a daily moment for gentle tips</h4>
-            <div class="comfort-tabs" role="tablist" aria-label="Daily spine comfort focus">
-              <button type="button" class="comfort-btn" role="tab" id="cf-tab-desk" aria-selected="true" aria-controls="cf-panel" data-comfort="desk">🪑 Dorm &amp; Study Desk</button>
-              <button type="button" class="comfort-btn" role="tab" id="cf-tab-sleep" aria-selected="false" aria-controls="cf-panel" data-comfort="sleep">🛏️ Sleeping</button>
-              <button type="button" class="comfort-btn" role="tab" id="cf-tab-move" aria-selected="false" aria-controls="cf-panel" data-comfort="move">🎒 Campus Walks &amp; Bags</button>
-            </div>
-            <div class="comfort-panel" id="cf-panel" role="tabpanel" aria-labelledby="cf-tab-desk">
-              <h5 id="cfTitle">Dorm &amp; Study Desk Comfort</h5>
-              <ul id="cfList" class="clean-list">
-                <li>Keep your laptop or notes near eye level and feet flat on the floor so your upper back doesn't hunch forward.</li>
-                <li>Tuck a small rolled towel or soft cushion behind your lower back if your dorm chair feels hollow.</li>
-                <li>Stand up for 1–2 minutes every 40–50 minutes of studying for a gentle shoulder roll and reach.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="reassure-note">
-          <span class="rn-badge">Reassuring</span>
-          <p>Mild dextroscoliosis rarely needs surgery or bracing in adults. Staying gently active through your daily campus walks, taking stretch breaks, and keeping bags balanced goes a very long way.</p>
-        </div>
-      </section>
-
-      <!-- Spine 02: Do's & Don'ts -->
-      <section class="card" aria-labelledby="sp-dd-title">
-        <div class="section-head">
-          <span class="num">02</span>
-          <h2 id="sp-dd-title">What helps &amp; what to avoid</h2>
-        </div>
-        <div class="filter-row">
-          <p class="section-intro" style="margin-bottom:0;">Small posture and carrying tweaks that keep your back feeling light.</p>
-          <div class="view-seg" role="group" aria-label="Filter spine tips">
-            <button type="button" class="v-btn" data-dd-group="spine" data-dd-view="both" aria-pressed="true">Both</button>
-            <button type="button" class="v-btn" data-dd-group="spine" data-dd-view="do" aria-pressed="false">What Helps</button>
-            <button type="button" class="v-btn" data-dd-group="spine" data-dd-view="dont" aria-pressed="false">Avoid</button>
-          </div>
-        </div>
-        <div class="dd-grid" data-dd-container="spine">
-          <article class="dd-card dd-do" data-kind="do">
-            <div class="dd-top"><span class="dd-tag">What Helps</span><span class="dd-cat">Carrying</span></div>
-            <h3>Use both backpack straps</h3>
-            <p>A lightweight, two-strap backpack keeps weight even across both shoulders during walks between your dorm and school.</p>
-          </article>
-          <article class="dd-card dd-dont" data-kind="dont">
-            <div class="dd-top"><span class="dd-tag">Avoid</span><span class="dd-cat">Carrying</span></div>
-            <h3>Skip heavy one-shoulder totes</h3>
-            <p>Carrying heavy books or laptops on one shoulder pulls your spine unevenly and tires out your mid-back quickly.</p>
-          </article>
-          <article class="dd-card dd-do" data-kind="do">
-            <div class="dd-top"><span class="dd-tag">What Helps</span><span class="dd-cat">Movement</span></div>
-            <h3>Keep up easy campus walks &amp; stretch breaks</h3>
-            <p>Walking between classes and doing gentle chest-opening or cat-cow stretches between study blocks keeps back muscles loose and supported.</p>
-          </article>
-          <article class="dd-card dd-dont" data-kind="dont">
-            <div class="dd-top"><span class="dd-tag">Avoid</span><span class="dd-cat">Studying</span></div>
-            <h3>Avoid long hunched sessions in bed</h3>
-            <p>Curling over a laptop on a soft mattress for hours strains the neck and upper back—use a desk or supportive pillows when you can.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Spine 03: Check in with doctor -->
-      <section class="card" aria-labelledby="sp-doc-title">
-        <div class="section-head">
-          <span class="num">03</span>
-          <h2 id="sp-doc-title">When to check in with your doctor</h2>
-        </div>
-        <div class="acc-group">
-          <details class="acc">
-            <summary>Signs worth mentioning at a check-up</summary>
-            <div class="acc-body">
-              <ul class="clean-list">
-                <li>Back pain that steadily worsens, wakes you from sleep, or does not ease with rest and gentle movement.</li>
-                <li>Any numbness, tingling, or weakness traveling down your legs or arms.</li>
-                <li>Noticeable new changes in shoulder or waist height—ask your doctor if simple physical therapy exercises would help you feel even stronger.</li>
-              </ul>
-            </div>
-          </details>
-        </div>
-      </section>
-    </div>
-
-    <!-- ============================================================
-         SHARED COMPACT CHECKLIST (Saved on this device)
-    ============================================================ -->
-    <section class="card" aria-labelledby="cl-title">
-      <div class="checklist-box">
-        <div class="cl-head">
-          <h3 id="cl-title">Gentle Daily &amp; Doctor-Visit Checklist</h3>
-          <div class="cl-meta">
-            <span id="cpText">0 of 6 checked</span>
-            <button type="button" class="link-btn" id="cpReset">Reset ticks</button>
-          </div>
-        </div>
-        <ul class="checklist" id="checklist">
-          <li><label><input type="checkbox" data-id="meds"><span>Took today's prescribed medicines at my regular time</span></label></li>
-          <li><label><input type="checkbox" data-id="sleep"><span>Protected a calm wind-down and steady bedtime tonight</span></label></li>
-          <li><label><input type="checkbox" data-id="walk"><span>Paced my dorm-to-school walks and took a short stretch break between study blocks</span></label></li>
-          <li><label><input type="checkbox" data-id="bag"><span>Kept my school bag light and balanced on both shoulders</span></label></li>
-          <li><label><input type="checkbox" data-id="rest"><span>Listened to my body and rested when breath, mood, or back felt tired</span></label></li>
-          <li><label><input type="checkbox" data-id="doc"><span>Jotted down any questions or symptom changes to ask my doctor at the next visit</span></label></li>
-        </ul>
       </div>
     </section>
 
-    <!-- ============================================================
-         COMFORTING BIBLE VERSE KEEPSAKE
-    ============================================================ -->
-    <section class="verse-card" aria-labelledby="verse-title">
-      <span class="verse-plush" aria-hidden="true">
-        <svg viewBox="0 0 36 36">
-          <circle cx="10.5" cy="10.5" r="4.6" class="plush-ear"/>
-          <circle cx="25.5" cy="10.5" r="4.6" class="plush-ear"/>
-          <circle cx="10.5" cy="10.5" r="2.3" class="plush-inner"/>
-          <circle cx="25.5" cy="10.5" r="2.3" class="plush-inner"/>
-          <ellipse cx="18" cy="19.5" rx="10.5" ry="9.8" class="plush-face"/>
-          <circle cx="14.2" cy="18.2" r="1.3" class="plush-eye"/>
-          <circle cx="21.8" cy="18.2" r="1.3" class="plush-eye"/>
-          <ellipse cx="11.6" cy="20.4" rx="1.9" ry="1.1" class="plush-blush"/>
-          <ellipse cx="24.4" cy="20.4" rx="1.9" ry="1.1" class="plush-blush"/>
-          <ellipse cx="18" cy="20.4" rx="2.7" ry="2.1" class="plush-muzzle"/>
-          <path d="M16.8 20.1c.6.7 1.8.7 2.4 0" class="plush-smile" stroke-width="1.25" stroke-linecap="round"/>
-          <path d="M18 26.7c-.2-.2-2-1.3-2-2.4 0-.7.5-1.1 1.1-1.1.4 0 .7.2.9.5.2-.3.5-.5.9-.5.6 0 1.1.4 1.1 1.1 0 1.1-1.8 2.2-2 2.4z" class="plush-heart"/>
-        </svg>
-      </span>
-      <div>
-        <span class="verse-kicker" id="verse-title">A quiet promise for your healing</span>
-        <blockquote class="verse-quote">
-          &ldquo;So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.&rdquo;
-        </blockquote>
-        <p class="verse-ref">&mdash; Isaiah 41:10</p>
-        <p class="verse-note">
-          On days when your breath feels heavy, your mind feels loud or tired, or your back aches from carrying so much—you are allowed to pause, rest, and heal one gentle day at a time. You are never carrying this alone, and you are deeply held and cared for.
-        </p>
+    <!-- 02: Quick Partner Do's & Don'ts -->
+    <section id="partner-dd" class="card" aria-labelledby="pdd-title">
+      <div class="section-head">
+        <span class="num">02</span>
+        <h2 id="pdd-title">Partner do's &amp; don'ts</h2>
       </div>
+      <div class="filter-row">
+        <div class="filter-pills" role="group" aria-label="Filter by topic">
+          <button type="button" class="f-pill" data-pcat="all" aria-pressed="true">All</button>
+          <button type="button" class="f-pill" data-pcat="tb" aria-pressed="false">Lung Fluid (TB)</button>
+          <button type="button" class="f-pill" data-pcat="bipolar" aria-pressed="false">Bipolar</button>
+          <button type="button" class="f-pill" data-pcat="spine" aria-pressed="false">Mild Dextroscoliosis</button>
+        </div>
+        <div class="view-seg" role="group" aria-label="Filter do or dont">
+          <button type="button" class="v-btn" data-pview="both" aria-pressed="true">Both</button>
+          <button type="button" class="v-btn" data-pview="do" aria-pressed="false">Do</button>
+          <button type="button" class="v-btn" data-pview="dont" aria-pressed="false">Don't</button>
+        </div>
+      </div>
+
+      <div class="dd-grid" id="partnerDdGrid">
+        <article class="dd-card dd-do" data-kind="do" data-cat="tb">
+          <div class="dd-top"><span class="dd-tag">Do</span><span class="dd-cat">Lung Fluid (TB)</span></div>
+          <h3>Match her walking pace</h3>
+          <p>Walking together between dorm and school at an unhurried rhythm lets her stay active without feeling breathless or embarrassed.</p>
+        </article>
+        <article class="dd-card dd-dont" data-kind="dont" data-cat="tb">
+          <div class="dd-top"><span class="dd-tag">Don't</span><span class="dd-cat">Lung Fluid (TB)</span></div>
+          <h3>Don't nag about pills—be a teammate</h3>
+          <p>Gentle encouragement (&ldquo;Want me to grab water for your meds?&rdquo;) works far better than stern reminders.</p>
+        </article>
+        <article class="dd-card dd-do" data-kind="do" data-cat="bipolar">
+          <div class="dd-top"><span class="dd-tag">Do</span><span class="dd-cat">Bipolar</span></div>
+          <h3>Help protect calm nights &amp; sleep</h3>
+          <p>Winding down together, keeping late-night talks low-stress, and cheering on her bedtime routine helps stabilize mood more than big speeches.</p>
+        </article>
+        <article class="dd-card dd-dont" data-kind="dont" data-cat="bipolar">
+          <div class="dd-top"><span class="dd-tag">Don't</span><span class="dd-cat">Bipolar</span></div>
+          <h3>Don't label normal emotions as an episode</h3>
+          <p>Avoid asking &ldquo;Did you take your meds?&rdquo; during ordinary disagreements—let her have normal human feelings.</p>
+        </article>
+        <article class="dd-card dd-do" data-kind="do" data-cat="spine">
+          <div class="dd-top"><span class="dd-tag">Do</span><span class="dd-cat">Mild Dextroscoliosis</span></div>
+          <h3>Offer to carry heavy books or bags</h3>
+          <p>Taking the extra load during campus walks or errands keeps uneven pressure off her mid-back without making a big deal out of it.</p>
+        </article>
+        <article class="dd-card dd-dont" data-kind="dont" data-cat="spine">
+          <div class="dd-top"><span class="dd-tag">Don't</span><span class="dd-cat">Mild Dextroscoliosis</span></div>
+          <h3>Don't police her posture or treat her as fragile</h3>
+          <p>Constant posture corrections feel stressful. Mild dextroscoliosis is very manageable—focus on comfort, breaks, and ease.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03: Recognizing Early Cues Together -->
+    <section id="cues" class="card" aria-labelledby="cues-title">
+      <div class="section-head">
+        <span class="num">03</span>
+        <h2 id="cues-title">Recognizing early cues together</h2>
+      </div>
+      <p class="section-intro">
+        When she is feeling steady, gently agree on how she likes you to bring up small changes you notice—so it always feels like care, never surveillance.
+      </p>
+      <div class="info-grid-3">
+        <div class="info-card">
+          <span class="ic-kicker">Lung Fluid (TB)</span>
+          <h3>Breathing &amp; comfort cues</h3>
+          <p>Watch gently for shortness of breath returning while resting, new chest tightness, fever coming back, or medicine side effects—and encourage a prompt doctor check-in.</p>
+        </div>
+        <div class="info-card">
+          <span class="ic-kicker">Bipolar</span>
+          <h3>Sleep &amp; energy shifts</h3>
+          <p>Two or more nights of much less sleep, unusually fast speech/plans, or pulling into silence for days are gentle signals to slow the week down and loop in her care team.</p>
+        </div>
+        <div class="info-card">
+          <span class="ic-kicker">Mild Dextroscoliosis</span>
+          <h3>Back &amp; fatigue cues</h3>
+          <p>Notice if long study stretches or heavy bags leave her rubbing her mid-back or slouching from tiredness—offer a short break, a warm compress, or a lighter walk.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Taking Care of Yourself Too -->
+    <section id="selfcare" class="card" aria-labelledby="self-title">
+      <div class="section-head">
+        <span class="num">04</span>
+        <h2 id="self-title">Taking care of yourself, too</h2>
+      </div>
+      <div class="reassure-note" style="margin-bottom: .95rem;">
+        <span class="rn-badge">Remember</span>
+        <p>You are her <strong>partner</strong>, not her doctor or sole lifeline. Showing up with warmth, honesty, and healthy boundaries is what makes your love sustainable over the long run.</p>
+      </div>
+      <ul class="clean-list">
+        <li><strong>Protect your own rest:</strong> You bring far more patience and steadiness when you are sleeping, eating, and breathing well yourself.</li>
+        <li><strong>Keep loving her as a whole person:</strong> Make room for jokes, cozy moments, shared prayers, and ordinary fun that have nothing to do with health updates.</li>
+        <li><strong>Share the load when needed:</strong> If symptoms ever feel heavy or urgent, bring in her doctors, family, or trusted support rather than trying to carry everything alone.</li>
+      </ul>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap">
       <p class="disclaimer">
-        <strong>Educational Disclaimer:</strong> This guide is general educational information grounded in standard medical knowledge (WHO, NIMH, Mayo Clinic, NHS, Cleveland Clinic, and Scoliosis Research Society / AAOS). It is not a substitute for personal medical advice, diagnosis, or treatment. Always continue under the care of your doctors, and seek prompt medical evaluation for severe breathing difficulty, sudden chest pain, or urgent distress.
+        <strong>Educational Disclaimer:</strong> This partner guide provides general educational and supportive information grounded in standard clinical guidance (WHO, NIMH, NHS, Mayo Clinic, Cleveland Clinic, and SRS/AAOS). It is not a substitute for professional medical advice, diagnosis, or emergency care. Always follow her doctors' recommendations and seek prompt help for urgent physical or mental health concerns.
       </p>
     </div>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script src="jue.js" defer></script>
 </body>
 </html>

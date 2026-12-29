@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Understanding Lung TB with Fluid (Pleural Effusion)</title>
-  <meta name="description" content="A clear, calm patient and family guide to lung tuberculosis with fluid around the lung (tuberculous pleural effusion): what is happening, treatment, thoracentesis, and when an operation may be needed.">
+  <title>Your Care Guide — Lung Fluid (TB), Bipolar &amp; Mild Dextroscoliosis</title>
+  <meta name="description" content="A calm, beginner-friendly, interactive personal care guide for understanding lung TB with pleural effusion, bipolar disorder, and mild dextroscoliosis.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0b1220">
   <script>
@@ -13,16 +13,19 @@
     try {
       var q = new URLSearchParams(location.search).get("theme");
       if (q === "light" || q === "dark") t = q;
-      else { var s = localStorage.getItem("yabisha-theme"); if (s === "light" || s === "dark") t = s; }
+      else {
+        var s = localStorage.getItem("yabisha-theme");
+        if (s === "light" || s === "dark") t = s;
+      }
     } catch (e) {}
     var r = document.documentElement;
     r.setAttribute("data-theme", t);
     r.classList.add("js");
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = t === "light" ? "#f7f3ea" : "#0b1220";
+    if (m) m.content = t === "light" ? "#faf7fd" : "#0b1220";
   })();
   </script>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23162238'/%3E%3Ccircle cx='11.5' cy='10' r='3.2' fill='%23d8b4fe'/%3E%3Ccircle cx='20.5' cy='10' r='3.2' fill='%23d8b4fe'/%3E%3Ccircle cx='16' cy='16.8' r='8.2' fill='%23ede9fe'/%3E%3Ccircle cx='13.2' cy='15.6' r='1.1' fill='%232a2238'/%3E%3Ccircle cx='18.8' cy='15.6' r='1.1' fill='%232a2238'/%3E%3Cpath d='M14.4 18.8c.9.9 2.3.9 3.2 0' fill='none' stroke='%236d4c9c' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/source-serif-semibold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -36,370 +39,669 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#top" aria-label="Back to top">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 3v6M12 9c-1 2-3 3-4 5M12 9c1 2 3 3 4 5"/><path d="M8 13c-3 0-4.5 2.5-4.5 5.5 0 1.5.8 2.5 2.2 2.5 1.8 0 2.8-1.6 2.8-4V13M16 13c3 0 4.5 2.5 4.5 5.5 0 1.5-.8 2.5-2.2 2.5-1.8 0-2.8-1.6-2.8-4V13"/></svg>
+          <svg viewBox="0 0 28 28" fill="none">
+            <circle cx="9.2" cy="8.4" r="3.1" fill="currentColor" opacity="0.35"/>
+            <circle cx="18.8" cy="8.4" r="3.1" fill="currentColor" opacity="0.35"/>
+            <circle cx="14" cy="15.2" r="7.4" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="11.6" cy="14.2" r="1" fill="currentColor"/>
+            <circle cx="16.4" cy="14.2" r="1" fill="currentColor"/>
+            <path d="M12.6 17c.8.8 2 .8 2.8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
         </span>
-        <span class="brand-text">Lung TB <span>&amp; Pleural Fluid</span></span>
+        <span class="brand-text">Care Guide <span>One step at a time</span></span>
       </a>
-      <nav class="pills" aria-label="On this page">
-        <a href="#what" data-nav="what"><span>1</span><b>What is happening?</b></a>
-        <a href="#treatment" data-nav="treatment"><span>2</span><b>Treatment</b></a>
-        <a href="#thoracentesis" data-nav="thoracentesis"><span>3</span><b>Thoracentesis</b></a>
-        <a href="#permanent" data-nav="permanent"><span>4</span><b>Effects?</b></a>
-        <a href="#operation" data-nav="operation"><span>5</span><b>Operation?</b></a>
-        <a href="#questions" data-nav="questions"><span>6</span><b>Questions</b></a>
+
+      <nav class="pills" aria-label="Switch topic">
+        <button type="button" data-nav-tab="tb" aria-selected="true"><span>1</span><b>Lung Fluid (TB)</b></button>
+        <button type="button" data-nav-tab="bipolar" aria-selected="false"><span>2</span><b>Bipolar</b></button>
+        <button type="button" data-nav-tab="spine" aria-selected="false"><span>3</span><b>Spine</b></button>
       </nav>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to Warm Light theme" title="Switch theme">
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to Light theme" title="Switch theme">
         <span class="tt-track" aria-hidden="true">
           <span class="tt-thumb"></span>
-          <span class="tt-ico tt-snow">❄️</span>
-          <span class="tt-ico tt-sun">☀️</span>
+          <span class="tt-ico">❄️</span>
+          <span class="tt-ico">💜</span>
         </span>
-        <span class="tt-label" id="themeLabel">Snowy Dark</span>
+        <span class="tt-label" id="themeLabel">Dark</span>
       </button>
     </div>
   </header>
 
-  <div class="hero" id="top">
-    <div class="wrap hero-inner">
-      <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>A guide for patients &amp; families</p>
-      <h1>Understanding Lung TB with Fluid <span class="h1-sub">(Pleural Effusion)</span></h1>
-      <p class="lede">What is happening around the lung, how treatment works, and what to expect from procedures — explained simply and calmly.</p>
-      <p class="hero-hint"><span aria-hidden="true">✦</span> Tap, step through, and open the sections below — this guide is made to be explored.</p>
-      <div class="hero-chips" aria-label="Interactive features in this guide">
-        <a href="#what">🫁 Interactive lung views</a>
-        <a href="#treatment">🗓️ 6-month journey</a>
-        <a href="#thoracentesis">🩺 Procedure steps</a>
-        <a href="#permanent">💬 Family Q&amp;A</a>
-        <a href="#questions">✅ Doctor-visit checklist</a>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Gentle Personal Guide</div>
+        <h1>Understanding Your Body &amp; Mind, <span class="h1-accent">One Topic at a Time</span></h1>
+        <p class="lede">
+          Everything here is written calmly for you—clear, reassuring, and easy to read on your phone. Pick whichever tab you need right now so you never have to take in everything all at once.
+        </p>
+        <div class="chips" aria-label="Topics included">
+          <span class="chip"><span class="chip-dot"></span>Lung Fluid (TB)</span>
+          <span class="chip"><span class="chip-dot chip-dot-2"></span>Bipolar</span>
+          <span class="chip"><span class="chip-dot chip-dot-3"></span>Mild Dextroscoliosis</span>
+        </div>
+      </div>
+
+      <aside class="plush-card" aria-hidden="true">
+        <svg viewBox="0 0 36 36" class="plush-svg">
+          <circle cx="10.5" cy="10.5" r="4.6" class="plush-ear"/>
+          <circle cx="25.5" cy="10.5" r="4.6" class="plush-ear"/>
+          <circle cx="10.5" cy="10.5" r="2.3" class="plush-inner"/>
+          <circle cx="25.5" cy="10.5" r="2.3" class="plush-inner"/>
+          <ellipse cx="18" cy="19.5" rx="10.5" ry="9.8" class="plush-face"/>
+          <circle cx="14.2" cy="18.2" r="1.3" class="plush-eye"/>
+          <circle cx="21.8" cy="18.2" r="1.3" class="plush-eye"/>
+          <ellipse cx="11.6" cy="20.4" rx="1.9" ry="1.1" class="plush-blush"/>
+          <ellipse cx="24.4" cy="20.4" rx="1.9" ry="1.1" class="plush-blush"/>
+          <ellipse cx="18" cy="20.4" rx="2.7" ry="2.1" class="plush-muzzle"/>
+          <path d="M16.8 20.1c.6.7 1.8.7 2.4 0" class="plush-smile" stroke-width="1.25" stroke-linecap="round"/>
+          <path d="M18 26.7c-.2-.2-2-1.3-2-2.4 0-.7.5-1.1 1.1-1.1.4 0 .7.2.9.5.2-.3.5-.5.9-.5.6 0 1.1.4 1.1 1.1 0 1.1-1.8 2.2-2 2.4z" class="plush-heart"/>
+        </svg>
+        <p class="plush-note">Breathe easy. Go at your own gentle pace.</p>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main" class="wrap main">
+    <!-- Primary 3-Tab Switcher -->
+    <div class="topic-bar-wrap">
+      <div class="topic-bar" role="tablist" aria-label="Choose a health guide topic">
+        <button type="button" class="topic-tab" role="tab" id="tab-tb" aria-controls="panel-tb" aria-selected="true" data-main-tab="tb">
+          <span class="topic-ico" aria-hidden="true">🫁</span>
+          <span class="topic-meta">
+            <span class="topic-name">Lung Fluid (TB)</span>
+            <span class="topic-sub">Pleural effusion &amp; healing</span>
+          </span>
+        </button>
+        <button type="button" class="topic-tab" role="tab" id="tab-bipolar" aria-controls="panel-bipolar" aria-selected="false" tabindex="-1" data-main-tab="bipolar">
+          <span class="topic-ico" aria-hidden="true">🌊</span>
+          <span class="topic-meta">
+            <span class="topic-name">Bipolar</span>
+            <span class="topic-sub">Mood waves &amp; steady rhythm</span>
+          </span>
+        </button>
+        <button type="button" class="topic-tab" role="tab" id="tab-spine" aria-controls="panel-spine" aria-selected="false" tabindex="-1" data-main-tab="spine">
+          <span class="topic-ico" aria-hidden="true">🌿</span>
+          <span class="topic-meta">
+            <span class="topic-name">Mild Dextroscoliosis</span>
+            <span class="topic-sub">Spine comfort &amp; campus tips</span>
+          </span>
+        </button>
       </div>
     </div>
-  </div>
 
-  <main id="main" class="wrap">
+    <!-- ============================================================
+         TAB 1: LUNG FLUID (TB)
+    ============================================================ -->
+    <div id="panel-tb" class="tab-panel" role="tabpanel" aria-labelledby="tab-tb">
+      <!-- TB 01: What is happening? -->
+      <section class="card" aria-labelledby="tb-what-title">
+        <div class="section-head">
+          <span class="num">01</span>
+          <h2 id="tb-what-title">What is happening with lung fluid?</h2>
+        </div>
+        <div class="split">
+          <div>
+            <p>Lung tuberculosis (TB) can cause fluid to collect <em>around</em> the lung. Doctors call this a <strong>tuberculous pleural effusion</strong> or <strong>tuberculous pleurisy</strong>.</p>
+            <p>The fluid builds up because your body's immune system is reacting to TB bacteria or their proteins reaching the <strong>pleural space</strong>—the thin lining around your lung. Sometimes a small focus of TB just under the lung surface opens into this space.</p>
+            <p>As fluid collects, it gently presses on the lung so it cannot expand all the way. That is why breathing can feel short or heavy, even while sitting or lying down.</p>
+            <p class="try-hint">Tap the three views to see how the fluid presses on the lung and how it opens back up with relief and medicine.</p>
+          </div>
 
-    <!-- 1 -->
-    <section id="what" class="card reveal" aria-labelledby="what-title">
-      <div class="section-head">
-        <span class="num" aria-hidden="true">01</span>
-        <h2 id="what-title">What is happening?</h2>
-      </div>
-      <div class="split">
-        <div class="prose">
-          <p>Lung tuberculosis (TB) can cause fluid to collect <em>around</em> the lung. This is called a <strong>tuberculous pleural effusion</strong>, or <strong>tuberculous pleurisy</strong>.</p>
-          <p>The fluid is caused by the body’s immune reaction to TB bacteria, or their proteins, reaching the <strong>pleural space</strong> — the thin space between the two layers of lining around the lung. Sometimes a small focus of TB just under the lung’s surface ruptures into this space.</p>
-          <p>As fluid builds up, it presses on the lung and keeps it from fully expanding. This is why breathing can become difficult, with <strong>shortness of breath even while sitting or lying down</strong>.</p>
-          <p class="try-hint"><span aria-hidden="true">👆</span> Try the three views beside this text to see how the fluid affects the lung.</p>
+          <figure class="figure lung-figure" data-state="fluid" id="lungFigure">
+            <div class="seg" role="group" aria-label="Choose a lung view">
+              <button type="button" class="seg-btn" data-lung="healthy" aria-pressed="false">Healthy Lungs</button>
+              <button type="button" class="seg-btn" data-lung="fluid" aria-pressed="true">With Pleural Fluid</button>
+              <button type="button" class="seg-btn" data-lung="relief" aria-pressed="false">After Relief &amp; Medicine</button>
+            </div>
+            <svg viewBox="0 0 300 330" role="img" aria-labelledby="fig-title fig-desc" class="anatomy lung-svg">
+              <title id="fig-title">Interactive illustration of the lungs and pleural fluid</title>
+              <desc id="fig-desc">A simple drawing of the chest showing both lungs inside their pleural lining. Switch between healthy lungs, fluid around one lung, and recovery after relief and medicine.</desc>
+              <defs>
+                <clipPath id="rightPleuralClip">
+                  <path d="M127 70 C 148 58, 178 64, 193 86 C 209 109, 215 147, 214 185 C 213 214, 208 239, 198 254 C 189 267, 169 271, 149 268 C 134 266, 123 257, 121 244 C 119 200, 120 120, 127 70 Z"/>
+                </clipPath>
+                <linearGradient id="fluidGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" class="fg-top"/>
+                  <stop offset="1" class="fg-bot"/>
+                </linearGradient>
+              </defs>
+              <path d="M150 22 v34" class="trachea"/>
+              <path d="M150 56 c-4 9 -10 14 -17 20 M150 56 c4 9 10 14 17 20" class="bronchus"/>
+              <path d="M143 70 C 122 58, 92 64, 77 86 C 61 109, 55 147, 56 185 C 57 214, 62 239, 72 254 C 81 267, 101 271, 121 268 C 136 266, 147 257, 149 244" class="pleura"/>
+              <path d="M157 70 C 178 58, 208 64, 223 86 C 239 109, 245 147, 244 185 C 243 214, 238 239, 228 254 C 219 267, 199 271, 179 268 C 164 266, 153 257, 151 244" class="pleura"/>
+              <path d="M142 80 C 124 69, 98 74, 85 93 C 70 114, 64 149, 65 186 C 66 213, 70 236, 79 250 C 86 261, 101 265, 118 263 C 131 261, 140 254, 142 244 C 145 205, 146 132, 142 80 Z" class="lung"/>
+              <path d="M72 162 c21 8 46 9 68 4 M74 199 c19 6 42 7 64 3" class="fissure"/>
+              <g clip-path="url(#rightPleuralClip)">
+                <g class="fluid-level">
+                  <rect x="110" y="0" width="145" height="300" fill="url(#fluidGrad)"/>
+                  <path d="M110 3 q 12 -5 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0" class="fluid-surface"/>
+                </g>
+              </g>
+              <path d="M158 80 C 176 69, 202 74, 215 93 C 230 114, 236 149, 235 186 C 234 213, 230 236, 221 250 C 214 261, 199 265, 182 263 C 169 261, 160 254, 158 244 C 155 205, 154 132, 158 80 Z" class="lung lung-full"/>
+              <path d="M158 80 C 176 69, 202 74, 215 93 C 230 114, 236 149, 235 178 C 235 188, 234 194, 232 198 C 214 211, 182 213, 158 202 C 155 170, 154 132, 158 80 Z" class="lung lung-compressed"/>
+              <path d="M162 176 c18 -5 38 -3 58 6" class="fissure fissure-full"/>
+              <path d="M164 132 c16 -5 34 -3 52 6" class="fissure fissure-comp"/>
+              <path d="M66 270 C 100 286, 200 286, 234 270" class="diaphragm"/>
+              <g class="fluid-label">
+                <text x="190" y="240" class="fig-note" text-anchor="middle">Fluid</text>
+              </g>
+              <text x="150" y="316" class="fig-label" text-anchor="middle" id="figStateLabel">Fluid around one lung</text>
+            </svg>
+            <figcaption id="lungCaption" aria-live="polite"><strong>With pleural fluid:</strong> Fluid collects at the base of the pleural space and presses on the lower lung, making breathing feel short even while resting.</figcaption>
+            <p class="fig-disclaimer">A simplified illustration, not to scale.</p>
+          </figure>
+        </div>
+      </section>
+
+      <!-- TB 02: Main Treatment -->
+      <section class="card" aria-labelledby="tb-treat-title">
+        <div class="section-head">
+          <span class="num">02</span>
+          <h2 id="tb-treat-title">Main treatment: your 6-month healing course</h2>
+        </div>
+        <p class="section-intro">
+          The foundation of healing is a full course of <strong>anti-TB medicines</strong> (commonly 6 months). Taking them steadily treats the root infection so the inflammation calms down and your body naturally reabsorbs the fluid.
+        </p>
+
+        <div class="widget-box">
+          <h3 class="widget-title">Your 6-month treatment journey</h3>
+          <p class="widget-sub">Tap each stage to see how recovery typically unfolds.</p>
+          <div class="milestones" role="tablist" aria-label="Treatment milestones">
+            <div class="ms-track" aria-hidden="true"><span class="ms-fill" id="msFill"></span></div>
+            <button type="button" role="tab" class="ms" id="ms-tab-0" aria-controls="ms-panel" aria-selected="true" data-step="0">
+              <span class="ms-dot">1</span>
+              <span class="ms-name">Start meds</span>
+              <span class="ms-when">Week 1</span>
+            </button>
+            <button type="button" role="tab" class="ms" id="ms-tab-1" aria-controls="ms-panel" aria-selected="false" tabindex="-1" data-step="1">
+              <span class="ms-dot">2</span>
+              <span class="ms-name">Early relief</span>
+              <span class="ms-when">Weeks 2–6</span>
+            </button>
+            <button type="button" role="tab" class="ms" id="ms-tab-2" aria-controls="ms-panel" aria-selected="false" tabindex="-1" data-step="2">
+              <span class="ms-dot">3</span>
+              <span class="ms-name">Steady clearing</span>
+              <span class="ms-when">Months 2–4</span>
+            </button>
+            <button type="button" role="tab" class="ms" id="ms-tab-3" aria-controls="ms-panel" aria-selected="false" tabindex="-1" data-step="3">
+              <span class="ms-dot">4</span>
+              <span class="ms-name">Full finish</span>
+              <span class="ms-when">Month 6</span>
+            </button>
+          </div>
+          <div class="ms-panel" id="ms-panel" role="tabpanel" aria-labelledby="ms-tab-0">
+            <p class="ms-kicker" id="msKicker">Stage 1 · Week 1</p>
+            <p id="msText">You begin daily anti-TB medicines prescribed by your doctor. If fluid is making it hard to breathe, your doctor may also drain some fluid for quick comfort while the medicines start working.</p>
+          </div>
         </div>
 
-        <figure class="figure lung-figure" data-state="fluid" id="lungFigure">
-          <div class="seg" role="group" aria-label="Choose a lung view">
-            <button type="button" class="seg-btn" data-lung="healthy" aria-pressed="false">Healthy Lungs</button>
-            <button type="button" class="seg-btn" data-lung="fluid" aria-pressed="true">With Pleural Fluid</button>
-            <button type="button" class="seg-btn" data-lung="relief" aria-pressed="false">After Relief &amp; Medicine</button>
+        <div class="reassure-note" style="margin-top: 1rem;">
+          <span class="rn-badge">Reassuring</span>
+          <p><strong>Surgery is rarely needed</strong> for ordinary pleural fluid. Medicines do the real healing, and surgical options are reserved only for uncommon complications.</p>
+        </div>
+      </section>
+
+      <!-- TB 03: Thoracentesis -->
+      <section class="card" aria-labelledby="tb-thora-title">
+        <div class="section-head">
+          <span class="num">03</span>
+          <h2 id="tb-thora-title">Managing the fluid: Thoracentesis</h2>
+        </div>
+        <p class="section-intro">
+          <strong>Thoracentesis</strong> is a gentle, ultrasound-guided procedure where a doctor uses a thin needle or small catheter to remove fluid from around your lung.
+        </p>
+
+        <div class="fact-grid">
+          <div class="fact-card">
+            <h3>Fast breathing relief</h3>
+            <p>Removing fluid gives rapid relief from shortness of breath and provides fluid samples for lab tests (like ADA) to confirm TB.</p>
           </div>
-          <svg viewBox="0 0 300 330" role="img" aria-labelledby="fig-title fig-desc" class="anatomy lung-svg">
-            <title id="fig-title">Interactive illustration of the lungs and pleural fluid</title>
-            <desc id="fig-desc">A simple drawing of the chest showing both lungs inside their pleural lining. Use the buttons to switch between healthy lungs, fluid collecting around one lung, and the lung after relief and medicine.</desc>
+          <div class="fact-card">
+            <h3>Careful, safe limit</h3>
+            <p>Usually limited to about <strong>1–1.5 liters</strong> per session. Your doctor stops right away if you feel chest tightness or discomfort.</p>
+          </div>
+          <div class="fact-card">
+            <h3>Temporary by design</h3>
+            <p>The needle comes out right after. Some fluid can partly return while medicines take effect—that's normal while the pills treat the cause.</p>
+          </div>
+        </div>
+
+        <div class="widget-box">
+          <h3 class="widget-title">Step-by-step: what happens during thoracentesis</h3>
+          <p class="widget-sub">Walk through each step so it feels familiar and less intimidating.</p>
+          <ul class="walk-steps" role="tablist" aria-label="Thoracentesis steps">
+            <li><button type="button" role="tab" class="walk-tab" id="wk-tab-0" aria-controls="wk-panel" aria-selected="true" data-wk="0"><span>1</span>Ultrasound</button></li>
+            <li><button type="button" role="tab" class="walk-tab" id="wk-tab-1" aria-controls="wk-panel" aria-selected="false" tabindex="-1" data-wk="1"><span>2</span>Numbing</button></li>
+            <li><button type="button" role="tab" class="walk-tab" id="wk-tab-2" aria-controls="wk-panel" aria-selected="false" tabindex="-1" data-wk="2"><span>3</span>Draining</button></li>
+            <li><button type="button" role="tab" class="walk-tab" id="wk-tab-3" aria-controls="wk-panel" aria-selected="false" tabindex="-1" data-wk="3"><span>4</span>Rest</button></li>
+          </ul>
+          <div class="walk-panel" id="wk-panel" role="tabpanel" aria-labelledby="wk-tab-0">
+            <p class="ms-kicker" id="wkKicker">Step 1 of 4 · Ultrasound check</p>
+            <p id="wkText">You sit comfortably leaning forward slightly while the doctor uses a painless bedside ultrasound to find the exact, safest pocket of fluid.</p>
+          </div>
+          <div class="walk-nav">
+            <button type="button" class="btn btn-ghost" id="wkPrev" disabled>&larr; Previous</button>
+            <span class="walk-count" id="wkCount">Step 1 of 4</span>
+            <button type="button" class="btn btn-primary" id="wkNext">Next &rarr;</button>
+          </div>
+        </div>
+
+        <div class="widget-box">
+          <h3 class="widget-title">Thoracentesis vs. Chest Tube</h3>
+          <p class="widget-sub">They are not the same thing—tap to compare clearly.</p>
+          <div class="seg" role="group" aria-label="Compare thoracentesis and chest tube">
+            <button type="button" class="seg-btn" data-cmp="thora" aria-pressed="true">Thoracentesis</button>
+            <button type="button" class="seg-btn" data-cmp="tube" aria-pressed="false">Chest Tube</button>
+            <button type="button" class="seg-btn" data-cmp="both" aria-pressed="false">Side by Side</button>
+          </div>
+          <div class="cmp-grid" id="cmpGrid" data-view="thora">
+            <div class="cmp-card cmp-thora">
+              <h4>Thoracentesis</h4>
+              <ul class="clean-list">
+                <li>Uses a thin needle or small temporary catheter under ultrasound.</li>
+                <li>Removed right after the fluid is drained—nothing stays inside your chest.</li>
+                <li>Common first step for breathing relief and lab testing.</li>
+              </ul>
+            </div>
+            <div class="cmp-card cmp-tube">
+              <h4>Chest Tube</h4>
+              <ul class="clean-list">
+                <li>A soft drainage tube kept in place for continuous drainage over days.</li>
+                <li>Considered <strong>only</strong> if fluid is pocketed, turns into thick pus (empyema), or keeps returning severely.</li>
+                <li>Most uncomplicated TB effusions never need one.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TB 04: Reassuring Answers & Student Pacing -->
+      <section class="card" aria-labelledby="tb-qa-title">
+        <div class="section-head">
+          <span class="num">04</span>
+          <h2 id="tb-qa-title">Reassuring answers &amp; pacing student life</h2>
+        </div>
+        <div class="acc-group">
+          <details class="acc" open>
+            <summary><span><span class="ans-pill">No.</span> Does thoracentesis have a permanent effect?</span></summary>
+            <div class="acc-body">
+              <p><strong>No.</strong> The tiny needle puncture heals in just a few days, and there is no lasting structural change to your lung from the procedure itself when done properly. Any mild residual pleural thickening after a large TB effusion comes from the infection's inflammation, not from the needle.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>Are complications from thoracentesis common?</summary>
+            <div class="acc-body">
+              <p>No—rare complications (like a small air leak/pneumothorax, minor bleeding, infection, or re-expansion discomfort) are uncommon when ultrasound guidance is used, and they almost always resolve well with medical care.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>When is an operation ever needed?</summary>
+            <div class="acc-body">
+              <p>Only for uncommon complications: tuberculous empyema (pus) that does not drain well, or a trapped lung / fibrothorax (a thick fibrous layer keeping the lung from expanding) that still causes significant symptoms after medical treatment. When needed, doctors typically consider <strong>decortication</strong>—preferably minimally invasive <strong>VATS</strong>—based on scans, how you respond to medicine, and your overall strength.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>How should I pace dorm &amp; school walks while healing?</summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>Give yourself extra time</strong> walking between your dorm and classes so you never have to rush or push through breathlessness.</li>
+                <li><strong>Take your anti-TB medicines at the same time daily</strong> (pair it with a phone alarm or meal routine).</li>
+                <li><strong>Seek prompt medical care</strong> if shortness of breath suddenly worsens, chest pain spikes, or you feel dizzy or very faint.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         TAB 2: BIPOLAR
+    ============================================================ -->
+    <div id="panel-bipolar" class="tab-panel" role="tabpanel" aria-labelledby="tab-bipolar" hidden>
+      <!-- Bipolar 01: Mood & Energy Wave -->
+      <section class="card" aria-labelledby="bp-wave-title">
+        <div class="section-head">
+          <span class="num">01</span>
+          <h2 id="bp-wave-title">Understanding the mood &amp; energy wave</h2>
+        </div>
+        <p class="section-intro">
+          Bipolar disorder is a medical condition that affects how your brain regulates <strong>mood, energy, and sleep</strong>—not a character flaw. Tap any phase below to see what it can feel like and what gently helps you right then.
+        </p>
+
+        <div class="seg" role="tablist" aria-label="Choose a mood and energy phase">
+          <button type="button" class="seg-btn" role="tab" id="wave-tab-steady" aria-selected="true" aria-controls="wavePanel" data-wave="steady">Steady Ground</button>
+          <button type="button" class="seg-btn" role="tab" id="wave-tab-high" aria-selected="false" aria-controls="wavePanel" data-wave="high">Rising / High Energy</button>
+          <button type="button" class="seg-btn" role="tab" id="wave-tab-low" aria-selected="false" aria-controls="wavePanel" data-wave="low">Heavy / Low Energy</button>
+        </div>
+
+        <figure class="wave-stage" aria-label="Interactive mood and energy wave illustration">
+          <svg viewBox="0 0 640 190" class="wave-svg" role="img" aria-labelledby="waveTitle">
+            <title id="waveTitle">Mood and energy wave showing steady ground, rising energy, and heavy low energy</title>
             <defs>
-              <clipPath id="rightPleuralClip">
-                <path d="M127 70 C 148 58, 178 64, 193 86 C 209 109, 215 147, 214 185 C 213 214, 208 239, 198 254 C 189 267, 169 271, 149 268 C 134 266, 123 257, 121 244 C 119 200, 120 120, 127 70 Z"/>
-              </clipPath>
-              <linearGradient id="fluidGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" class="fg-top"/>
-                <stop offset="1" class="fg-bot"/>
+              <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" class="wg-steady"/>
+                <stop offset="48%" class="wg-high"/>
+                <stop offset="100%" class="wg-low"/>
               </linearGradient>
             </defs>
-            <path d="M150 22 v34" class="trachea"/>
-            <path d="M150 56 c-4 9 -10 14 -17 20 M150 56 c4 9 10 14 17 20" class="bronchus"/>
-
-            <!-- pleural linings -->
-            <path d="M143 70 C 122 58, 92 64, 77 86 C 61 109, 55 147, 56 185 C 57 214, 62 239, 72 254 C 81 267, 101 271, 121 268 C 136 266, 147 257, 149 244" class="pleura"/>
-            <path d="M157 70 C 178 58, 208 64, 223 86 C 239 109, 245 147, 244 185 C 243 214, 238 239, 228 254 C 219 267, 199 271, 179 268 C 164 266, 153 257, 151 244" class="pleura pleura-right"/>
-
-            <!-- left lung (viewer's left) -->
-            <path d="M142 80 C 124 69, 98 74, 85 93 C 70 114, 64 149, 65 186 C 66 213, 70 236, 79 250 C 86 261, 101 265, 118 263 C 131 261, 140 254, 142 244 C 145 205, 146 132, 142 80 Z" class="lung"/>
-            <path d="M72 162 c21 8 46 9 68 4 M74 199 c19 6 42 7 64 3" class="fissure"/>
-
-            <!-- fluid (clipped to right pleural space) -->
-            <g clip-path="url(#rightPleuralClip)">
-              <g class="fluid-level">
-                <rect x="110" y="0" width="145" height="300" fill="url(#fluidGrad)"/>
-                <path d="M110 3 q 12 -5 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0" class="fluid-surface"/>
-              </g>
+            <line x1="24" y1="42" x2="616" y2="42" class="wave-grid"/>
+            <line x1="24" y1="95" x2="616" y2="95" class="wave-mid"/>
+            <line x1="24" y1="148" x2="616" y2="148" class="wave-grid"/>
+            <rect id="waveZone" x="28" y="18" width="184" height="154" rx="18" class="wave-zone"/>
+            <path d="M 28 95 C 90 95, 130 95, 196 95 C 250 95, 276 38, 336 38 C 396 38, 424 148, 504 148 C 556 148, 584 114, 612 100"
+                  fill="none" stroke="url(#waveGrad)" stroke-width="5" stroke-linecap="round"/>
+            <text x="120" y="176" text-anchor="middle" class="wave-lbl active" data-wlbl="steady">Steady Ground</text>
+            <text x="336" y="176" text-anchor="middle" class="wave-lbl" data-wlbl="high">Rising / High</text>
+            <text x="504" y="176" text-anchor="middle" class="wave-lbl" data-wlbl="low">Heavy / Low</text>
+            <g id="waveMarker" transform="translate(120, 95)">
+              <circle r="16" class="marker-halo"/>
+              <circle r="7.5" class="marker-core"/>
             </g>
-
-            <!-- right lung: full -->
-            <path d="M158 80 C 176 69, 202 74, 215 93 C 230 114, 236 149, 235 186 C 234 213, 230 236, 221 250 C 214 261, 199 265, 182 263 C 169 261, 160 254, 158 244 C 155 205, 154 132, 158 80 Z" class="lung lung-right lung-full"/>
-            <!-- right lung: compressed -->
-            <path d="M158 80 C 176 69, 202 74, 215 93 C 230 114, 236 149, 235 178 C 235 188, 234 194, 232 198 C 214 211, 182 213, 158 202 C 155 170, 154 132, 158 80 Z" class="lung lung-right lung-compressed"/>
-            <path d="M162 176 c18 -5 38 -3 58 6" class="fissure fissure-full"/>
-            <path d="M164 132 c16 -5 34 -3 52 6" class="fissure fissure-comp"/>
-
-            <path d="M66 270 C 100 286, 200 286, 234 270" class="diaphragm"/>
-
-            <g class="fluid-label">
-              <text x="190" y="240" class="fig-note fig-note-in" text-anchor="middle">Fluid</text>
-            </g>
-            <text x="150" y="316" class="fig-label state-label" text-anchor="middle" id="figStateLabel">Fluid around one lung</text>
           </svg>
-          <figcaption id="lungCaption" aria-live="polite"><strong>With pleural fluid:</strong> fluid collects at the base of the pleural space and presses on the lower part of the lung, so it cannot fully expand — breathing feels short, even while resting.</figcaption>
-          <p class="fig-disclaimer">A simplified illustration, not to scale.</p>
         </figure>
-      </div>
-    </section>
 
-    <!-- 2 -->
-    <section id="treatment" class="card reveal" aria-labelledby="treatment-title">
-      <div class="section-head">
-        <span class="num" aria-hidden="true">02</span>
-        <h2 id="treatment-title">Main treatment</h2>
-      </div>
-      <div class="prose">
-        <p>The foundation of treatment is a <strong>full course of anti-TB medicines</strong>, commonly lasting <strong>6 months</strong>. These medicines treat the underlying infection, so the inflammation can settle and the fluid can resolve over time.</p>
-      </div>
+        <div class="wave-details" id="wavePanel" role="tabpanel" aria-labelledby="wave-tab-steady" aria-live="polite">
+          <div class="wave-head">
+            <span class="phase-badge" id="waveBadge">Baseline · Euthymia</span>
+            <h3 id="waveHeading">Steady Ground</h3>
+          </div>
+          <div class="wave-cols">
+            <div class="wave-col">
+              <h4>What it can feel like inside</h4>
+              <p id="waveInside">Emotions rise and fall naturally with daily student life, sleep feels mostly restorative, and it is easier to think clearly and stay connected to your goals.</p>
+            </div>
+            <div class="wave-col">
+              <h4>Gentle steps that help right now</h4>
+              <p id="waveHelps">Keep your sleep and wake times steady, take prescribed medicines consistently, enjoy calm walks between your dorm and classes, and jot down what keeps you feeling anchored.</p>
+            </div>
+          </div>
+        </div>
 
-      <div class="journey" id="journey">
-        <div class="journey-head">
-          <h3 class="widget-title">The 6-month treatment journey</h3>
-          <p class="widget-sub">Tap a milestone to see what the medicines are doing at each stage.</p>
-        </div>
-        <div class="milestones" role="tablist" aria-label="Treatment milestones">
-          <span class="ms-track" aria-hidden="true"><span class="ms-fill" id="msFill"></span></span>
-          <button type="button" role="tab" class="ms" id="ms-tab-1" aria-controls="ms-panel-1" aria-selected="true" data-step="0"><span class="ms-dot">1</span><span class="ms-name">Starting Medicines</span><span class="ms-when">Month 0</span></button>
-          <button type="button" role="tab" class="ms" id="ms-tab-2" aria-controls="ms-panel-2" aria-selected="false" tabindex="-1" data-step="1"><span class="ms-dot">2</span><span class="ms-name">Early Relief</span><span class="ms-when">First weeks</span></button>
-          <button type="button" role="tab" class="ms" id="ms-tab-3" aria-controls="ms-panel-3" aria-selected="false" tabindex="-1" data-step="2"><span class="ms-dot">3</span><span class="ms-name">Steady Healing</span><span class="ms-when">Middle months</span></button>
-          <button type="button" role="tab" class="ms" id="ms-tab-4" aria-controls="ms-panel-4" aria-selected="false" tabindex="-1" data-step="3"><span class="ms-dot">4</span><span class="ms-name">Completing 6 Months</span><span class="ms-when">Month 6</span></button>
-        </div>
-        <div class="ms-panels">
-          <div role="tabpanel" class="ms-panel" id="ms-panel-1" aria-labelledby="ms-tab-1">
-            <p class="ms-kicker">Milestone 1 · Starting Medicines</p>
-            <p>Anti-TB treatment begins with a combination of medicines taken exactly as prescribed. In the early phase, several medicines work together to attack the TB bacteria. Taking every dose matters — the full course is what cures the infection.</p>
+        <div class="info-grid-3">
+          <div class="info-card">
+            <span class="ic-kicker">Anchor 1</span>
+            <h3>Sleep &amp; dorm rhythm</h3>
+            <p>Even one or two all-nighters can nudge mood upward or downward. Protecting a regular bedtime is one of the strongest daily stabilizers you have.</p>
           </div>
-          <div role="tabpanel" class="ms-panel" id="ms-panel-2" aria-labelledby="ms-tab-2" hidden>
-            <p class="ms-kicker">Milestone 2 · Early Relief</p>
-            <p>As the medicines start to control the infection, the inflammation that produced the fluid begins to settle. Breathing often starts to feel easier. If a lot of fluid was causing breathlessness, thoracentesis (section 3) can give quicker relief while the medicines take effect.</p>
+          <div class="info-card">
+            <span class="ic-kicker">Anchor 2</span>
+            <h3>Medicine &amp; care team</h3>
+            <p>Long-term steadiness works best with consistent prescribed medication and follow-ups. Never stop or change doses suddenly on your own—always talk to your doctor first.</p>
           </div>
-          <div role="tabpanel" class="ms-panel" id="ms-panel-3" aria-labelledby="ms-tab-3" hidden>
-            <p class="ms-kicker">Milestone 3 · Steady Healing</p>
-            <p>Treatment usually continues with fewer medicines in a continuation phase. The body gradually reabsorbs the remaining fluid, and follow-up visits let the doctors check progress. Feeling better is not a reason to stop — the bacteria can still be present.</p>
-          </div>
-          <div role="tabpanel" class="ms-panel" id="ms-panel-4" aria-labelledby="ms-tab-4" hidden>
-            <p class="ms-kicker">Milestone 4 · Completing 6 Months</p>
-            <p>Finishing the full course, commonly 6 months, gives the best chance of curing TB and preventing the fluid from coming back. The doctors confirm completion and decide on any follow-up.</p>
+          <div class="info-card">
+            <span class="ic-kicker">Anchor 3</span>
+            <h3>Your early personal cues</h3>
+            <p>Notice gentle early signals—like needing much less sleep, thoughts speeding up, or withdrawing from friends—so you can slow down and check in early.</p>
           </div>
         </div>
-        <p class="print-note">Timeline stages are a general guide; your doctors decide the exact schedule.</p>
-      </div>
+      </section>
 
-      <aside class="callout callout-sage">
-        <p class="callout-title">Surgery is rarely needed</p>
-        <p>For ordinary fluid, an operation is rarely needed. Surgery is reserved for complications.</p>
-      </aside>
-    </section>
-
-    <!-- 3 -->
-    <section id="thoracentesis" class="card reveal" aria-labelledby="thora-title">
-      <div class="section-head">
-        <span class="num" aria-hidden="true">03</span>
-        <h2 id="thora-title">Managing the fluid: Thoracentesis</h2>
-      </div>
-      <div class="prose">
-        <p><strong>Thoracentesis</strong> is a procedure in which a needle (or a small catheter) is used to remove fluid from around the lung, guided by ultrasound.</p>
-      </div>
-
-      <ul class="facts" role="list">
-        <li>
-          <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c-1 4-5 6.5-5 11a5 5 0 0 0 10 0c0-4.5-4-7-5-11z"/></svg></span>
-          <div><h3>Relief and answers</h3><p>It gives rapid relief from shortness of breath, and provides fluid samples for tests (such as <abbr title="Adenosine deaminase">ADA</abbr>) that help confirm TB.</p></div>
-        </li>
-        <li>
-          <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19h14M7 19V9m5 10V5m5 14v-7"/></svg></span>
-          <div><h3>A careful amount</h3><p>Usually limited to about <strong>1–1.5 liters</strong> per session. It is stopped if chest pain or tightness develops.</p></div>
-        </li>
-        <li>
-          <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
-          <div><h3>Temporary by design</h3><p>The needle is removed afterward. Fluid may partly return while treatment takes effect, but the medicines address the cause.</p></div>
-        </li>
-      </ul>
-
-      <div class="walk" id="walk">
-        <div class="journey-head">
-          <h3 class="widget-title">Step-by-step: what happens during thoracentesis</h3>
-          <p class="widget-sub">Tap a step, or use Previous and Next.</p>
+      <!-- Bipolar 02: Do's & Don'ts -->
+      <section class="card" aria-labelledby="bp-dd-title">
+        <div class="section-head">
+          <span class="num">02</span>
+          <h2 id="bp-dd-title">What helps &amp; what to avoid</h2>
         </div>
-        <ol class="walk-steps" role="tablist" aria-label="Thoracentesis steps">
-          <li><button type="button" role="tab" class="walk-tab" id="wk-tab-1" aria-controls="wk-panel-1" aria-selected="true"><span>1</span>Ultrasound Guidance</button></li>
-          <li><button type="button" role="tab" class="walk-tab" id="wk-tab-2" aria-controls="wk-panel-2" aria-selected="false" tabindex="-1"><span>2</span>Gentle Drainage</button></li>
-          <li><button type="button" role="tab" class="walk-tab" id="wk-tab-3" aria-controls="wk-panel-3" aria-selected="false" tabindex="-1"><span>3</span>Lab Testing</button></li>
-          <li><button type="button" role="tab" class="walk-tab" id="wk-tab-4" aria-controls="wk-panel-4" aria-selected="false" tabindex="-1"><span>4</span>Needle Removed</button></li>
-        </ol>
-        <div class="walk-panels">
-          <div role="tabpanel" class="walk-panel" id="wk-panel-1" aria-labelledby="wk-tab-1">
-            <div class="walk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 10c1.5-2 3.5-2 5 0s3.5 2 5 0"/></svg></div>
-            <div><p class="ms-kicker">Step 1 of 4</p><h4>Ultrasound guidance</h4><p>Before and during the procedure, ultrasound is used to see exactly where the fluid is. This helps the doctor choose the safest spot to enter and lowers the chance of complications.</p></div>
-          </div>
-          <div role="tabpanel" class="walk-panel" id="wk-panel-2" aria-labelledby="wk-tab-2" hidden>
-            <div class="walk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c-1 4-5 6.5-5 11a5 5 0 0 0 10 0c0-4.5-4-7-5-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
-            <div><p class="ms-kicker">Step 2 of 4</p><h4>Gentle drainage</h4><p>A needle or small catheter removes the fluid. The amount is usually limited to about <strong>1–1.5 liters</strong> per session, and drainage is stopped if chest pain or tightness develops. As fluid leaves, the lung can expand again and breathing often feels easier.</p></div>
-          </div>
-          <div role="tabpanel" class="walk-panel" id="wk-panel-3" aria-labelledby="wk-tab-3" hidden>
-            <div class="walk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg></div>
-            <div><p class="ms-kicker">Step 3 of 4</p><h4>Lab testing</h4><p>The removed fluid is sent to the laboratory. Tests such as <abbr title="Adenosine deaminase">ADA</abbr> (adenosine deaminase), along with other fluid analysis, help confirm that TB is the cause.</p></div>
-          </div>
-          <div role="tabpanel" class="walk-panel" id="wk-panel-4" aria-labelledby="wk-tab-4" hidden>
-            <div class="walk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
-            <div><p class="ms-kicker">Step 4 of 4</p><h4>Needle removed</h4><p>The needle or catheter is taken out afterward — nothing stays in place. The small puncture heals within a few days. Fluid may partly return while treatment works, but the anti-TB medicines address the cause.</p></div>
+        <div class="filter-row">
+          <p class="section-intro" style="margin-bottom:0;">Simple, student-friendly habits to protect your peace.</p>
+          <div class="view-seg" role="group" aria-label="Filter bipolar tips">
+            <button type="button" class="v-btn" data-dd-group="bipolar" data-dd-view="both" aria-pressed="true">Both</button>
+            <button type="button" class="v-btn" data-dd-group="bipolar" data-dd-view="do" aria-pressed="false">What Helps</button>
+            <button type="button" class="v-btn" data-dd-group="bipolar" data-dd-view="dont" aria-pressed="false">Avoid</button>
           </div>
         </div>
-        <div class="walk-nav">
-          <button type="button" class="btn btn-ghost" id="wkPrev">← Previous</button>
-          <span class="walk-count" id="wkCount" aria-live="polite">Step 1 of 4</span>
-          <button type="button" class="btn btn-primary" id="wkNext">Next →</button>
-        </div>
-      </div>
-
-      <div class="compare" id="compare">
-        <div class="journey-head">
-          <h3 class="widget-title">Compare: Thoracentesis vs. Chest Tube</h3>
-          <p class="widget-sub">Tap each option to see how they differ.</p>
-        </div>
-        <div class="seg seg-compare" role="group" aria-label="Compare procedures">
-          <button type="button" class="seg-btn" data-cmp="thora" aria-pressed="true">Thoracentesis</button>
-          <button type="button" class="seg-btn" data-cmp="tube" aria-pressed="false">Chest Tube</button>
-          <button type="button" class="seg-btn" data-cmp="both" aria-pressed="false">Side by Side</button>
-        </div>
-        <div class="cmp-grid" data-view="thora" id="cmpGrid">
-          <article class="cmp-card cmp-thora">
-            <p class="cmp-tag">Temporary</p>
-            <h4>Thoracentesis</h4>
-            <ul>
-              <li>A needle or small catheter removes fluid, guided by ultrasound.</li>
-              <li>Gives rapid relief of shortness of breath and samples for tests (e.g., ADA).</li>
-              <li>Usually limited to about 1–1.5 liters per session.</li>
-              <li>The needle is removed afterward — nothing is left in place.</li>
-            </ul>
+        <div class="dd-grid" data-dd-container="bipolar">
+          <article class="dd-card dd-do" data-kind="do">
+            <div class="dd-top"><span class="dd-tag">What Helps</span><span class="dd-cat">Sleep</span></div>
+            <h3>Protect a steady bedtime</h3>
+            <p>Aim to sleep and wake around the same time most days, even on weekends or busy school weeks.</p>
           </article>
-          <article class="cmp-card cmp-tube">
-            <p class="cmp-tag">Only for specific situations</p>
-            <h4>Chest Tube</h4>
-            <ul>
-              <li>A tube placed into the chest to drain fluid continuously.</li>
-              <li>Considered only if the fluid is pocketed, becomes pus (<strong>empyema</strong>), or persists severely.</li>
-              <li>Not the usual approach for ordinary tuberculous pleural fluid.</li>
-            </ul>
+          <article class="dd-card dd-dont" data-kind="dont">
+            <div class="dd-top"><span class="dd-tag">Avoid</span><span class="dd-cat">Sleep</span></div>
+            <h3>Skip all-night cramming</h3>
+            <p>Losing sleep can trigger racing thoughts or an energy crash—break schoolwork into smaller daytime blocks instead.</p>
+          </article>
+          <article class="dd-card dd-do" data-kind="do">
+            <div class="dd-top"><span class="dd-tag">What Helps</span><span class="dd-cat">Daily Rhythm</span></div>
+            <h3>Take gentle campus walks</h3>
+            <p>Unrushed walks between your dorm and school activities bring fresh air, daylight, and a natural reset for your nervous system.</p>
+          </article>
+          <article class="dd-card dd-dont" data-kind="dont">
+            <div class="dd-top"><span class="dd-tag">Avoid</span><span class="dd-cat">Medication</span></div>
+            <h3>Never stop meds abruptly</h3>
+            <p>Even when you feel completely fine, stopping suddenly can cause rebound shifts. Always ask your doctor if side effects bother you.</p>
+          </article>
+          <article class="dd-card dd-do" data-kind="do">
+            <div class="dd-top"><span class="dd-tag">What Helps</span><span class="dd-cat">Self-Compassion</span></div>
+            <h3>Pause big decisions when energy spikes</h3>
+            <p>If your mind feels fast or wired, give big purchases, commitments, or intense messages a calm 24-hour pause.</p>
+          </article>
+          <article class="dd-card dd-dont" data-kind="dont">
+            <div class="dd-top"><span class="dd-tag">Avoid</span><span class="dd-cat">Self-Talk</span></div>
+            <h3>Don't blame yourself for low days</h3>
+            <p>Heavy days are symptoms, not laziness. Shrink your to-do list to one tiny step—water, a simple meal, and rest.</p>
           </article>
         </div>
-      </div>
+      </section>
 
-      <aside class="callout callout-navy">
-        <p class="callout-title">Why a chest tube is different</p>
-        <p>Thoracentesis is <strong>not the same as a chest tube</strong>. A chest tube is considered only if the fluid is pocketed, becomes pus (<strong>empyema</strong>), or persists severely.</p>
-      </aside>
-    </section>
+      <!-- Bipolar 03: Check in with doctor -->
+      <section class="card" aria-labelledby="bp-doc-title">
+        <div class="section-head">
+          <span class="num">03</span>
+          <h2 id="bp-doc-title">When to check in with your doctor</h2>
+        </div>
+        <div class="acc-group">
+          <details class="acc">
+            <summary>Signs it is time for an earlier check-in</summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li>Sleeping far less than usual for 2–3 nights in a row while still feeling wired or restless.</li>
+                <li>Persistent heaviness, hopelessness, or trouble getting through basic daily dorm routines for more than a week.</li>
+                <li>Medicine side effects that make it hard to study, rest, or keep taking your prescription consistently.</li>
+                <li><strong>Urgent care:</strong> If you ever feel unsafe or have thoughts of hurting yourself, reach out immediately to a trusted person, your doctor, or emergency/crisis support.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
 
-    <!-- 4 -->
-    <section id="permanent" class="card reveal" aria-labelledby="perm-title">
-      <div class="section-head">
-        <span class="num" aria-hidden="true">04</span>
-        <h2 id="perm-title">Does thoracentesis have a permanent effect?</h2>
-      </div>
+    <!-- ============================================================
+         TAB 3: MILD DEXTROSCOLIOSIS
+    ============================================================ -->
+    <div id="panel-spine" class="tab-panel" role="tabpanel" aria-labelledby="tab-spine" hidden>
+      <!-- Spine 01: Visual & Comfort -->
+      <section class="card" aria-labelledby="sp-main-title">
+        <div class="section-head">
+          <span class="num">01</span>
+          <h2 id="sp-main-title">Understanding mild dextroscoliosis</h2>
+        </div>
+        <p class="section-intro">
+          <strong>Dextroscoliosis</strong> simply means a gentle sideways curve of the spine toward the <strong>right</strong>. When it is <strong>mild</strong> (typically 10°–25°), it is very common and usually managed comfortably with everyday posture habits and gentle movement.
+        </p>
 
-      <aside class="answer">
-        <p class="answer-word">No.</p>
-        <p>The small puncture heals in a few days. When done properly, the procedure itself causes <strong>no lasting structural change</strong>.</p>
-      </aside>
+        <div class="seg" role="group" aria-label="Compare spine alignment">
+          <button type="button" class="seg-btn" data-spine="neutral" aria-pressed="false">Neutral Alignment</button>
+          <button type="button" class="seg-btn" data-spine="mild" aria-pressed="true">Mild Rightward Curve (10°–25°)</button>
+        </div>
 
-      <div class="prose">
-        <p>Rare complications — such as pneumothorax (air leaking around the lung), bleeding, infection, or problems as the lung re-expands — are uncommon when ultrasound guidance is used, and almost always resolve.</p>
-      </div>
+        <div class="spine-layout">
+          <figure class="spine-stage" aria-label="Illustration comparing neutral spine and mild rightward curve">
+            <svg viewBox="0 0 240 280" class="spine-svg" role="img" aria-labelledby="spineTitle">
+              <title id="spineTitle">Back view showing neutral spine versus a mild rightward thoracic curve</title>
+              <path d="M 52 54 C 72 40, 168 40, 188 54 C 202 64, 206 94, 198 134 C 190 174, 180 202, 184 248 L 56 248 C 60 202, 50 174, 42 134 C 34 94, 38 64, 52 54 Z" class="torso-shape"/>
+              <line x1="120" y1="30" x2="120" y2="254" class="center-ref" stroke-dasharray="4 5"/>
+              <line x1="62" y1="68" x2="178" y2="68" class="shoulder-ref"/>
+              <path id="spinePath" d="M 120 42 C 120 74, 134 106, 134 134 C 134 162, 120 194, 120 240" class="spine-curve"/>
+              <g id="vertebraeGroup" class="vertebrae">
+                <circle cx="120" cy="48" r="4.3"/>
+                <circle cx="122" cy="68" r="4.4"/>
+                <circle cx="127" cy="88" r="4.5"/>
+                <circle cx="132" cy="108" r="4.6"/>
+                <circle cx="134" cy="128" r="4.8" class="v-apex"/>
+                <circle cx="132" cy="148" r="4.6"/>
+                <circle cx="127" cy="168" r="4.5"/>
+                <circle cx="122" cy="188" r="4.6"/>
+                <circle cx="120" cy="208" r="4.8"/>
+                <circle cx="120" cy="228" r="5"/>
+              </g>
+              <text x="34" y="266" class="rl-lbl">Left</text>
+              <text x="206" y="266" text-anchor="end" class="rl-lbl">Right</text>
+            </svg>
+            <figcaption class="spine-cap" id="spineCap">
+              <strong>Mild Rightward Curve (10°–25°):</strong> A subtle, gentle curve toward the right in the mid-back. Often noticed only on an X-ray or as mild one-sided muscle tiredness after long study sessions.
+            </figcaption>
+          </figure>
 
-      <aside class="callout callout-sage">
-        <p class="callout-title">No permanent structural effect from the procedure</p>
-        <p>Any remaining pleural thickening after a large TB effusion comes from the <strong>infection and inflammation</strong>, not from the thoracentesis.</p>
-      </aside>
+          <div class="comfort-box">
+            <span class="ic-kicker">Everyday Student Comfort</span>
+            <h4>Tap a daily moment for gentle tips</h4>
+            <div class="comfort-tabs" role="tablist" aria-label="Daily spine comfort focus">
+              <button type="button" class="comfort-btn" role="tab" id="cf-tab-desk" aria-selected="true" aria-controls="cf-panel" data-comfort="desk">🪑 Dorm &amp; Study Desk</button>
+              <button type="button" class="comfort-btn" role="tab" id="cf-tab-sleep" aria-selected="false" aria-controls="cf-panel" data-comfort="sleep">🛏️ Sleeping</button>
+              <button type="button" class="comfort-btn" role="tab" id="cf-tab-move" aria-selected="false" aria-controls="cf-panel" data-comfort="move">🎒 Campus Walks &amp; Bags</button>
+            </div>
+            <div class="comfort-panel" id="cf-panel" role="tabpanel" aria-labelledby="cf-tab-desk">
+              <h5 id="cfTitle">Dorm &amp; Study Desk Comfort</h5>
+              <ul id="cfList" class="clean-list">
+                <li>Keep your laptop or notes near eye level and feet flat on the floor so your upper back doesn't hunch forward.</li>
+                <li>Tuck a small rolled towel or soft cushion behind your lower back if your dorm chair feels hollow.</li>
+                <li>Stand up for 1–2 minutes every 40–50 minutes of studying for a gentle shoulder roll and reach.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
-      <div class="qa" data-qa-group>
-        <h3 class="widget-title qa-title">Questions families often ask</h3>
-        <details class="qa-item">
-          <summary><span class="qa-q">Does thoracentesis leave a permanent effect?</span><span class="qa-chev" aria-hidden="true"></span></summary>
-          <div class="qa-a"><p><strong>No.</strong> The small puncture heals in a few days, and there is no lasting structural change from the procedure itself when it is done properly. Any residual pleural thickening after a large TB effusion comes from the infection and inflammation, not from the procedure.</p></div>
-        </details>
-        <details class="qa-item">
-          <summary><span class="qa-q">Are complications common?</span><span class="qa-chev" aria-hidden="true"></span></summary>
-          <div class="qa-a"><p>No — they are rare when ultrasound guidance is used. Possible complications include pneumothorax (air leaking around the lung), bleeding, infection, and re-expansion issues. These are uncommon and almost always resolve.</p></div>
-        </details>
-      </div>
-    </section>
+        <div class="reassure-note">
+          <span class="rn-badge">Reassuring</span>
+          <p>Mild dextroscoliosis rarely needs surgery or bracing in adults. Staying gently active through your daily campus walks, taking stretch breaks, and keeping bags balanced goes a very long way.</p>
+        </div>
+      </section>
 
-    <!-- 5 -->
-    <section id="operation" class="card reveal" aria-labelledby="op-title">
-      <div class="section-head">
-        <span class="num" aria-hidden="true">05</span>
-        <h2 id="op-title">When is an operation needed?</h2>
-      </div>
-      <div class="prose">
-        <p>An operation is considered <strong>only for complications</strong>, such as:</p>
-        <ul class="checks">
-          <li>Tuberculous empyema that does not drain well.</li>
-          <li>Trapped lung or fibrothorax — a thick fibrous “peel” that prevents the lung from expanding — with significant symptoms after medical treatment.</li>
+      <!-- Spine 02: Do's & Don'ts -->
+      <section class="card" aria-labelledby="sp-dd-title">
+        <div class="section-head">
+          <span class="num">02</span>
+          <h2 id="sp-dd-title">What helps &amp; what to avoid</h2>
+        </div>
+        <div class="filter-row">
+          <p class="section-intro" style="margin-bottom:0;">Small posture and carrying tweaks that keep your back feeling light.</p>
+          <div class="view-seg" role="group" aria-label="Filter spine tips">
+            <button type="button" class="v-btn" data-dd-group="spine" data-dd-view="both" aria-pressed="true">Both</button>
+            <button type="button" class="v-btn" data-dd-group="spine" data-dd-view="do" aria-pressed="false">What Helps</button>
+            <button type="button" class="v-btn" data-dd-group="spine" data-dd-view="dont" aria-pressed="false">Avoid</button>
+          </div>
+        </div>
+        <div class="dd-grid" data-dd-container="spine">
+          <article class="dd-card dd-do" data-kind="do">
+            <div class="dd-top"><span class="dd-tag">What Helps</span><span class="dd-cat">Carrying</span></div>
+            <h3>Use both backpack straps</h3>
+            <p>A lightweight, two-strap backpack keeps weight even across both shoulders during walks between your dorm and school.</p>
+          </article>
+          <article class="dd-card dd-dont" data-kind="dont">
+            <div class="dd-top"><span class="dd-tag">Avoid</span><span class="dd-cat">Carrying</span></div>
+            <h3>Skip heavy one-shoulder totes</h3>
+            <p>Carrying heavy books or laptops on one shoulder pulls your spine unevenly and tires out your mid-back quickly.</p>
+          </article>
+          <article class="dd-card dd-do" data-kind="do">
+            <div class="dd-top"><span class="dd-tag">What Helps</span><span class="dd-cat">Movement</span></div>
+            <h3>Keep up easy campus walks &amp; stretch breaks</h3>
+            <p>Walking between classes and doing gentle chest-opening or cat-cow stretches between study blocks keeps back muscles loose and supported.</p>
+          </article>
+          <article class="dd-card dd-dont" data-kind="dont">
+            <div class="dd-top"><span class="dd-tag">Avoid</span><span class="dd-cat">Studying</span></div>
+            <h3>Avoid long hunched sessions in bed</h3>
+            <p>Curling over a laptop on a soft mattress for hours strains the neck and upper back—use a desk or supportive pillows when you can.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Spine 03: Check in with doctor -->
+      <section class="card" aria-labelledby="sp-doc-title">
+        <div class="section-head">
+          <span class="num">03</span>
+          <h2 id="sp-doc-title">When to check in with your doctor</h2>
+        </div>
+        <div class="acc-group">
+          <details class="acc">
+            <summary>Signs worth mentioning at a check-up</summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li>Back pain that steadily worsens, wakes you from sleep, or does not ease with rest and gentle movement.</li>
+                <li>Any numbness, tingling, or weakness traveling down your legs or arms.</li>
+                <li>Noticeable new changes in shoulder or waist height—ask your doctor if simple physical therapy exercises would help you feel even stronger.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         SHARED COMPACT CHECKLIST (Saved on this device)
+    ============================================================ -->
+    <section class="card" aria-labelledby="cl-title">
+      <div class="checklist-box">
+        <div class="cl-head">
+          <h3 id="cl-title">Gentle Daily &amp; Doctor-Visit Checklist</h3>
+          <div class="cl-meta">
+            <span id="cpText">0 of 6 checked</span>
+            <button type="button" class="link-btn" id="cpReset">Reset ticks</button>
+          </div>
+        </div>
+        <ul class="checklist" id="checklist">
+          <li><label><input type="checkbox" data-id="meds"><span>Took today's prescribed medicines at my regular time</span></label></li>
+          <li><label><input type="checkbox" data-id="sleep"><span>Protected a calm wind-down and steady bedtime tonight</span></label></li>
+          <li><label><input type="checkbox" data-id="walk"><span>Paced my dorm-to-school walks and took a short stretch break between study blocks</span></label></li>
+          <li><label><input type="checkbox" data-id="bag"><span>Kept my school bag light and balanced on both shoulders</span></label></li>
+          <li><label><input type="checkbox" data-id="rest"><span>Listened to my body and rested when breath, mood, or back felt tired</span></label></li>
+          <li><label><input type="checkbox" data-id="doc"><span>Jotted down any questions or symptom changes to ask my doctor at the next visit</span></label></li>
         </ul>
-        <p>The typical operation is <strong>decortication</strong> (removing the peel), preferably done by <strong>VATS</strong> (video-assisted, minimally invasive surgery) when possible.</p>
-        <p>The decision is made by the doctors, based on imaging, how well treatment is working, and the patient’s overall condition.</p>
-      </div>
-
-      <div class="qa" data-qa-group>
-        <details class="qa-item">
-          <summary><span class="qa-q">When is an operation actually needed?</span><span class="qa-chev" aria-hidden="true"></span></summary>
-          <div class="qa-a"><p>Only for complications: tuberculous empyema that doesn’t drain well, or trapped lung / fibrothorax (a thick fibrous peel preventing the lung from expanding) with significant symptoms after medical treatment. Ordinary fluid is treated with medicines, not surgery.</p></div>
-        </details>
-        <details class="qa-item">
-          <summary><span class="qa-q">What does the operation involve?</span><span class="qa-chev" aria-hidden="true"></span></summary>
-          <div class="qa-a"><p><strong>Decortication</strong> — removing the thick fibrous peel so the lung can expand again — preferably by <strong>VATS</strong> (minimally invasive, video-assisted surgery) if possible. The decision is made by the doctors based on imaging, response to treatment, and overall condition.</p></div>
-        </details>
       </div>
     </section>
 
-    <!-- Questions checklist -->
-    <section id="questions" class="card reveal" aria-labelledby="q-title">
-      <div class="section-head">
-        <span class="num" aria-hidden="true">06</span>
-        <h2 id="q-title">Questions to ask your doctor</h2>
-      </div>
-      <div class="prose">
-        <p>Before a visit, it can help to note what you would like to ask. Tap a question to check it off — your ticks are saved on this device.</p>
-      </div>
-      <ul class="checklist" id="checklist">
-        <li><label><input type="checkbox" data-q="0"><span class="box" aria-hidden="true"></span><span class="qtext">Is the fluid caused by TB, and what did the fluid tests (such as ADA) show?</span></label></li>
-        <li><label><input type="checkbox" data-q="1"><span class="box" aria-hidden="true"></span><span class="qtext">How long will the anti-TB medicines need to be taken, and what should we watch for?</span></label></li>
-        <li><label><input type="checkbox" data-q="2"><span class="box" aria-hidden="true"></span><span class="qtext">If the fluid comes back or breathing is still difficult, will thoracentesis be repeated?</span></label></li>
-        <li><label><input type="checkbox" data-q="3"><span class="box" aria-hidden="true"></span><span class="qtext">Is there any sign of a complication, such as pocketed fluid, pus (empyema), or a trapped lung?</span></label></li>
-        <li><label><input type="checkbox" data-q="4"><span class="box" aria-hidden="true"></span><span class="qtext">Who should we contact if breathing suddenly becomes much more difficult?</span></label></li>
-      </ul>
-      <div class="check-foot">
-        <div class="check-progress" aria-live="polite"><span class="cp-bar"><span id="cpFill"></span></span><span id="cpText">0 of 5 checked</span></div>
-        <div class="check-actions">
-          <button type="button" class="btn btn-ghost" id="clearChecks">Clear ticks</button>
-          <button type="button" class="btn btn-primary" id="printBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg>Print / Save as PDF</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Disclaimer -->
-    <section class="disclaimer reveal" aria-labelledby="disc-title">
-      <div class="disc-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>
-      </div>
+    <!-- ============================================================
+         COMFORTING BIBLE VERSE KEEPSAKE
+    ============================================================ -->
+    <section class="verse-card" aria-labelledby="verse-title">
+      <span class="verse-plush" aria-hidden="true">
+        <svg viewBox="0 0 36 36">
+          <circle cx="10.5" cy="10.5" r="4.6" class="plush-ear"/>
+          <circle cx="25.5" cy="10.5" r="4.6" class="plush-ear"/>
+          <circle cx="10.5" cy="10.5" r="2.3" class="plush-inner"/>
+          <circle cx="25.5" cy="10.5" r="2.3" class="plush-inner"/>
+          <ellipse cx="18" cy="19.5" rx="10.5" ry="9.8" class="plush-face"/>
+          <circle cx="14.2" cy="18.2" r="1.3" class="plush-eye"/>
+          <circle cx="21.8" cy="18.2" r="1.3" class="plush-eye"/>
+          <ellipse cx="11.6" cy="20.4" rx="1.9" ry="1.1" class="plush-blush"/>
+          <ellipse cx="24.4" cy="20.4" rx="1.9" ry="1.1" class="plush-blush"/>
+          <ellipse cx="18" cy="20.4" rx="2.7" ry="2.1" class="plush-muzzle"/>
+          <path d="M16.8 20.1c.6.7 1.8.7 2.4 0" class="plush-smile" stroke-width="1.25" stroke-linecap="round"/>
+          <path d="M18 26.7c-.2-.2-2-1.3-2-2.4 0-.7.5-1.1 1.1-1.1.4 0 .7.2.9.5.2-.3.5-.5.9-.5.6 0 1.1.4 1.1 1.1 0 1.1-1.8 2.2-2 2.4z" class="plush-heart"/>
+        </svg>
+      </span>
       <div>
-        <h2 id="disc-title">Please note</h2>
-        <p>This is general educational information based on standard medical knowledge (WHO and clinical guidelines). It is not a substitute for professional medical advice, diagnosis, or treatment. The patient should continue under the care of their doctors.</p>
-        <p class="urgent"><strong>Prompt evaluation is important for severe breathing difficulty.</strong></p>
+        <span class="verse-kicker" id="verse-title">A quiet promise for your healing</span>
+        <blockquote class="verse-quote">
+          &ldquo;So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.&rdquo;
+        </blockquote>
+        <p class="verse-ref">&mdash; Isaiah 41:10</p>
+        <p class="verse-note">
+          On days when your breath feels heavy, your mind feels loud or tired, or your back aches from carrying so much—you are allowed to pause, rest, and heal one gentle day at a time. You are never carrying this alone, and you are deeply held and cared for.
+        </p>
       </div>
     </section>
-
-    <footer class="footer">
-      <p>For patients and families · General information about lung TB with pleural effusion</p>
-    </footer>
   </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="disclaimer">
+        <strong>Educational Disclaimer:</strong> This guide is general educational information grounded in standard medical knowledge (WHO, NIMH, Mayo Clinic, NHS, Cleveland Clinic, and Scoliosis Research Society / AAOS). It is not a substitute for personal medical advice, diagnosis, or treatment. Always continue under the care of your doctors, and seek prompt medical evaluation for severe breathing difficulty, sudden chest pain, or urgent distress.
+      </p>
+    </div>
+  </footer>
 
   <script src="app.js" defer></script>
 </body>
