@@ -1,399 +1,451 @@
 (function () {
   "use strict";
 
-  /* ---------- Theme Toggle (Snowy Dark default / Lavender Light) ---------- */
+  /* ---------- Theme Toggle (Dark / Light labels only) ---------- */
   var root = document.documentElement;
   var toggle = document.getElementById("themeToggle");
   var themeLabel = document.getElementById("themeLabel");
-  var metaColor = document.querySelector('meta[name="theme-color"]');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
 
-  function currentTheme() {
-    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
-  }
-
-  function applyTheme(t, persist) {
-    root.setAttribute("data-theme", t);
-    if (metaColor) metaColor.content = t === "light" ? "#faf7fd" : "#0b1220";
-    if (themeLabel) themeLabel.textContent = t === "light" ? "Lavender Light" : "Snowy Dark";
-    if (toggle) {
-      toggle.setAttribute("aria-label", t === "light" ? "Switch to Snowy Dark theme" : "Switch to Lavender Light theme");
-    }
+  function applyTheme(theme, persist) {
+    root.setAttribute("data-theme", theme);
+    var isLight = theme === "light";
+    if (themeLabel) themeLabel.textContent = isLight ? "Light" : "Dark";
+    if (toggle) toggle.setAttribute("aria-label", isLight ? "Switch to Dark theme" : "Switch to Light theme");
+    if (themeMeta) themeMeta.content = isLight ? "#faf7fd" : "#0b1220";
     if (persist) {
-      try { localStorage.setItem("yabisha-theme", t); } catch (e) {}
-      if (location.search.indexOf("theme=") !== -1 && history.replaceState) {
-        var u = new URL(location.href);
-        u.searchParams.delete("theme");
-        history.replaceState(null, "", u.pathname + u.search + u.hash);
-      }
+      try { localStorage.setItem("yabisha-theme", theme); } catch (e) {}
     }
   }
 
-  applyTheme(currentTheme(), false);
+  applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
+
   if (toggle) {
     toggle.addEventListener("click", function () {
-      applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(next, true);
     });
   }
 
-  /* ---------- Gentle Snowfall Canvas (Snowy Dark only, respects reduced-motion) ---------- */
+  /* ---------- Gentle Snowfall Canvas (active in Dark theme) ---------- */
   var canvas = document.getElementById("snow");
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (canvas && canvas.getContext && !reduceMotion) {
+  var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (canvas && !prefersReduced) {
     var ctx = canvas.getContext("2d");
-    var flakes = [], w = 0, h = 0, dpr = 1;
-
-    function makeFlake(anywhere) {
-      var r = Math.random() * 2.1 + 0.6;
-      return {
-        x: Math.random() * w,
-        y: anywhere ? Math.random() * h : -10,
-        r: r,
-        vy: 0.25 + r * 0.24,
-        vx: (Math.random() - 0.5) * 0.35,
-        a: 0.22 + Math.random() * 0.5,
-        sway: Math.random() * Math.PI * 2
-      };
-    }
+    var flakes = [];
+    var W = 0, H = 0;
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.round(Math.min(80, Math.max(24, (w * h) / 24000)));
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      var count = Math.min(64, Math.max(24, Math.floor(W / 24)));
       flakes = [];
-      for (var i = 0; i < count; i++) flakes.push(makeFlake(true));
+      for (var i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 0.9 + Math.random() * 2.1,
+          vy: 0.28 + Math.random() * 0.55,
+          vx: (Math.random() - 0.5) * 0.35,
+          a: 0.25 + Math.random() * 0.55
+        });
+      }
     }
+    resize();
+    window.addEventListener("resize", resize);
 
-    function tick() {
-      if (currentTheme() === "dark" && !document.hidden) {
-        ctx.clearRect(0, 0, w, h);
+    function draw() {
+      if (root.getAttribute("data-theme") !== "light") {
+        ctx.clearRect(0, 0, W, H);
         for (var i = 0; i < flakes.length; i++) {
           var f = flakes[i];
-          f.sway += 0.012;
-          f.x += f.vx + Math.sin(f.sway) * 0.22;
           f.y += f.vy;
-          if (f.y > h + 8) flakes[i] = makeFlake(false);
-          if (f.x < -8) f.x = w + 6;
-          if (f.x > w + 8) f.x = -6;
+          f.x += f.vx + Math.sin(f.y * 0.01) * 0.18;
+          if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+          if (f.x > W + 6) f.x = -6;
+          if (f.x < -6) f.x = W + 6;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(226, 240, 255, " + f.a.toFixed(2) + ")";
+          ctx.fillStyle = "rgba(226, 238, 255, " + f.a + ")";
           ctx.fill();
         }
       }
-      requestAnimationFrame(tick);
+      requestAnimationFrame(draw);
     }
-
-    resize();
-    window.addEventListener("resize", resize);
-    requestAnimationFrame(tick);
+    requestAnimationFrame(draw);
   }
 
-  /* ---------- Reading Progress & Active Nav Pill ---------- */
+  /* ---------- Reading Progress Bar ---------- */
   var progressBar = document.getElementById("progressBar");
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".pills a[data-nav]"));
-  var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute("data-nav")); }).filter(Boolean);
+  function updateProgress() {
+    if (!progressBar) return;
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docH > 0 ? Math.min(100, Math.max(0, (scrollTop / docH) * 100)) : 0;
+    progressBar.style.width = pct.toFixed(1) + "%";
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
 
-  function updateScroll() {
-    var doc = document.documentElement;
-    var max = Math.max(1, doc.scrollHeight - window.innerHeight);
-    var ratio = Math.min(1, Math.max(0, window.scrollY / max));
-    if (progressBar) progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+  /* ---------- Primary 3-Condition Tabs (Lung TB / Bipolar / Spine) ---------- */
+  var mainTabs = Array.prototype.slice.call(document.querySelectorAll("[data-main-tab]"));
+  var navTabs = Array.prototype.slice.call(document.querySelectorAll("[data-nav-tab]"));
+  var validTabs = ["tb", "bipolar", "spine"];
 
-    var current = sections[0] ? sections[0].id : "";
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i].getBoundingClientRect().top <= 160) current = sections[i].id;
-    }
-    navLinks.forEach(function (a) {
-      if (a.getAttribute("data-nav") === current) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
+  function activateMainTab(tabKey, opts) {
+    if (validTabs.indexOf(tabKey) === -1) tabKey = "tb";
+    mainTabs.forEach(function (btn) {
+      var active = btn.getAttribute("data-main-tab") === tabKey;
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+      btn.setAttribute("tabindex", active ? "0" : "-1");
+      var panelId = btn.getAttribute("aria-controls");
+      var panel = panelId ? document.getElementById(panelId) : null;
+      if (panel) panel.hidden = !active;
     });
-  }
-  window.addEventListener("scroll", updateScroll, { passive: true });
-  updateScroll();
-
-  /* ---------- Reveal on Scroll ---------- */
-  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("is-in"); });
-  }
-
-  /* ---------- Section 1: Interactive Mood & Energy Wave ---------- */
-  var moodData = {
-    steady: {
-      x: 120, y: 95, zoneX: 28, zoneW: 184,
-      cap: "<strong>Steady Ground:</strong> Balanced energy, restful sleep, and clear day-to-day focus—the best time to build gentle routines.",
-      inside: "Thoughts feel paced, sleep is reasonably restorative, and daily tasks feel manageable. Ordinary ups and downs still happen, without pulling you to extremes.",
-      helps: "Keep your sleep and wake times steady, stay consistent with medication and therapy, and note your personal early warning signs while everything feels calm.",
-      loved: "Enjoy ordinary moments together, celebrate consistency, and gently talk about a 'support plan' while you're both relaxed—so you already know what helps on harder days."
-    },
-    high: {
-      x: 336, y: 38, zoneX: 244, zoneW: 184,
-      cap: "<strong>Rising / High Energy (Hypomania or Mania):</strong> Thoughts, speech, and plans speed up while the need for sleep drops.",
-      inside: "You may feel unusually energized, creative, confident, or irritable—like your mind has ten tabs open at once and sleep feels unnecessary.",
-      helps: "Lower stimulation (dim lights, quieter rooms), pause big financial or life decisions for 48 hours, prioritize sleep, and check in with your doctor early.",
-      loved: "Stay calm and unhurried, speak in a gentle tone, avoid arguing over ideas, and softly invite a restful wind-down or a check-in with their care plan."
-    },
-    low: {
-      x: 504, y: 148, zoneX: 432, zoneW: 184,
-      cap: "<strong>Heavy / Low Energy (Depression):</strong> Energy drains away, focus slows, and even small everyday tasks can feel like climbing uphill.",
-      inside: "Everything can feel muted, heavy, or exhausting. Interest in favorite things may fade, sleep can swing too much or too little, and self-criticism gets louder.",
-      helps: "Shrink the day to one gentle anchor (a shower, water, sunlight by a window, a meal), stay on your care plan, and reach out to a trusted person or clinician.",
-      loved: "Offer warm, quiet presence instead of pep talks. Bring a snack or sit nearby, remind them they're loved, and let them know they don't have to mask how tired they feel."
-    }
-  };
-
-  var moodCard = document.getElementById("moodWaveCard");
-  var moodBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mood].seg-btn"));
-  var waveMarker = document.getElementById("waveMarker");
-  var waveZone = document.getElementById("waveZone");
-  var waveCap = document.getElementById("waveCap");
-  var moodInside = document.getElementById("moodInside");
-  var moodHelps = document.getElementById("moodHelps");
-  var moodLoved = document.getElementById("moodLoved");
-  var moodPanel = document.getElementById("mood-panel");
-
-  function setMood(key) {
-    var d = moodData[key];
-    if (!d || !moodCard) return;
-    moodCard.setAttribute("data-mood", key);
-    moodBtns.forEach(function (b) {
-      b.setAttribute("aria-selected", b.getAttribute("data-mood") === key ? "true" : "false");
+    navTabs.forEach(function (btn) {
+      var active = btn.getAttribute("data-nav-tab") === tabKey;
+      btn.setAttribute("aria-selected", active ? "true" : "false");
     });
-    if (waveMarker) waveMarker.setAttribute("transform", "translate(" + d.x + ", " + d.y + ")");
-    if (waveZone) {
-      waveZone.setAttribute("x", String(d.zoneX));
-      waveZone.setAttribute("width", String(d.zoneW));
+    if (opts && opts.updateUrl && history.replaceState) {
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set("tab", tabKey);
+        history.replaceState(null, "", u.toString());
+      } catch (e) {}
     }
-    if (waveCap) waveCap.innerHTML = d.cap;
-    if (moodInside) moodInside.textContent = d.inside;
-    if (moodHelps) moodHelps.textContent = d.helps;
-    if (moodLoved) moodLoved.textContent = d.loved;
-    if (moodPanel) moodPanel.setAttribute("aria-labelledby", "mood-tab-" + key);
+    if (opts && opts.scrollToBar) {
+      var bar = document.querySelector(".topic-bar-wrap");
+      if (bar) bar.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    setTimeout(updateProgress, 60);
   }
 
-  moodBtns.forEach(function (btn) {
+  mainTabs.forEach(function (btn, idx) {
     btn.addEventListener("click", function () {
-      setMood(btn.getAttribute("data-mood"));
+      activateMainTab(btn.getAttribute("data-main-tab"), { updateUrl: true });
+    });
+    btn.addEventListener("keydown", function (e) {
+      var nextIdx = null;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % mainTabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + mainTabs.length) % mainTabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = mainTabs.length - 1;
+      if (nextIdx !== null) {
+        e.preventDefault();
+        mainTabs[nextIdx].focus();
+        activateMainTab(mainTabs[nextIdx].getAttribute("data-main-tab"), { updateUrl: true });
+      }
     });
   });
 
-  /* ---------- Section 2: Interactive Spine Visual & Comfort Focus ---------- */
-  var spineCard = document.getElementById("spineCard");
-  var spineBtns = Array.prototype.slice.call(document.querySelectorAll("[data-spine].seg-btn"));
-  var spinePath = document.getElementById("spinePath");
-  var spineCap = document.getElementById("spineCap");
-  var vertebrae = Array.prototype.slice.call(document.querySelectorAll("#vertebraeGroup circle"));
+  navTabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activateMainTab(btn.getAttribute("data-nav-tab"), { updateUrl: true, scrollToBar: true });
+    });
+  });
 
-  var spineStates = {
+  // Read initial ?tab= query param
+  try {
+    var initTab = new URLSearchParams(location.search).get("tab");
+    if (initTab && validTabs.indexOf(initTab) !== -1) {
+      activateMainTab(initTab, { updateUrl: false });
+    }
+  } catch (e) {}
+
+  /* ---------- TAB 1: Lung Interactive SVG ---------- */
+  var lungData = {
+    healthy: {
+      label: "Healthy lungs",
+      caption: "<strong>Healthy lungs:</strong> Both lungs expand fully inside their thin pleural lining, with only a tiny film of moisture so breathing feels easy and effortless."
+    },
+    fluid: {
+      label: "Fluid around one lung",
+      caption: "<strong>With pleural fluid:</strong> Fluid collects at the base of the pleural space and presses on the lower lung, making breathing feel short even while resting."
+    },
+    relief: {
+      label: "After relief & medicine",
+      caption: "<strong>After relief &amp; medicine:</strong> Draining excess fluid gives quick breathing comfort, and steady anti-TB medicines calm the inflammation so the lung expands comfortably again."
+    }
+  };
+  var lungFig = document.getElementById("lungFigure");
+  var lungCap = document.getElementById("lungCaption");
+  var figStateLabel = document.getElementById("figStateLabel");
+  var lungBtns = Array.prototype.slice.call(document.querySelectorAll("[data-lung]"));
+
+  lungBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var st = btn.getAttribute("data-lung");
+      var d = lungData[st];
+      if (!d || !lungFig) return;
+      lungFig.setAttribute("data-state", st);
+      lungBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      if (figStateLabel) figStateLabel.textContent = d.label;
+      if (lungCap) lungCap.innerHTML = d.caption;
+    });
+  });
+
+  /* ---------- TAB 1: 6-Month Treatment Milestones ---------- */
+  var msData = [
+    {
+      kicker: "Stage 1 · Week 1",
+      text: "You begin daily anti-TB medicines prescribed by your doctor. If fluid is making it hard to breathe, your doctor may also drain some fluid for quick comfort while the medicines start working."
+    },
+    {
+      kicker: "Stage 2 · Weeks 2–6",
+      text: "Fever, night sweats, and chest heaviness often start to ease. Some fluid can partly come back while inflammation settles, which is normal as the medicines do their work."
+    },
+    {
+      kicker: "Stage 3 · Months 2–4",
+      text: "Your body gradually reabsorbs the remaining fluid. Breathing feels lighter during everyday dorm-to-school walks, and follow-up visits track your steady progress."
+    },
+    {
+      kicker: "Stage 4 · Month 6",
+      text: "Completing the full prescribed course clears the TB bacteria thoroughly so the infection and fluid do not come back. Finishing every dose is the key to lasting recovery."
+    }
+  ];
+  var msTabs = Array.prototype.slice.call(document.querySelectorAll(".ms[data-step]"));
+  var msFill = document.getElementById("msFill");
+  var msKicker = document.getElementById("msKicker");
+  var msText = document.getElementById("msText");
+  var msPanel = document.getElementById("ms-panel");
+
+  function setMilestone(idx) {
+    var d = msData[idx];
+    if (!d) return;
+    msTabs.forEach(function (b, i) {
+      b.setAttribute("aria-selected", i === idx ? "true" : "false");
+      b.setAttribute("tabindex", i === idx ? "0" : "-1");
+      b.classList.toggle("done", i < idx);
+    });
+    if (msFill) msFill.style.width = ((idx / (msTabs.length - 1)) * 100) + "%";
+    if (msKicker) msKicker.textContent = d.kicker;
+    if (msText) msText.textContent = d.text;
+    if (msPanel) msPanel.setAttribute("aria-labelledby", "ms-tab-" + idx);
+  }
+  msTabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      setMilestone(Number(b.getAttribute("data-step")));
+    });
+  });
+
+  /* ---------- TAB 1: Thoracentesis Walkthrough ---------- */
+  var wkData = [
+    {
+      kicker: "Step 1 of 4 · Ultrasound check",
+      text: "You sit comfortably leaning forward slightly while the doctor uses a painless bedside ultrasound to find the exact, safest pocket of fluid."
+    },
+    {
+      kicker: "Step 2 of 4 · Gentle numbing",
+      text: "The skin on your back is cleaned and numbed with local anesthetic so you mostly feel gentle pressure rather than sharp pain."
+    },
+    {
+      kicker: "Step 3 of 4 · Careful fluid removal",
+      text: "A thin needle or small catheter gently drains fluid—usually up to 1–1.5 liters—and collects samples for lab tests (such as ADA). Tell the doctor right away if you feel chest tightness or coughing."
+    },
+    {
+      kicker: "Step 4 of 4 · Needle removed & rest",
+      text: "The needle is removed completely and a small bandage is placed. After a brief rest and check-in, most people notice easier breathing right away."
+    }
+  ];
+  var wkTabs = Array.prototype.slice.call(document.querySelectorAll(".walk-tab[data-wk]"));
+  var wkKicker = document.getElementById("wkKicker");
+  var wkText = document.getElementById("wkText");
+  var wkCount = document.getElementById("wkCount");
+  var wkPrev = document.getElementById("wkPrev");
+  var wkNext = document.getElementById("wkNext");
+  var wkPanel = document.getElementById("wk-panel");
+  var wkIdx = 0;
+
+  function setWalk(idx) {
+    wkIdx = Math.max(0, Math.min(wkData.length - 1, idx));
+    var d = wkData[wkIdx];
+    wkTabs.forEach(function (b, i) {
+      b.setAttribute("aria-selected", i === wkIdx ? "true" : "false");
+      b.setAttribute("tabindex", i === wkIdx ? "0" : "-1");
+    });
+    if (wkKicker) wkKicker.textContent = d.kicker;
+    if (wkText) wkText.textContent = d.text;
+    if (wkCount) wkCount.textContent = "Step " + (wkIdx + 1) + " of " + wkData.length;
+    if (wkPrev) wkPrev.disabled = wkIdx === 0;
+    if (wkNext) wkNext.disabled = wkIdx === wkData.length - 1;
+    if (wkPanel) wkPanel.setAttribute("aria-labelledby", "wk-tab-" + wkIdx);
+  }
+  wkTabs.forEach(function (b) {
+    b.addEventListener("click", function () { setWalk(Number(b.getAttribute("data-wk"))); });
+  });
+  if (wkPrev) wkPrev.addEventListener("click", function () { setWalk(wkIdx - 1); });
+  if (wkNext) wkNext.addEventListener("click", function () { setWalk(wkIdx + 1); });
+
+  /* ---------- TAB 1: Thoracentesis vs Chest Tube ---------- */
+  var cmpGrid = document.getElementById("cmpGrid");
+  var cmpBtns = Array.prototype.slice.call(document.querySelectorAll("[data-cmp]"));
+  cmpBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var v = btn.getAttribute("data-cmp");
+      cmpBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      if (cmpGrid) cmpGrid.setAttribute("data-view", v);
+    });
+  });
+
+  /* ---------- TAB 2: Bipolar Mood Wave ---------- */
+  var waveStates = {
+    steady: {
+      x: 120, y: 95, zx: 28, zw: 184,
+      badge: "Baseline · Euthymia",
+      heading: "Steady Ground",
+      inside: "Emotions rise and fall naturally with daily student life, sleep feels mostly restorative, and it is easier to think clearly and stay connected to your goals.",
+      helps: "Keep your sleep and wake times steady, take prescribed medicines consistently, enjoy calm walks between your dorm and classes, and jot down what keeps you feeling anchored."
+    },
+    high: {
+      x: 336, y: 38, zx: 244, zw: 184,
+      badge: "Elevated · Hypomania / Mania",
+      heading: "Rising / High Energy",
+      inside: "Thoughts can move fast, sleep feels less necessary, and ideas or emotions can feel unusually bright, urgent, or irritable.",
+      helps: "Lower stimulation in the evening (dim lights, quieter screens), protect sleep time, pause big decisions for 24 hours, and check in with your doctor early if sleep drops for 2+ nights."
+    },
+    low: {
+      x: 504, y: 148, zx: 416, zw: 196,
+      badge: "Depleted · Depressive Phase",
+      heading: "Heavy / Low Energy",
+      inside: "Even simple tasks can feel heavy, motivation dips, concentration slows down, and you may feel like pulling away from everyone.",
+      helps: "Shrink the day to gentle basics: drink water, eat something simple, step outside for a short daylight walk when you can, avoid harsh self-criticism, and let your doctor know if heaviness lingers."
+    }
+  };
+  var waveBtns = Array.prototype.slice.call(document.querySelectorAll("[data-wave]"));
+  var waveZone = document.getElementById("waveZone");
+  var waveMarker = document.getElementById("waveMarker");
+  var waveLabels = Array.prototype.slice.call(document.querySelectorAll("[data-wlbl]"));
+  var waveBadge = document.getElementById("waveBadge");
+  var waveHeading = document.getElementById("waveHeading");
+  var waveInside = document.getElementById("waveInside");
+  var waveHelps = document.getElementById("waveHelps");
+  var wavePanel = document.getElementById("wavePanel");
+
+  waveBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var k = btn.getAttribute("data-wave");
+      var d = waveStates[k];
+      if (!d) return;
+      waveBtns.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+      if (waveZone) { waveZone.setAttribute("x", String(d.zx)); waveZone.setAttribute("width", String(d.zw)); }
+      if (waveMarker) waveMarker.setAttribute("transform", "translate(" + d.x + ", " + d.y + ")");
+      waveLabels.forEach(function (l) { l.classList.toggle("active", l.getAttribute("data-wlbl") === k); });
+      if (waveBadge) waveBadge.textContent = d.badge;
+      if (waveHeading) waveHeading.textContent = d.heading;
+      if (waveInside) waveInside.textContent = d.inside;
+      if (waveHelps) waveHelps.textContent = d.helps;
+      if (wavePanel) wavePanel.setAttribute("aria-labelledby", btn.id);
+    });
+  });
+
+  /* ---------- TAB 3: Mild Dextroscoliosis Spine Visual ---------- */
+  var spineBtns = Array.prototype.slice.call(document.querySelectorAll("[data-spine]"));
+  var spinePath = document.getElementById("spinePath");
+  var vertebrae = Array.prototype.slice.call(document.querySelectorAll("#vertebraeGroup circle"));
+  var spineCap = document.getElementById("spineCap");
+
+  var spineData = {
     neutral: {
-      d: "M 120 42 C 120 82, 120 112, 120 134 C 120 162, 120 194, 120 240",
+      d: "M 120 42 C 120 84, 120 120, 120 140 C 120 170, 120 205, 120 240",
       xs: [120, 120, 120, 120, 120, 120, 120, 120, 120, 120],
-      cap: "<strong>Neutral Alignment:</strong> Viewed from behind, the spine stacks straight along the center line, sharing load evenly across back muscles."
+      cap: "<strong>Neutral Alignment:</strong> Viewed from behind, the spine lines up straight along the center reference line with balanced shoulders."
     },
     mild: {
       d: "M 120 42 C 120 74, 134 106, 134 134 C 134 162, 120 194, 120 240",
       xs: [120, 122, 127, 132, 134, 132, 127, 122, 120, 120],
-      cap: "<strong>Mild Rightward Curve (10°–25°):</strong> A subtle, gentle curve toward the right in the mid-back. Mostly noticeable only on an X-ray or as mild muscle tiredness on one side."
+      cap: "<strong>Mild Rightward Curve (10°–25°):</strong> A subtle, gentle curve toward the right in the mid-back. Often noticed only on an X-ray or as mild one-sided muscle tiredness after long study sessions."
     }
   };
-
-  function setSpine(mode) {
-    var s = spineStates[mode];
-    if (!s || !spineCard) return;
-    spineCard.setAttribute("data-spine", mode);
-    spineBtns.forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-spine") === mode ? "true" : "false");
-    });
-    if (spinePath) spinePath.setAttribute("d", s.d);
-    vertebrae.forEach(function (c, idx) {
-      if (s.xs[idx] !== undefined) c.setAttribute("cx", String(s.xs[idx]));
-    });
-    if (spineCap) spineCap.innerHTML = s.cap;
-  }
 
   spineBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      setSpine(btn.getAttribute("data-spine"));
+      var k = btn.getAttribute("data-spine");
+      var d = spineData[k];
+      if (!d) return;
+      spineBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      if (spinePath) spinePath.setAttribute("d", d.d);
+      vertebrae.forEach(function (c, i) {
+        if (d.xs[i] !== undefined) c.setAttribute("cx", String(d.xs[i]));
+      });
+      if (spineCap) spineCap.innerHTML = d.cap;
     });
   });
 
+  /* ---------- TAB 3: Everyday Student Spine Comfort Tabs ---------- */
   var comfortData = {
     desk: {
-      title: "Sitting & Desk Comfort",
+      title: "Dorm & Study Desk Comfort",
       items: [
-        "Keep screens near eye level and feet resting flat so your upper back doesn't have to crane forward.",
-        "Tuck a small rolled towel or soft cushion behind your lower back if your chair feels hollow.",
-        "Change positions every 45–60 minutes—stand, roll your shoulders, or walk for two minutes."
-      ],
-      note: "Remember: relaxed, supported movement beats forcing yourself into a stiff 'military straight' posture."
+        "Keep your laptop or notes near eye level and feet flat on the floor so your upper back doesn't hunch forward.",
+        "Tuck a small rolled towel or soft cushion behind your lower back if your dorm chair feels hollow.",
+        "Stand up for 1–2 minutes every 40–50 minutes of studying for a gentle shoulder roll and reach."
+      ]
     },
     sleep: {
-      title: "Restful Sleep Posture",
+      title: "Sleeping Comfort",
       items: [
-        "A medium-firm mattress supports the spine's natural curves without letting the mid-back sag.",
-        "If you sleep on your side, place a soft pillow between your knees (and a small folded towel under your waist if it feels unsupported).",
-        "If you sleep on your back, tuck a pillow under your knees to take gentle pressure off the lower spine."
-      ],
-      note: "Good sleep posture helps both back muscles and bipolar mood stability recover overnight."
+        "A medium-firm mattress generally supports the spine more evenly than a very saggy bed.",
+        "If you sleep on your side, placing a pillow between your knees helps keep your hips and lower back relaxed.",
+        "If you sleep on your back, a small pillow under your knees eases tension along the lower spine."
+      ]
     },
     move: {
-      title: "Moving & Carrying Gently",
+      title: "Campus Walks & Carrying Bags",
       items: [
-        "Choose a two-strap backpack over a heavy one-shoulder tote so weight stays balanced.",
-        "Bend at the hips and knees—keeping items close to your body—when lifting anything heavier than a grocery bag.",
-        "Favor low-impact, symmetric exercises like walking, swimming, Pilates, bridges, and PT-guided core work."
-      ],
-      note: "A mild curve doesn't mean you are fragile—gentle, steady strength is your spine's best friend."
+        "Walking between your dorm and school activities is wonderful, gentle movement—wear comfortable, cushioned shoes.",
+        "Use a balanced two-strap backpack instead of a heavy single-shoulder tote, and pack only what you need for the day.",
+        "Notice your posture lightly as you walk—relaxed shoulders and easy breathing, never stiff or forced."
+      ]
     }
   };
-
   var cfBtns = Array.prototype.slice.call(document.querySelectorAll("[data-comfort]"));
   var cfTitle = document.getElementById("cfTitle");
   var cfList = document.getElementById("cfList");
-  var cfNote = document.getElementById("cfNote");
   var cfPanel = document.getElementById("cf-panel");
 
   cfBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var key = btn.getAttribute("data-comfort");
-      var d = comfortData[key];
+      var k = btn.getAttribute("data-comfort");
+      var d = comfortData[k];
       if (!d) return;
       cfBtns.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
       if (cfTitle) cfTitle.textContent = d.title;
-      if (cfList) {
-        cfList.innerHTML = d.items.map(function (t) { return "<li>" + t + "</li>"; }).join("");
-      }
-      if (cfNote) cfNote.textContent = d.note;
+      if (cfList) cfList.innerHTML = d.items.map(function (t) { return "<li>" + t + "</li>"; }).join("");
       if (cfPanel) cfPanel.setAttribute("aria-labelledby", btn.id);
     });
   });
 
-  /* ---------- Section 3: Filterable Do's & Don'ts ---------- */
-  var catBtns = Array.prototype.slice.call(document.querySelectorAll(".pill-filter[data-cat]"));
-  var viewBtns = Array.prototype.slice.call(document.querySelectorAll(".view-btn[data-side]"));
-  var ddGrid = document.getElementById("doDontGrid");
-  var ddItems = Array.prototype.slice.call(document.querySelectorAll(".dd-list li[data-topic]"));
-
-  catBtns.forEach(function (btn) {
+  /* ---------- Per-Tab Do's & Don'ts Switchers ---------- */
+  var ddBtns = Array.prototype.slice.call(document.querySelectorAll("[data-dd-group]"));
+  ddBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var cat = btn.getAttribute("data-cat");
-      catBtns.forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
+      var group = btn.getAttribute("data-dd-group");
+      var view = btn.getAttribute("data-dd-view");
+      ddBtns.forEach(function (b) {
+        if (b.getAttribute("data-dd-group") === group) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        }
       });
-      ddItems.forEach(function (li) {
-        li.hidden = (cat !== "all" && li.getAttribute("data-topic") !== cat);
+      var container = document.querySelector('[data-dd-container="' + group + '"]');
+      if (!container) return;
+      var cards = Array.prototype.slice.call(container.querySelectorAll(".dd-card"));
+      cards.forEach(function (card) {
+        var kind = card.getAttribute("data-kind");
+        card.hidden = view !== "both" && kind !== view;
       });
     });
   });
 
-  viewBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var side = btn.getAttribute("data-side");
-      viewBtns.forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      if (ddGrid) ddGrid.setAttribute("data-view", side);
-    });
-  });
-
-  /* ---------- Section 4: Relationship Scenarios ---------- */
-  var scenarios = {
-    low: {
-      intro: "Low days can make even simple replies feel heavy. Presence and gentleness matter far more than pep talks.",
-      tryItems: [
-        "<em>“You don't have to pretend you're okay with me. I'm right here—want quiet company or a warm drink?”</em>",
-        "Offer tiny, low-pressure help (bringing water, sitting nearby, handling one small chore).",
-        "Remind them gently that this heavy wave will pass, without rushing them out of it."
-      ],
-      skipItems: [
-        "<em>“Just cheer up”</em> or <em>“Everyone gets sad sometimes”</em>—it can make them feel unseen.",
-        "Taking quietness or low energy personally as a sign they don't care about you.",
-        "Listing five rapid-fire fixes when they mostly need a safe place to exhale."
-      ]
-    },
-    high: {
-      intro: "When energy rises quickly or sleep drops, a calm, grounded tone helps keep things safe and steady.",
-      tryItems: [
-        "<em>“I love your energy—let's pause, grab some water, and see how we feel after a good night's rest.”</em>",
-        "Keep the environment calmer (softer lighting, fewer loud errands) and gently encourage their sleep routine.",
-        "If you've agreed on an early-warning plan together, kindly suggest checking in with their doctor."
-      ],
-      skipItems: [
-        "Arguing loudly, mocking big ideas, or matching rapid-fire energy with confrontation.",
-        "Saying <em>“You're being manic again”</em> as an accusation—speak about specific care signs instead.",
-        "Agreeing to impulsive big commitments or late-night marathons just to keep the peace."
-      ]
-    },
-    back: {
-      intro: "Mild back fatigue or upper-back tightness can quietly drain patience and mood—small physical kindnesses go a long way.",
-      tryItems: [
-        "<em>“Want to pause for a quick stretch, or switch who carries the heavier bag?”</em>",
-        "Offer a warm compress, a supportive pillow, or a short unhurried walk instead of long sitting marathons.",
-        "Validate discomfort without turning it into fear—reassure them that taking a rest break is smart."
-      ],
-      skipItems: [
-        "Constantly policing their posture with <em>“Sit up straight!”</em>—it adds stress and muscle tension.",
-        "Dismissing aches because the curve is labeled 'mild'—mild curves can still cause real muscle tiredness.",
-        "Pushing through long, uncomfortable rides or heavy errands without brief stretch stops."
-      ]
-    },
-    love: {
-      intro: "Strong relationships separate the person you love from their symptoms—and protect both people's well-being.",
-      tryItems: [
-        "Ask open, curious questions on calm days: <em>“What helps you feel most supported when you're tired?”</em>",
-        "Celebrate ordinary joy, laughter, and cozy rituals that have nothing to do with health labels.",
-        "Hold kind, clear boundaries about your own rest and needs—healthy care goes both ways."
-      ],
-      skipItems: [
-        "Treating every ordinary mood or bad day as a medical episode.",
-        "Trying to be their therapist or doctor instead of their loving partner or friend.",
-        "Burning yourself out silently—get your own support and downtime too."
-      ]
-    }
-  };
-
-  var scBtns = Array.prototype.slice.call(document.querySelectorAll("[data-scenario]"));
-  var scIntro = document.getElementById("scIntro");
-  var scTry = document.getElementById("scTry");
-  var scSkip = document.getElementById("scSkip");
-  var scPanel = document.getElementById("sc-panel");
-
-  scBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var key = btn.getAttribute("data-scenario");
-      var d = scenarios[key];
-      if (!d) return;
-      scBtns.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
-      if (scIntro) scIntro.textContent = d.intro;
-      if (scTry) scTry.innerHTML = d.tryItems.map(function (t) { return "<li>" + t + "</li>"; }).join("");
-      if (scSkip) scSkip.innerHTML = d.skipItems.map(function (t) { return "<li>" + t + "</li>"; }).join("");
-      if (scPanel) scPanel.setAttribute("aria-labelledby", btn.id);
-    });
-  });
-
-  /* ---------- Section 5: Saved Daily Checklist ---------- */
-  var STORAGE_KEY = "yabisha-duality-checklist";
+  /* ---------- Saved Daily Checklist ---------- */
+  var STORAGE_KEY = "yabisha-duality-checklist-v2";
   var checks = Array.prototype.slice.call(document.querySelectorAll("#checklist input[type='checkbox']"));
   var cpText = document.getElementById("cpText");
   var cpReset = document.getElementById("cpReset");
+
+  function updateChecklistUI() {
+    var done = checks.filter(function (c) { return c.checked; }).length;
+    if (cpText) cpText.textContent = done + " of " + checks.length + " checked";
+  }
 
   function loadChecklist() {
     var saved = {};
@@ -413,11 +465,6 @@
     updateChecklistUI();
   }
 
-  function updateChecklistUI() {
-    var done = checks.filter(function (c) { return c.checked; }).length;
-    if (cpText) cpText.textContent = done + " of " + checks.length + " checked";
-  }
-
   checks.forEach(function (c) { c.addEventListener("change", saveChecklist); });
   if (cpReset) {
     cpReset.addEventListener("click", function () {
@@ -426,10 +473,4 @@
     });
   }
   loadChecklist();
-
-  /* ---------- Print Button ---------- */
-  var printBtn = document.getElementById("printBtn");
-  if (printBtn) {
-    printBtn.addEventListener("click", function () { window.print(); });
-  }
 })();

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partner Care Guide — Loving &amp; Supporting Her Through Every Season</title>
+  <meta name="description" content="A warm, practical partner guide for supporting her through lung TB with pleural effusion, bipolar disorder, and mild dextroscoliosis.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1220">
+  <script>
+  (function () {
+    var t = "dark";
+    try {
+      var q = new URLSearchParams(location.search).get("theme");
+      if (q === "light" || q === "dark") t = q;
+      else {
+        var s = localStorage.getItem("yabisha-theme");
+        if (s === "light" || s === "dark") t = s;
+      }
+    } catch (e) {}
+    var r = document.documentElement;
+    r.setAttribute("data-theme", t);
+    r.classList.add("js");
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = t === "light" ? "#faf7fd" : "#0b1220";
+  })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23162238'/%3E%3Ccircle cx='11.5' cy='10' r='3.2' fill='%23d8b4fe'/%3E%3Ccircle cx='20.5' cy='10' r='3.2' fill='%23d8b4fe'/%3E%3Ccircle cx='16' cy='16.8' r='8.2' fill='%23ede9fe'/%3E%3Ccircle cx='13.2' cy='15.6' r='1.1' fill='%232a2238'/%3E%3Ccircle cx='18.8' cy='15.6' r='1.1' fill='%232a2238'/%3E%3Cpath d='M14.4 18.8c.9.9 2.3.9 3.2 0' fill='none' stroke='%236d4c9c' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="../../fonts/source-serif-semibold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="../../fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <circle cx="9.2" cy="8.4" r="3.1" fill="currentColor" opacity="0.35"/>
+            <circle cx="18.8" cy="8.4" r="3.1" fill="currentColor" opacity="0.35"/>
+            <circle cx="14" cy="15.2" r="7.4" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="11.6" cy="14.2" r="1" fill="currentColor"/>
+            <circle cx="16.4" cy="14.2" r="1" fill="currentColor"/>
+            <path d="M12.6 17c.8.8 2 .8 2.8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Partner Guide <span>Showing up with care</span></span>
+      </a>
+
+      <nav class="pills" aria-label="On this page">
+        <a href="#scenarios" class="active"><span>1</span><b>Scenarios</b></a>
+        <a href="#partner-dd"><span>2</span><b>Do &amp; Don't</b></a>
+        <a href="#cues"><span>3</span><b>Early Cues</b></a>
+        <a href="#selfcare"><span>4</span><b>For You</b></a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to Light theme" title="Switch theme">
+        <span class="tt-track" aria-hidden="true">
+          <span class="tt-thumb"></span>
+          <span class="tt-ico">❄️</span>
+          <span class="tt-ico">💜</span>
+        </span>
+        <span class="tt-label" id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">For Her Partner</div>
+        <h1>Loving &amp; Supporting Her <span class="h1-accent">With Steady Care</span></h1>
+        <p class="lede">
+          A calm, practical companion for walking beside her through <strong>lung fluid (TB)</strong> recovery, <strong>bipolar</strong> mood waves, and <strong>mild dextroscoliosis</strong>—without trying to be her doctor, and without burning yourself out.
+        </p>
+        <div class="chips" aria-label="Areas covered">
+          <span class="chip"><span class="chip-dot"></span>Lung Fluid (TB)</span>
+          <span class="chip"><span class="chip-dot chip-dot-2"></span>Bipolar</span>
+          <span class="chip"><span class="chip-dot chip-dot-3"></span>Mild Dextroscoliosis</span>
+        </div>
+      </div>
+
+      <aside class="plush-card" aria-hidden="true">
+        <svg viewBox="0 0 36 36" class="plush-svg">
+          <circle cx="10.5" cy="10.5" r="4.6" class="plush-ear"/>
+          <circle cx="25.5" cy="10.5" r="4.6" class="plush-ear"/>
+          <circle cx="10.5" cy="10.5" r="2.3" class="plush-inner"/>
+          <circle cx="25.5" cy="10.5" r="2.3" class="plush-inner"/>
+          <ellipse cx="18" cy="19.5" rx="10.5" ry="9.8" class="plush-face"/>
+          <circle cx="14.2" cy="18.2" r="1.3" class="plush-eye"/>
+          <circle cx="21.8" cy="18.2" r="1.3" class="plush-eye"/>
+          <ellipse cx="11.6" cy="20.4" rx="1.9" ry="1.1" class="plush-blush"/>
+          <ellipse cx="24.4" cy="20.4" rx="1.9" ry="1.1" class="plush-blush"/>
+          <ellipse cx="18" cy="20.4" rx="2.7" ry="2.1" class="plush-muzzle"/>
+          <path d="M16.8 20.1c.6.7 1.8.7 2.4 0" class="plush-smile" stroke-width="1.25" stroke-linecap="round"/>
+          <path d="M18 26.7c-.2-.2-2-1.3-2-2.4 0-.7.5-1.1 1.1-1.1.4 0 .7.2.9.5.2-.3.5-.5.9-.5.6 0 1.1.4 1.1 1.1 0 1.1-1.8 2.2-2 2.4z" class="plush-heart"/>
+        </svg>
+        <p class="plush-note">Calm presence beats trying to fix everything.</p>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main" class="wrap main">
+    <!-- 01: Interactive Scenarios -->
+    <section id="scenarios" class="card" aria-labelledby="sc-title">
+      <div class="section-head">
+        <span class="num">01</span>
+        <h2 id="sc-title">In the moment: what helps &amp; what to skip</h2>
+      </div>
+      <p class="section-intro">
+        Tap a real-life moment below for practical words and small actions that make her feel safe, understood, and unhurried.
+      </p>
+
+      <div class="scenario-tabs" role="tablist" aria-label="Partner support scenarios">
+        <button type="button" class="sc-btn" role="tab" id="sc-tab-tb" aria-selected="true" aria-controls="scPanel" data-sc="tb">🫁 Breathing feels heavy / TB fatigue</button>
+        <button type="button" class="sc-btn" role="tab" id="sc-tab-low" aria-selected="false" aria-controls="scPanel" data-sc="low">🌧️ Mood feels low or withdrawn</button>
+        <button type="button" class="sc-btn" role="tab" id="sc-tab-high" aria-selected="false" aria-controls="scPanel" data-sc="high">⚡ Energy racing or sleep drops</button>
+        <button type="button" class="sc-btn" role="tab" id="sc-tab-spine" aria-selected="false" aria-controls="scPanel" data-sc="spine">🎒 Back tension or campus fatigue</button>
+        <button type="button" class="sc-btn" role="tab" id="sc-tab-love" aria-selected="false" aria-controls="scPanel" data-sc="love">💜 Everyday love &amp; boundaries</button>
+      </div>
+
+      <div class="scenario-panel" id="scPanel" role="tabpanel" aria-labelledby="sc-tab-tb" aria-live="polite">
+        <p class="sc-intro" id="scIntro">When pleural fluid or anti-TB medicines make her winded or wiped out, slowing the pace with her brings immediate comfort.</p>
+        <div class="sc-cols">
+          <div class="sc-box sc-try">
+            <h3>Try saying or doing</h3>
+            <ul class="clean-list" id="scTry">
+              <li>&ldquo;No rush at all—let's walk slow and take a breather whenever you want.&rdquo;</li>
+              <li>Carry her heavier school bag or bring warm food/water to her dorm so she can save her energy.</li>
+              <li>Offer gentle, warm check-ins on her 6-month medicine routine without sounding like you're policing her.</li>
+              <li>Know the urgent signs: if shortness of breath suddenly worsens or chest pain spikes, calmly help her get evaluated right away.</li>
+            </ul>
+          </div>
+          <div class="sc-box sc-skip">
+            <h3>Better to skip</h3>
+            <ul class="clean-list" id="scSkip">
+              <li>Rushing her up stairs, across campus, or through errands while she is catching her breath.</li>
+              <li>Minimizing fatigue with &ldquo;you looked fine yesterday&rdquo;—TB healing comes in waves.</li>
+              <li>Panicking about thoracentesis or fluid returning partly; stay calm and let her doctor guide the plan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Quick Partner Do's & Don'ts -->
+    <section id="partner-dd" class="card" aria-labelledby="pdd-title">
+      <div class="section-head">
+        <span class="num">02</span>
+        <h2 id="pdd-title">Partner do's &amp; don'ts</h2>
+      </div>
+      <div class="filter-row">
+        <div class="filter-pills" role="group" aria-label="Filter by topic">
+          <button type="button" class="f-pill" data-pcat="all" aria-pressed="true">All</button>
+          <button type="button" class="f-pill" data-pcat="tb" aria-pressed="false">Lung Fluid (TB)</button>
+          <button type="button" class="f-pill" data-pcat="bipolar" aria-pressed="false">Bipolar</button>
+          <button type="button" class="f-pill" data-pcat="spine" aria-pressed="false">Mild Dextroscoliosis</button>
+        </div>
+        <div class="view-seg" role="group" aria-label="Filter do or dont">
+          <button type="button" class="v-btn" data-pview="both" aria-pressed="true">Both</button>
+          <button type="button" class="v-btn" data-pview="do" aria-pressed="false">Do</button>
+          <button type="button" class="v-btn" data-pview="dont" aria-pressed="false">Don't</button>
+        </div>
+      </div>
+
+      <div class="dd-grid" id="partnerDdGrid">
+        <article class="dd-card dd-do" data-kind="do" data-cat="tb">
+          <div class="dd-top"><span class="dd-tag">Do</span><span class="dd-cat">Lung Fluid (TB)</span></div>
+          <h3>Match her walking pace</h3>
+          <p>Walking together between dorm and school at an unhurried rhythm lets her stay active without feeling breathless or embarrassed.</p>
+        </article>
+        <article class="dd-card dd-dont" data-kind="dont" data-cat="tb">
+          <div class="dd-top"><span class="dd-tag">Don't</span><span class="dd-cat">Lung Fluid (TB)</span></div>
+          <h3>Don't nag about pills—be a teammate</h3>
+          <p>Gentle encouragement (&ldquo;Want me to grab water for your meds?&rdquo;) works far better than stern reminders.</p>
+        </article>
+        <article class="dd-card dd-do" data-kind="do" data-cat="bipolar">
+          <div class="dd-top"><span class="dd-tag">Do</span><span class="dd-cat">Bipolar</span></div>
+          <h3>Help protect calm nights &amp; sleep</h3>
+          <p>Winding down together, keeping late-night talks low-stress, and cheering on her bedtime routine helps stabilize mood more than big speeches.</p>
+        </article>
+        <article class="dd-card dd-dont" data-kind="dont" data-cat="bipolar">
+          <div class="dd-top"><span class="dd-tag">Don't</span><span class="dd-cat">Bipolar</span></div>
+          <h3>Don't label normal emotions as an episode</h3>
+          <p>Avoid asking &ldquo;Did you take your meds?&rdquo; during ordinary disagreements—let her have normal human feelings.</p>
+        </article>
+        <article class="dd-card dd-do" data-kind="do" data-cat="spine">
+          <div class="dd-top"><span class="dd-tag">Do</span><span class="dd-cat">Mild Dextroscoliosis</span></div>
+          <h3>Offer to carry heavy books or bags</h3>
+          <p>Taking the extra load during campus walks or errands keeps uneven pressure off her mid-back without making a big deal out of it.</p>
+        </article>
+        <article class="dd-card dd-dont" data-kind="dont" data-cat="spine">
+          <div class="dd-top"><span class="dd-tag">Don't</span><span class="dd-cat">Mild Dextroscoliosis</span></div>
+          <h3>Don't police her posture or treat her as fragile</h3>
+          <p>Constant posture corrections feel stressful. Mild dextroscoliosis is very manageable—focus on comfort, breaks, and ease.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03: Recognizing Early Cues Together -->
+    <section id="cues" class="card" aria-labelledby="cues-title">
+      <div class="section-head">
+        <span class="num">03</span>
+        <h2 id="cues-title">Recognizing early cues together</h2>
+      </div>
+      <p class="section-intro">
+        When she is feeling steady, gently agree on how she likes you to bring up small changes you notice—so it always feels like care, never surveillance.
+      </p>
+      <div class="info-grid-3">
+        <div class="info-card">
+          <span class="ic-kicker">Lung Fluid (TB)</span>
+          <h3>Breathing &amp; comfort cues</h3>
+          <p>Watch gently for shortness of breath returning while resting, new chest tightness, fever coming back, or medicine side effects—and encourage a prompt doctor check-in.</p>
+        </div>
+        <div class="info-card">
+          <span class="ic-kicker">Bipolar</span>
+          <h3>Sleep &amp; energy shifts</h3>
+          <p>Two or more nights of much less sleep, unusually fast speech/plans, or pulling into silence for days are gentle signals to slow the week down and loop in her care team.</p>
+        </div>
+        <div class="info-card">
+          <span class="ic-kicker">Mild Dextroscoliosis</span>
+          <h3>Back &amp; fatigue cues</h3>
+          <p>Notice if long study stretches or heavy bags leave her rubbing her mid-back or slouching from tiredness—offer a short break, a warm compress, or a lighter walk.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Taking Care of Yourself Too -->
+    <section id="selfcare" class="card" aria-labelledby="self-title">
+      <div class="section-head">
+        <span class="num">04</span>
+        <h2 id="self-title">Taking care of yourself, too</h2>
+      </div>
+      <div class="reassure-note" style="margin-bottom: .95rem;">
+        <span class="rn-badge">Remember</span>
+        <p>You are her <strong>partner</strong>, not her doctor or sole lifeline. Showing up with warmth, honesty, and healthy boundaries is what makes your love sustainable over the long run.</p>
+      </div>
+      <ul class="clean-list">
+        <li><strong>Protect your own rest:</strong> You bring far more patience and steadiness when you are sleeping, eating, and breathing well yourself.</li>
+        <li><strong>Keep loving her as a whole person:</strong> Make room for jokes, cozy moments, shared prayers, and ordinary fun that have nothing to do with health updates.</li>
+        <li><strong>Share the load when needed:</strong> If symptoms ever feel heavy or urgent, bring in her doctors, family, or trusted support rather than trying to carry everything alone.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="disclaimer">
+        <strong>Educational Disclaimer:</strong> This partner guide provides general educational and supportive information grounded in standard clinical guidance (WHO, NIMH, NHS, Mayo Clinic, Cleveland Clinic, and SRS/AAOS). It is not a substitute for professional medical advice, diagnosis, or emergency care. Always follow her doctors' recommendations and seek prompt help for urgent physical or mental health concerns.
+      </p>
+    </div>
+  </footer>
+
+  <script src="jue.js" defer></script>
+</body>
+</html>
